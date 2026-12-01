@@ -7,7 +7,10 @@
 // bzw. den Standard-Vorgaben. Robust: bricht den Build nie ab (immer exit 0).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-
+const faqSchema = extractArticleFaqSchema(post.content);
+if (faqSchema) {
+  head += `\n  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`;
+}
 const DIST = "dist";
 const SITE = "https://it-market.at";
 const PROJECT = "gen-lang-client-0171145532";
