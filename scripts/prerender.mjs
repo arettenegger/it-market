@@ -7,10 +7,25 @@
 // bzw. den Standard-Vorgaben. Robust: bricht den Build nie ab (immer exit 0).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-const faqSchema = extractArticleFaqSchema(post.content);
-if (faqSchema) {
-  head += `\n  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`;
+function extractArticleFaqSchema(markdown) {
+  const startIdx = markdown.search(/^## +(FAQ|Häufige Fragen)/m);
+  if (startIdx === -1) return null;
+  const afterHeading = markdown.indexOf('\n', startIdx) + 1;
+  const nextH2 = markdown.indexOf('\n## ', afterHeading);
+  const faqContent = nextH2 === -1 ? markdown.slice(afterHeading) : markdown.slice(afterHeading, nextH2);
+  const qaParts = faqContent.split(/\n### /).slice(1);
+  const questions = [];
+  for (const part of qaParts) {
+    const [questionLine, ...answerParts] = part.split('\n\n');
+    const question = questionLine.trim();
+    if (!question) continue;
+    const answer = answerParts.join(' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*([^*]*)\*\*/g, '$1').replace(/\*([^*]*)\*/g, '$1').replace(/^- /gm, '• ').replace(/\n+/g, ' ').trim();
+    if (question && answer) questions.push({ question, answer });
+  }
+  if (questions.length === 0) return null;
+  return { '@context': 'https://schema.org/', '@type': 'FAQPage', mainEntity: questions.map(qa => ({ '@type': 'Question', name: qa.question, acceptedAnswer: { '@type': 'Answer', text: qa.answer } })) };
 }
+
 const DIST = "dist";
 const SITE = "https://it-market.at";
 const PROJECT = "gen-lang-client-0171145532";
@@ -558,7 +573,7 @@ try {
     const keywords = override.keywords || (post.tags || []).join(", ");
     const html = renderHtml(base, {
       title, description, canonical, keywords,
-      jsonLd: [blogPostLdJson(post, canonical), blogBreadcrumbLdJson(post)],
+      jsonLd: [blogPostLdJson(post, canonical), blogBreadcrumbLdJson(post), extractArticleFaqSchema(post.content)].filter(Boolean),
       bodyHtml: blogPostBody(post),
       image: post.image,
       seedJson: makeSeedJson([], blogSeedFor(slug)),
