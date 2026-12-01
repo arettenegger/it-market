@@ -379,7 +379,10 @@ function inlineMd(s) {
 // Tabellen, Bilder, fett, Links). Nur für den vorgerenderten SEO-Body.
 function mdToHtml(raw) {
   if (!raw) return "";
-  const blocks = String(raw).replace(/\r\n/g, "\n").split(/\n\n+/);
+  // Headings in eigene Blöcke isolieren (auch ohne doppelte Leerzeile)
+  let processed = String(raw).replace(/\r\n/g, "\n");
+  processed = processed.replace(/^(#{1,4}\s+.+)$/gm, "\n\n$1\n\n");
+  const blocks = processed.split(/\n\n+/);
   const out = [];
   for (const block of blocks) {
     const t = block.trim();
