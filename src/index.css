@@ -140,3 +140,12 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
 }
+
+/* Produktbeschreibung über die volle Seitenbreite: ab großen Screens 2 Spalten,
+   damit lange Beschreibungen die Breite nutzen und nicht so hoch werden. Die
+   Zeilen bleiben dabei angenehm kurz lesbar. */
+@media (min-width: 1024px) {
+  .product-desc-wide { column-count: 2; column-gap: 3.5rem; }
+  .product-desc-wide > * { break-inside: avoid; }
+  .product-desc-wide h2, .product-desc-wide h3, .product-desc-wide h4 { break-after: avoid-column; }
+}

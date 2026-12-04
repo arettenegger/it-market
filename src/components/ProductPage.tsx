@@ -174,11 +174,9 @@ export default function ProductPage({
             {catName}
           </a>
 
-          <h1 className="text-2xl sm:text-3xl font-black font-display text-slate-900 mt-3 mb-2 leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-black font-display text-slate-900 mt-3 mb-4 leading-tight">
             {product.name}
           </h1>
-
-          <ProductDescription text={product.description} className="text-sm text-slate-600 leading-relaxed mb-5 mt-4" />
 
           {/* Preis */}
           <div className="flex items-baseline gap-2 mb-5">
@@ -241,6 +239,16 @@ export default function ProductPage({
           )}
         </div>
       </div>
+
+      {/* Produktbeschreibung – über die volle Seitenbreite (2 Spalten auf großen Screens) */}
+      {(product.description && product.description.trim()) && (
+        <div className="mt-10 lg:mt-12">
+          <h2 className="text-lg font-extrabold font-display text-slate-900 mb-4 pb-2 border-b border-slate-100">
+            Produktbeschreibung
+          </h2>
+          <ProductDescription text={product.description} className="product-desc-wide text-sm sm:text-base text-slate-700 leading-relaxed" />
+        </div>
+      )}
 
       {/* Ähnliche Produkte */}
       {related.length > 0 && (
