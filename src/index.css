@@ -132,3 +132,11 @@
 .product-desc-html table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
 .product-desc-html th, .product-desc-html td { border: 1px solid #e2e8f0; padding: 0.4rem 0.6rem; text-align: left; }
 .product-desc-html img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+
+/* Sanftes Ausblenden (Fade-Out) für gekürzte Kurzbeschreibungen auf der Karte.
+   Inhalt, der oben Platz hat, bleibt voll sichtbar; nur Text, der den unteren
+   Rand erreicht, wird weich transparent – kein harter Schnitt. */
+.card-desc-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+}

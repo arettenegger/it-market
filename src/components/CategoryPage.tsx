@@ -479,7 +479,7 @@ export default function CategoryPage({
                         der langen Beschreibung als reiner Text. */}
                     {(product.shortDescription && product.shortDescription.trim())
                       ? (descriptionHasHtml(product.shortDescription)
-                          ? <div className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug min-h-[58px] max-h-[76px] overflow-hidden">
+                          ? <div className="card-desc-fade mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug min-h-[58px] max-h-[76px] overflow-hidden">
                               <ProductDescription text={product.shortDescription} className="text-[11px] sm:text-xs text-slate-600 leading-snug" />
                             </div>
                           : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-3 min-h-[58px]">{product.shortDescription}</p>)
