@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { VideoBackground } from "./VideoBackground";
-import { descriptionToPlain } from "./ProductDescription";
+import ProductDescription, { descriptionToPlain, descriptionHasHtml } from "./ProductDescription";
 import { Category, Product, ConfiguratorData, getSpecLabels, formatPrice } from "../types";
 import { CATEGORIES } from "../data";
 import { productSlug } from "../lib/slug";
@@ -475,12 +475,15 @@ export default function CategoryPage({
                     <hr className="border-t border-slate-100 my-2" />
 
                     {/* Kurzbeschreibung auf der Karte (statt der Spezifikationen).
-                        Eigenes Feld, falls gepflegt – sonst Anfang der langen Beschreibung. */}
-                    <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-3 min-h-[58px]">
-                      {(product.shortDescription && product.shortDescription.trim())
-                        ? product.shortDescription
-                        : descriptionToPlain(product.description)}
-                    </p>
+                        Eigenes Feld, falls gepflegt (Text oder HTML) – sonst Anfang
+                        der langen Beschreibung als reiner Text. */}
+                    {(product.shortDescription && product.shortDescription.trim())
+                      ? (descriptionHasHtml(product.shortDescription)
+                          ? <div className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug min-h-[58px] max-h-[76px] overflow-hidden">
+                              <ProductDescription text={product.shortDescription} className="text-[11px] sm:text-xs text-slate-600 leading-snug" />
+                            </div>
+                          : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-3 min-h-[58px]">{product.shortDescription}</p>)
+                      : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-3 min-h-[58px]">{descriptionToPlain(product.description)}</p>}
 
                     {/* Shipping Status */}
                     <div className="flex items-center gap-1.5 text-emerald-600 text-[10px] font-bold mb-2.5 bg-emerald-50 px-2 py-0.5 rounded-md w-fit">

@@ -987,6 +987,7 @@ export default function AdminPanel({
   const [formDescription, setFormDescription] = useState("");
   const [formShortDescription, setFormShortDescription] = useState("");
   const [descMode, setDescMode] = useState<"text" | "html">("text");
+  const [shortDescMode, setShortDescMode] = useState<"text" | "html">("text");
   const [formIsBestseller, setFormIsBestseller] = useState(false);
   const [formInStock, setFormInStock] = useState(true);
   const [formShippingStatus, setFormShippingStatus] = useState("5-7 Werktage");
@@ -1183,6 +1184,7 @@ export default function AdminPanel({
     setFormOldPrice(product.oldPrice || product.price + 50);
     setFormDescription(product.description);
     setFormShortDescription(product.shortDescription || "");
+    setShortDescMode(descriptionHasHtml(product.shortDescription) ? "html" : "text");
     setDescMode(descriptionHasHtml(product.description) ? "html" : "text");
     setFormIsBestseller(!!product.isBestseller);
     setFormInStock(product.inStock);
@@ -1212,6 +1214,7 @@ export default function AdminPanel({
     setFormOldPrice(199);
     setFormDescription("");
     setFormShortDescription("");
+    setShortDescMode("text");
     setDescMode("text");
     setFormIsBestseller(false);
     setFormInStock(true);
@@ -2945,14 +2948,30 @@ export default function AdminPanel({
 
                       {/* Kurzbeschreibung (für die Produktkarte auf der Kategorieseite) */}
                       <div>
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Kurzbeschreibung <span className="text-slate-500 normal-case font-normal">(für die Karte auf der Kategorieseite)</span></label>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kurzbeschreibung <span className="text-slate-500 normal-case font-normal">(für die Karte auf der Kategorieseite)</span></label>
+                          <div className="flex rounded-md overflow-hidden border border-slate-700 text-[10px] font-bold">
+                            <button type="button" onClick={() => setShortDescMode("text")} className={`px-2.5 py-0.5 transition-colors ${shortDescMode === "text" ? "bg-[#FF5E2E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>Text</button>
+                            <button type="button" onClick={() => setShortDescMode("html")} className={`px-2.5 py-0.5 transition-colors ${shortDescMode === "html" ? "bg-[#FF5E2E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>HTML</button>
+                          </div>
+                        </div>
                         <textarea
-                          rows={2}
+                          rows={shortDescMode === "html" ? 3 : 2}
                           value={formShortDescription}
                           onChange={(e) => setFormShortDescription(e.target.value)}
-                          placeholder="1–2 kurze Sätze. Leer lassen = es wird automatisch der Anfang der Beschreibung verwendet."
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all resize-y text-sm"
+                          placeholder={shortDescMode === "html"
+                            ? 'HTML erlaubt, z. B. <b>fett</b>, <a href="/kontakt/">Link</a>, <br>'
+                            : "1–2 kurze Sätze. Leer lassen = es wird automatisch der Anfang der Beschreibung verwendet."}
+                          className={`w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all resize-y ${shortDescMode === "html" ? "font-mono text-xs leading-relaxed" : "text-sm"}`}
                         />
+                        {shortDescMode === "html" && formShortDescription.trim() && (
+                          <div className="mt-2">
+                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Vorschau</div>
+                            <div className="bg-white rounded-lg p-3 border border-slate-700 max-h-40 overflow-auto">
+                              <ProductDescription text={formShortDescription} className="text-sm text-slate-700 leading-relaxed" />
+                            </div>
+                          </div>
+                        )}
                         <span className={`text-[10px] ${formShortDescription.length > 160 ? "text-amber-400" : "text-slate-500"}`}>{formShortDescription.length} Zeichen · ideal ca. 100–160</span>
                       </div>
 
