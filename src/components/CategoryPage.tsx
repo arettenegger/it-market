@@ -441,7 +441,7 @@ export default function CategoryPage({
                       href={`/produkt/${productSlug(product)}/`}
                       onClick={(e) => { e.preventDefault(); onOpenProduct(product); }}
                       aria-label={product.name}
-                      className="relative h-48 sm:h-52 bg-slate-50 rounded-xl flex items-center justify-center p-2 mb-3 overflow-hidden group-hover:scale-[1.01] transition-transform block cursor-pointer">
+                      className="relative h-56 sm:h-60 bg-slate-50 rounded-xl flex items-center justify-center p-1.5 mb-3 overflow-hidden group-hover:scale-[1.01] transition-transform block cursor-pointer">
                       <div className="absolute inset-0 bg-gradient-to-tr from-blue-50/20 via-transparent to-slate-100/50"></div>
                       <div className="w-full h-full relative transition-transform duration-500 group-hover:scale-[1.03] flex items-center justify-center">
                         {product.image && (product.image.startsWith("http") || product.image.startsWith("data:")) ? (
