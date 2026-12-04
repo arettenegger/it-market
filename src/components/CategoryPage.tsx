@@ -474,29 +474,10 @@ export default function CategoryPage({
                     {/* Divider */}
                     <hr className="border-t border-slate-100 my-2" />
 
-                    {/* Specifications on Card */}
-                    {(() => {
-                      const labels = getSpecLabels(product.category);
-                      const specItems = [
-                        { label: labels.resolution, val: product.specs.resolution },
-                        { label: labels.viewAngle, val: product.specs.viewAngle },
-                        { label: labels.nightVision, val: product.specs.nightVision },
-                        { label: labels.storage, val: product.specs.storage },
-                      ].filter(s => s.val);
-
-                      return (
-                        <div className="space-y-1 mb-3 text-[11px] sm:text-xs text-slate-700 min-h-[58px] flex flex-col justify-start">
-                          {specItems.map((spec, i) => (
-                            <div key={i} className="flex items-start gap-1 leading-snug">
-                              <span className="text-red-600 font-bold select-none shrink-0">&gt;</span>
-                              <span className="text-slate-800 line-clamp-1">
-                                <strong className="font-semibold text-slate-900">{spec.label}:</strong> {spec.val}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      );
-                    })()}
+                    {/* Kurzbeschreibung auf der Karte (statt der Spezifikationen) */}
+                    <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-3 min-h-[58px]">
+                      {descriptionToPlain(product.description)}
+                    </p>
 
                     {/* Shipping Status */}
                     <div className="flex items-center gap-1.5 text-emerald-600 text-[10px] font-bold mb-2.5 bg-emerald-50 px-2 py-0.5 rounded-md w-fit">
