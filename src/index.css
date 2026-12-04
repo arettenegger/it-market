@@ -137,6 +137,6 @@
    Inhalt, der oben Platz hat, bleibt voll sichtbar; nur Text, der den unteren
    Rand erreicht, wird weich transparent – kein harter Schnitt. */
 .card-desc-fade {
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
 }

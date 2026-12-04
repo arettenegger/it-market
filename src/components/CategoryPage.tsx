@@ -479,17 +479,12 @@ export default function CategoryPage({
                         der langen Beschreibung als reiner Text. */}
                     {(product.shortDescription && product.shortDescription.trim())
                       ? (descriptionHasHtml(product.shortDescription)
-                          ? <div className="card-desc-fade mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug min-h-[58px] max-h-[76px] overflow-hidden">
+                          ? <div className="card-desc-fade mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug min-h-[72px] max-h-[128px] overflow-hidden">
                               <ProductDescription text={product.shortDescription} className="text-[11px] sm:text-xs text-slate-600 leading-snug" />
                             </div>
-                          : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-3 min-h-[58px]">{product.shortDescription}</p>)
-                      : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-3 min-h-[58px]">{descriptionToPlain(product.description)}</p>}
+                          : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-4 min-h-[72px]">{product.shortDescription}</p>)
+                      : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-4 min-h-[72px]">{descriptionToPlain(product.description)}</p>}
 
-                    {/* Shipping Status */}
-                    <div className="flex items-center gap-1.5 text-emerald-600 text-[10px] font-bold mb-2.5 bg-emerald-50 px-2 py-0.5 rounded-md w-fit">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                      <span>{product.shippingStatus || "5-7 Werktage"}</span>
-                    </div>
                   </div>
 
                   {/* Pricing & Add to Cart Footer */}
@@ -508,13 +503,19 @@ export default function CategoryPage({
                         </div>
                         <div className="text-[9px] text-slate-400 mt-0.5">inkl. MwSt. zzgl. Versand</div>
                       </div>
-                      <button
-                        onClick={() => setSelectedProductForModal(product)}
-                        className="p-1 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
-                        title="Beschreibung & Details ansehen"
-                      >
-                        <Info className="w-4 h-4" />
-                      </button>
+                      <div className="flex flex-col items-end gap-1.5 shrink-0">
+                        <div className="flex items-center gap-1.5 text-emerald-600 text-[10px] font-bold bg-emerald-50 px-2 py-0.5 rounded-md">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                          <span>{product.shippingStatus || "5-7 Werktage"}</span>
+                        </div>
+                        <button
+                          onClick={() => setSelectedProductForModal(product)}
+                          className="p-1 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
+                          title="Beschreibung & Details ansehen"
+                        >
+                          <Info className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
 
                     <button
