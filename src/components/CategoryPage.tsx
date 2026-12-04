@@ -387,7 +387,7 @@ export default function CategoryPage({
           </div>
           
           <p className="text-xs text-slate-500 font-medium">
-            Alle Produkte auf Lager & für den 24/7 Dauerbetrieb zertifiziert.
+            Alle Produkte für den 24/7 Dauerbetrieb zertifiziert.
           </p>
         </div>
 
