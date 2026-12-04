@@ -3,6 +3,9 @@ export interface Product {
   name: string;
   category: string;
   description: string;
+  // Kurzbeschreibung für die Produktkarte auf der Kategorieseite (1–2 Sätze).
+  // Leer = es wird automatisch der Anfang von `description` verwendet.
+  shortDescription?: string;
   price: number;
   oldPrice?: number;
   rating: number;

@@ -985,6 +985,7 @@ export default function AdminPanel({
   const [formPrice, setFormPrice] = useState(199);
   const [formOldPrice, setFormOldPrice] = useState(249);
   const [formDescription, setFormDescription] = useState("");
+  const [formShortDescription, setFormShortDescription] = useState("");
   const [descMode, setDescMode] = useState<"text" | "html">("text");
   const [formIsBestseller, setFormIsBestseller] = useState(false);
   const [formInStock, setFormInStock] = useState(true);
@@ -1181,6 +1182,7 @@ export default function AdminPanel({
     setFormPrice(product.price);
     setFormOldPrice(product.oldPrice || product.price + 50);
     setFormDescription(product.description);
+    setFormShortDescription(product.shortDescription || "");
     setDescMode(descriptionHasHtml(product.description) ? "html" : "text");
     setFormIsBestseller(!!product.isBestseller);
     setFormInStock(product.inStock);
@@ -1209,6 +1211,7 @@ export default function AdminPanel({
     setFormPrice(150);
     setFormOldPrice(199);
     setFormDescription("");
+    setFormShortDescription("");
     setDescMode("text");
     setFormIsBestseller(false);
     setFormInStock(true);
@@ -1291,6 +1294,7 @@ export default function AdminPanel({
         slug: slugify(formSlug.trim() || trimmedName),
         category: categoryToSave,
         description: formDescription ? formDescription.trim() : "Professionelle Lösung von Bewacht & Vernetzt.",
+        shortDescription: formShortDescription.trim() || undefined,
         price: sanitizedPrice,
         oldPrice: sanitizedOldPrice,
         rating: 5.0,
@@ -1328,6 +1332,7 @@ export default function AdminPanel({
             slug: slugify(formSlug.trim() || trimmedName),
             category: categoryToSave,
             description: formDescription ? formDescription.trim() : p.description,
+            shortDescription: formShortDescription.trim() || undefined,
             price: sanitizedPrice,
             oldPrice: sanitizedOldPrice,
             image: formImage ? formImage.trim() : p.image,
@@ -2936,6 +2941,19 @@ export default function AdminPanel({
                             className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all font-mono"
                           />
                         </div>
+                      </div>
+
+                      {/* Kurzbeschreibung (für die Produktkarte auf der Kategorieseite) */}
+                      <div>
+                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Kurzbeschreibung <span className="text-slate-500 normal-case font-normal">(für die Karte auf der Kategorieseite)</span></label>
+                        <textarea
+                          rows={2}
+                          value={formShortDescription}
+                          onChange={(e) => setFormShortDescription(e.target.value)}
+                          placeholder="1–2 kurze Sätze. Leer lassen = es wird automatisch der Anfang der Beschreibung verwendet."
+                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all resize-y text-sm"
+                        />
+                        <span className={`text-[10px] ${formShortDescription.length > 160 ? "text-amber-400" : "text-slate-500"}`}>{formShortDescription.length} Zeichen · ideal ca. 100–160</span>
                       </div>
 
                       {/* Description */}

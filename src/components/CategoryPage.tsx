@@ -474,9 +474,12 @@ export default function CategoryPage({
                     {/* Divider */}
                     <hr className="border-t border-slate-100 my-2" />
 
-                    {/* Kurzbeschreibung auf der Karte (statt der Spezifikationen) */}
+                    {/* Kurzbeschreibung auf der Karte (statt der Spezifikationen).
+                        Eigenes Feld, falls gepflegt – sonst Anfang der langen Beschreibung. */}
                     <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-3 min-h-[58px]">
-                      {descriptionToPlain(product.description)}
+                      {(product.shortDescription && product.shortDescription.trim())
+                        ? product.shortDescription
+                        : descriptionToPlain(product.description)}
                     </p>
 
                     {/* Shipping Status */}
