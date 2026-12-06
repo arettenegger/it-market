@@ -84,10 +84,22 @@ RewriteRule ^docker-die-technik-die-ihr-netzwerk-verbessert/?$ /kategorie/nas/ [
 RewriteRule ^sitemap_index\.xml$ - [G]
 RewriteRule ^[a-z0-9_-]+-sitemap[0-9]*\.xml$ - [G]
 
+# --- SPA-Fallback NUR fuer dynamische Inhaltspfade --------
+# Neu im Admin angelegte Produkte/Blogartikel/Kategorien haben noch keine
+# vorgerenderte Datei (die entsteht erst beim naechsten Build). Fehlt die Datei,
+# wird die App (index.html) ausgeliefert, die den Inhalt aus Firestore rendert
+# -> direkt aufrufbar (HTTP 200) statt 404. Existiert die vorgerenderte Seite,
+# wird weiterhin diese (mit vollem SEO) ausgeliefert.
+# Echte Nicht-Treffer zeigt die App als "nicht gefunden" mit noindex.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(produkt|blog|kategorie)/ /index.html [L]
+
 # --- Echte 404-Seite statt Soft-404 -----------------------
-# Alle oeffentlichen Seiten sind als echte Dateien/Ordner vorgerendert und werden
-# direkt ausgeliefert. Deshalb KEIN Catch-all-Fallback auf index.html mehr:
-# unbekannte URLs liefern jetzt einen echten HTTP-404 mit freundlicher Fehlerseite.
+# Alle anderen oeffentlichen Seiten sind als echte Dateien/Ordner vorgerendert und
+# werden direkt ausgeliefert. Fuer alles ausserhalb von produkt/blog/kategorie gibt
+# es KEINEN Fallback: unbekannte URLs liefern einen echten HTTP-404 mit
+# freundlicher Fehlerseite.
 # (Warenkorb/Admin sind keine eigenen Pfade; die Newsletter-Bestaetigung laeuft
 #  ueber "/" mit ?confirm_newsletter=… und funktioniert weiterhin.)
 ErrorDocument 404 /404.html
