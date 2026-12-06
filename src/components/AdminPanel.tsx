@@ -475,7 +475,8 @@ export default function AdminPanel({
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const url = await uploadImageToStorage(file, "logos", 500, 0.9);
+      // preserveAlpha = true: Transparenz des Logos bleibt erhalten (kein Weiß-Hintergrund)
+      const url = await uploadImageToStorage(file, "logos", 800, 0.9, true);
       setCurrentLogoUrl(url);
     } catch (err) {
       console.error("Logo-Upload fehlgeschlagen:", err);

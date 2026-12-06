@@ -22,7 +22,8 @@ function randomId(): string {
 export async function compressImageToBlob(
   file: Blob,
   maxSize = 1000,
-  quality = 0.85
+  quality = 0.85,
+  preserveAlpha = false
 ): Promise<Blob> {
   // SVGs / GIFs nicht durch die Canvas jagen (würde Animation/Vektor zerstören)
   if (file.type === "image/svg+xml" || file.type === "image/gif") {
@@ -62,14 +63,21 @@ export async function compressImageToBlob(
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) return file;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, width, height);
+  // Bei Logos/Grafiken mit transparentem Hintergrund NICHT weiß auffüllen,
+  // sonst geht die Transparenz verloren (WebP kann Alpha speichern).
+  if (!preserveAlpha) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+  }
   ctx.drawImage(img, 0, 0, width, height);
 
   const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob((b) => resolve(b), "image/webp", quality);
   });
   if (blob) return blob;
+
+  // JPEG kann keine Transparenz – bei preserveAlpha lieber Originaldatei behalten.
+  if (preserveAlpha) return file;
 
   const jpegBlob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob((b) => resolve(b), "image/jpeg", Math.min(quality, 0.82));
@@ -85,9 +93,10 @@ export async function uploadImageToStorage(
   file: File,
   folder = "uploads",
   maxSize = 1000,
-  quality = 0.85
+  quality = 0.85,
+  preserveAlpha = false
 ): Promise<string> {
-  const blob = await compressImageToBlob(file, maxSize, quality);
+  const blob = await compressImageToBlob(file, maxSize, quality, preserveAlpha);
   const ext =
     blob.type === "image/webp"
       ? "webp"
