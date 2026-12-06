@@ -147,12 +147,12 @@ export default function ProductPage({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* Bild */}
         <div className="lg:col-span-6">
-          <div className="bg-slate-50 rounded-3xl p-4 sm:p-5 h-80 sm:h-[26rem] lg:h-[30rem] flex items-center justify-center border border-slate-100 overflow-hidden">
+          <div className="bg-slate-50 rounded-3xl p-4 sm:p-6 min-h-[16rem] flex items-center justify-center border border-slate-100 overflow-hidden">
             {hasRealImage ? (
               <img
                 src={product.image}
                 alt={product.imageAlt || product.name}
-                className="max-h-full max-w-full object-contain drop-shadow-xl"
+                className="w-full h-auto max-h-[28rem] object-contain drop-shadow-xl"
                 decoding="async"
                 referrerPolicy="no-referrer"
               />
