@@ -1,27 +1,45 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-blue-50: #fff2ee;
-  --color-blue-100: #ffe2d9;
-  --color-blue-200: #ffc6b5;
-  --color-blue-300: #ff9f85;
-  --color-blue-400: #ff7954;
-  --color-blue-500: #ff5e2e;
-  --color-blue-600: #e04b1d;
-  --color-blue-700: #bd3a12;
-  --color-blue-800: #9c2f0c;
-  --color-blue-900: #80260a;
-  --color-blue-950: #471203;
+  /* Redesign 12/2026: Schriften Lexend (Überschriften) + Source Sans 3 (Text) */
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Lexend", ui-sans-serif, system-ui, sans-serif;
+
+  /* Markenfarbe = Logo-Rot (#AB0310). Die Palette heisst historisch "blue"
+     (frueher Orange). Alle blue-Klassen (bg, text, border) nutzen damit das Logo-Rot. */
+  --color-blue-50: #fdf2f3;
+  --color-blue-100: #fbe3e6;
+  --color-blue-200: #f6c3ca;
+  --color-blue-300: #ef95a2;
+  --color-blue-400: #e45a6d;
+  --color-blue-500: #d42a42;
+  --color-blue-600: #c8102e;
+  --color-blue-700: #ab0310;
+  --color-blue-800: #8a0a17;
+  --color-blue-900: #721016;
+  --color-blue-950: #3f050a;
+  --color-orange-50: #fdf2f3;
+  --color-orange-100: #fbe3e6;
+  --color-orange-200: #f6c3ca;
+  --color-orange-300: #ef95a2;
+  --color-orange-400: #e45a6d;
+  --color-orange-500: #d42a42;
+  --color-orange-600: #c8102e;
+  --color-orange-700: #ab0310;
+  --color-orange-800: #8a0a17;
+  --color-orange-900: #721016;
+  --color-orange-950: #3f050a;
+
+  /* Zweitfarbe Violett (Technik-Akzent) */
+  --color-violet-brand: #5b3df5;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color: #111216;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -30,9 +48,10 @@
 
 /* Custom styling for a glassy/stripe look */
 .glass-effect {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border-color: rgba(255, 255, 255, 0.7);
 }
 
 .glass-dark-effect {
@@ -107,7 +126,8 @@
 
 /* Safe focus outline */
 *:focus-visible {
-  outline: 2px solid #ff5e2e;
+  outline: 3px solid #c8102e;
+  outline-offset: 3px;
   outline-offset: 2px;
 }
 
@@ -122,13 +142,13 @@
 .product-desc-html li { margin: 0.2rem 0; line-height: 1.55; }
 /* Unordered-Listen: roter Pfeil statt Punkt (wie bei der Text-Aufzählung) */
 .product-desc-html ul > li { position: relative; padding-left: 1.4rem; }
-.product-desc-html ul > li::before { content: "→"; position: absolute; left: 0; top: 0; color: #e04b1d; font-weight: 700; }
-.product-desc-html ol > li::marker { color: #e04b1d; }
+.product-desc-html ul > li::before { content: "→"; position: absolute; left: 0; top: 0; color: #ab0310; font-weight: 700; }
+.product-desc-html ol > li::marker { color: #ab0310; }
 .product-desc-html h2 { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0.8rem 0 0.3rem; }
 .product-desc-html h3 { font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0.7rem 0 0.3rem; }
 .product-desc-html h4 { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin: 0.6rem 0 0.2rem; }
-.product-desc-html a { color: #e04b1d; font-weight: 600; text-decoration: underline; }
-.product-desc-html a:hover { color: #bd3a12; }
+.product-desc-html a { color: #ab0310; font-weight: 600; text-decoration: underline; }
+.product-desc-html a:hover { color: #8a0a17; }
 .product-desc-html table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
 .product-desc-html th, .product-desc-html td { border: 1px solid #e2e8f0; padding: 0.4rem 0.6rem; text-align: left; }
 .product-desc-html img { max-width: 100%; height: auto; border-radius: 0.5rem; }
@@ -148,4 +168,16 @@
   .product-desc-wide { column-count: 2; column-gap: 3.5rem; }
   .product-desc-wide > * { break-inside: avoid; }
   .product-desc-wide h2, .product-desc-wide h3, .product-desc-wide h4 { break-after: avoid-column; }
+}
+
+/* ===== Redesign 12/2026: gemeinsame Bausteine ===== */
+h1, h2, h3, .font-display { text-wrap: balance; letter-spacing: -0.01em; }
+.glow-dark { position: relative; isolation: isolate; background: #0c0d10; }
+.glow-dark::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(40% 55% at 85% 20%, rgba(200,16,46,.5), transparent 70%),
+              radial-gradient(45% 60% at 10% 90%, rgba(91,61,245,.5), transparent 70%); }
+.glass-chip { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

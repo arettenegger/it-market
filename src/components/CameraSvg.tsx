@@ -19,7 +19,7 @@ export default function CameraSvg({
   const polarWhite = "#FFFFFF";
   const spaceGray = "#374151";
   const carbonDark = "#111827";
-  const accentBlue = "#FF5E2E";
+  const accentBlue = "#C8102E";
   const glowRed = "#EF4444";
   const glowBlue = "#FF9F85";
 

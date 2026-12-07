@@ -265,13 +265,13 @@ export function FirebaseStorageManager({
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden shadow-xl">
         <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-          <HardDrive className="w-48 h-48 text-[#FF5E2E]" />
+          <HardDrive className="w-48 h-48 text-[#C8102E]" />
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FF5E2E]/10 border border-[#FF5E2E]/30 text-[#FF5E2E] text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#C8102E]/10 border border-[#C8102E]/30 text-[#C8102E] text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3 h-3" />
                 Firebase Storage SDK
               </span>
@@ -292,7 +292,7 @@ export function FirebaseStorageManager({
               href={consoleUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 bg-gradient-to-r from-[#FF5E2E] to-amber-500 hover:from-[#ff4d17] hover:to-amber-400 text-white font-extrabold text-xs rounded-xl shadow-lg shadow-[#FF5E2E]/20 transition-all flex items-center justify-center gap-2 cursor-pointer group"
+              className="px-5 py-3 bg-gradient-to-r from-[#C8102E] to-amber-500 hover:from-[#ff4d17] hover:to-amber-400 text-white font-extrabold text-xs rounded-xl shadow-lg shadow-[#C8102E]/20 transition-all flex items-center justify-center gap-2 cursor-pointer group"
             >
               <ExternalLink className="w-4 h-4 group-hover:scale-110 transition-transform" />
               <span>Google Firebase Console</span>
@@ -329,7 +329,7 @@ export function FirebaseStorageManager({
         <div className="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-lg">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Upload className="w-4 h-4 text-[#FF5E2E]" />
+              <Upload className="w-4 h-4 text-[#C8102E]" />
               Neue Datei hochladen
             </h3>
           </div>
@@ -344,7 +344,7 @@ export function FirebaseStorageManager({
               <select
                 value={folder}
                 onChange={(e) => setFolder(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white outline-none focus:border-[#FF5E2E] transition-all cursor-pointer font-bold"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white outline-none focus:border-[#C8102E] transition-all cursor-pointer font-bold"
               >
                 <option value="all">📁 Alle Ordner anzeigen (Gesamter Storage)</option>
                 <option value="uploads">uploads / (Allgemein)</option>
@@ -357,7 +357,7 @@ export function FirebaseStorageManager({
           </div>
 
           {/* Upload Drop Zone */}
-          <div className="border-2 border-dashed border-slate-700 hover:border-[#FF5E2E] rounded-2xl p-6 text-center transition-all bg-slate-950/50 group relative cursor-pointer">
+          <div className="border-2 border-dashed border-slate-700 hover:border-[#C8102E] rounded-2xl p-6 text-center transition-all bg-slate-950/50 group relative cursor-pointer">
             <input
               type="file"
               onChange={handleFileUpload}
@@ -365,7 +365,7 @@ export function FirebaseStorageManager({
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
             />
             <div className="flex flex-col items-center justify-center space-y-2">
-              <div className="w-12 h-12 rounded-full bg-[#FF5E2E]/10 flex items-center justify-center text-[#FF5E2E] group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-full bg-[#C8102E]/10 flex items-center justify-center text-[#C8102E] group-hover:scale-110 transition-transform">
                 <Upload className="w-6 h-6" />
               </div>
               <div>
@@ -384,11 +384,11 @@ export function FirebaseStorageManager({
             <div className="space-y-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
               <div className="flex justify-between text-xs text-slate-300 font-bold">
                 <span>Wird in Firebase hochgeladen...</span>
-                <span className="text-[#FF5E2E]">{uploadProgress}%</span>
+                <span className="text-[#C8102E]">{uploadProgress}%</span>
               </div>
               <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#FF5E2E] to-amber-500 transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-[#C8102E] to-amber-500 transition-all duration-300"
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>
@@ -424,7 +424,7 @@ export function FirebaseStorageManager({
                 />
                 <button
                   onClick={() => copyToClipboard(lastUploadedUrl)}
-                  className="px-2.5 py-1 bg-[#FF5E2E] hover:bg-[#ff4d17] text-white rounded text-[10px] font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1"
+                  className="px-2.5 py-1 bg-[#C8102E] hover:bg-[#ff4d17] text-white rounded text-[10px] font-bold transition-all shrink-0 cursor-pointer flex items-center gap-1"
                 >
                   {copiedUrl === lastUploadedUrl ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                   {copiedUrl === lastUploadedUrl ? "Kopiert" : "URL kopieren"}

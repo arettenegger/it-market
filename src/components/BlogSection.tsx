@@ -672,9 +672,9 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
 
       {/* Widget 5: Kundenberatung Service Box */}
       <div className="bg-gradient-to-br from-slate-900 to-slate-950 rounded-2xl p-5 text-white border border-slate-800 shadow-lg relative overflow-hidden space-y-3">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF5E2E]/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#C8102E]/10 rounded-full blur-2xl pointer-events-none"></div>
         
-        <div className="flex items-center gap-2 text-[#FF5E2E] font-extrabold text-[10px] uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-[#C8102E] font-extrabold text-[10px] uppercase tracking-wider">
           <PhoneCall className="w-3.5 h-3.5" />
           <span>Experten-Service</span>
         </div>
@@ -692,7 +692,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
             if (inArticleView) closeArticle();
             if (onOpenCallback) onOpenCallback();
           }}
-          className="w-full py-2.5 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-[#FF5E2E]/20 flex items-center justify-center gap-2 cursor-pointer mt-2"
+          className="w-full py-2.5 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-[#C8102E]/20 flex items-center justify-center gap-2 cursor-pointer mt-2"
         >
           <PhoneCall className="w-3.5 h-3.5" />
           <span>Kostenlose Beratung anfordern</span>
@@ -969,7 +969,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                     loading="lazy" decoding="async" referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent md:bg-gradient-to-r md:from-transparent md:to-slate-900"></div>
-                  <div className="absolute top-3 left-3 bg-[#FF5E2E] text-white text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5">
+                  <div className="absolute top-3 left-3 bg-[#C8102E] text-white text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5">
                     <Sparkles className="w-3 h-3" />
                     <span>Hervorgehoben</span>
                   </div>
@@ -1255,7 +1255,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                 {/* CTA Banner */}
                 <div className="bg-slate-900 text-white p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-bold text-[#FF5E2E] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-bold text-[#C8102E] uppercase tracking-wider block mb-1">
                       Individuelle Fachberatung
                     </span>
                     <h4 className="text-base font-bold text-white">Fragen zu diesem Thema oder Komponenten?</h4>
@@ -1266,7 +1266,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                       closeArticle();
                       if (onOpenCallback) onOpenCallback();
                     }}
-                    className="px-5 py-2.5 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#FF5E2E]/20 whitespace-nowrap cursor-pointer"
+                    className="px-5 py-2.5 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#C8102E]/20 whitespace-nowrap cursor-pointer"
                   >
                     Rückruf anfordern
                   </button>

@@ -15,7 +15,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
           onClick={onBackToHome}
           className="mb-8 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl border border-slate-800 transition-all flex items-center gap-2 text-xs font-bold cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-[#FF5E2E]" />
+          <ArrowLeft className="w-4 h-4 text-[#C8102E]" />
           <span>Zurück zur Startseite</span>
         </button>
 
@@ -24,7 +24,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
           
           {/* Header */}
           <div className="border-b border-slate-800 pb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5E2E]/10 border border-[#FF5E2E]/20 text-[#FF5E2E] text-xs font-bold mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8102E]/10 border border-[#C8102E]/20 text-[#C8102E] text-xs font-bold mb-3">
               <Shield className="w-3.5 h-3.5" />
               Rechtliche Anbieterkennzeichnung
             </div>
@@ -42,7 +42,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
             {/* Firmenangaben */}
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <Building className="w-5 h-5 text-[#FF5E2E] shrink-0 mt-0.5" />
+                <Building className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Medieninhaber & Betreiber</h3>
                   <p className="text-base font-extrabold text-white">IT Service Rettenegger</p>
@@ -51,7 +51,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#FF5E2E] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Anschrift</h3>
                   <p className="text-slate-200">Sulzbachstraße 2</p>
@@ -61,7 +61,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <FileText className="w-5 h-5 text-[#FF5E2E] shrink-0 mt-0.5" />
+                <FileText className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Firmendaten</h3>
                   <p className="text-slate-300 text-xs"><strong className="text-slate-200">Firmenbuchgericht:</strong> BH Steyr-Land</p>
@@ -72,7 +72,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
             {/* Kontakt & Gewerbe */}
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#FF5E2E] shrink-0 mt-0.5" />
+                <Phone className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Kontakt</h3>
                   <p className="text-slate-200 text-xs"><strong className="text-slate-400">Telefon:</strong> +43 (0) 7255 - 211 00</p>
@@ -82,7 +82,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
               </div>
 
               <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-[#FF5E2E] shrink-0 mt-0.5" />
+                <CheckCircle className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Gewerberechtliche Vorschriften</h3>
                   <p className="text-slate-300 text-xs"><strong className="text-slate-200">Gewerbewortlaut:</strong> Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik</p>

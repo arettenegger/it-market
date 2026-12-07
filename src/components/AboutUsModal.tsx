@@ -32,15 +32,15 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
           onClick={onBackToHome}
           className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl border border-slate-800 transition-all flex items-center gap-2 text-xs font-bold cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-[#FF5E2E]" />
+          <ArrowLeft className="w-4 h-4 text-[#C8102E]" />
           <span>Zurück zur Startseite</span>
         </button>
 
         {/* Hero Section */}
         <div className="relative bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#FF5E2E]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#C8102E]/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF5E2E]/10 border border-[#FF5E2E]/20 text-[#FF5E2E] text-xs font-bold">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C8102E]/10 border border-[#C8102E]/20 text-[#C8102E] text-xs font-bold">
               <ShieldCheck className="w-4 h-4" />
               IT Service Rettenegger — Ihr Fachbetrieb aus Oberösterreich
             </div>
@@ -55,7 +55,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
 
             <div className="flex flex-wrap gap-4 pt-2">
               <div className="flex items-center gap-2 px-3.5 py-2 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-300 font-semibold">
-                <MapPin className="w-4 h-4 text-[#FF5E2E]" />
+                <MapPin className="w-4 h-4 text-[#C8102E]" />
                 Reichraming, Oberösterreich
               </div>
               <div className="flex items-center gap-2 px-3.5 py-2 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-300 font-semibold">
@@ -73,7 +73,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
         {/* Company Specs & Ownership */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[#FF5E2E]">
+            <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[#C8102E]">
               <User className="w-5 h-5" />
             </div>
             <h3 className="text-sm font-bold text-white uppercase tracking-wider">Inhaberin</h3>
@@ -131,7 +131,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
 
             {/* Netzwerke & Hotspots */}
             <div className="bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all rounded-2xl p-6 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[#FF5E2E]">
+              <div className="w-12 h-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[#C8102E]">
                 <Wifi className="w-6 h-6" />
               </div>
               <h3 className="text-base font-extrabold text-white">Netzwerk- & Hotspotlösungen</h3>
@@ -173,7 +173,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
             <div className="flex items-start gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800/80">
-              <CheckCircle2 className="w-5 h-5 text-[#FF5E2E] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
               <div>
                 <strong className="text-white block font-bold mb-0.5">Volle Herstellergarantie</strong>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
@@ -215,7 +215,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
         </div>
 
         {/* CTA Contact Section */}
-        <div className="bg-gradient-to-r from-[#FF5E2E] to-orange-600 rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="bg-gradient-to-r from-[#C8102E] to-orange-600 rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="text-2xl font-black font-display">Haben Sie Fragen zu unseren Produkten oder Projekten?</h3>
             <p className="text-xs sm:text-sm text-orange-100 max-w-xl">
@@ -229,7 +229,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
                 onClick={onOpenCallback}
                 className="px-5 py-3 bg-slate-950 hover:bg-slate-900 text-white font-extrabold rounded-xl text-xs sm:text-sm transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2"
               >
-                <PhoneCall className="w-4 h-4 text-[#FF5E2E]" />
+                <PhoneCall className="w-4 h-4 text-[#C8102E]" />
                 <span>Rückruf anfordern</span>
               </button>
             )}

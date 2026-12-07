@@ -73,7 +73,7 @@ export default function Footer({
   };
 
   return (
-    <footer className="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-slate-900 relative">
+    <footer className="glow-dark text-white/60 pt-16 pb-12 border-t border-white/5 relative">
       
       {/* Scroll-to-top button */}
       <button 
@@ -99,16 +99,16 @@ export default function Footer({
 
             {/* Social Icons row */}
             <div className="flex gap-3">
-              <a href="https://www.facebook.com/bewachtundvernetzt" target="_blank" rel="noreferrer" className="p-2 bg-slate-900 hover:bg-blue-600 hover:text-white rounded-xl transition-all" aria-label="Facebook Link">
+              <a href="https://www.facebook.com/bewachtundvernetzt" target="_blank" rel="noreferrer" className="p-2.5 bg-white/[.06] border border-white/10 hover:bg-[#ab0310] hover:text-white rounded-full transition-all" aria-label="Facebook Link">
                 <Facebook className="w-4.5 h-4.5" />
               </a>
-              <a href="https://www.instagram.com/support1085/" target="_blank" rel="noreferrer" className="p-2 bg-slate-900 hover:bg-blue-600 hover:text-white rounded-xl transition-all" aria-label="Instagram Link">
+              <a href="https://www.instagram.com/support1085/" target="_blank" rel="noreferrer" className="p-2.5 bg-white/[.06] border border-white/10 hover:bg-[#ab0310] hover:text-white rounded-full transition-all" aria-label="Instagram Link">
                 <Instagram className="w-4.5 h-4.5" />
               </a>
-              <a href="https://www.linkedin.com/in/andreas-rettenegger-b026193aa/" target="_blank" rel="noreferrer" className="p-2 bg-slate-900 hover:bg-blue-600 hover:text-white rounded-xl transition-all" aria-label="LinkedIn Link">
+              <a href="https://www.linkedin.com/in/andreas-rettenegger-b026193aa/" target="_blank" rel="noreferrer" className="p-2.5 bg-white/[.06] border border-white/10 hover:bg-[#ab0310] hover:text-white rounded-full transition-all" aria-label="LinkedIn Link">
                 <Linkedin className="w-4.5 h-4.5" />
               </a>
-              <a href="https://www.youtube.com/@BewachtVernetzt" target="_blank" rel="noreferrer" className="p-2 bg-slate-900 hover:bg-blue-600 hover:text-white rounded-xl transition-all" aria-label="YouTube Link">
+              <a href="https://www.youtube.com/@BewachtVernetzt" target="_blank" rel="noreferrer" className="p-2.5 bg-white/[.06] border border-white/10 hover:bg-[#ab0310] hover:text-white rounded-full transition-all" aria-label="YouTube Link">
                 <Youtube className="w-4.5 h-4.5" />
               </a>
             </div>
@@ -195,7 +195,7 @@ export default function Footer({
               <>
                 <button 
                   onClick={onOpenAdmin} 
-                  className="text-orange-400 hover:text-orange-300 font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-white/50 hover:text-white font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <Settings className="w-3 h-3" />
                   <span>Admin-Bereich</span>

@@ -15,7 +15,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
           onClick={onBackToHome}
           className="mb-8 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl border border-slate-800 transition-all flex items-center gap-2 text-xs font-bold cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-[#FF5E2E]" />
+          <ArrowLeft className="w-4 h-4 text-[#C8102E]" />
           <span>Zurück zur Startseite</span>
         </button>
 
@@ -24,7 +24,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
           
           {/* Header */}
           <div className="border-b border-slate-800 pb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF5E2E]/10 border border-[#FF5E2E]/20 text-[#FF5E2E] text-xs font-bold mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C8102E]/10 border border-[#C8102E]/20 text-[#C8102E] text-xs font-bold mb-3">
               <Shield className="w-3.5 h-3.5" />
               Datenschutzerklärung (DSGVO & TKG 2021)
             </div>
@@ -38,7 +38,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
 
           {/* 1. Verantwortlicher */}
           <div className="space-y-3">
-            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#FF5E2E] pl-3">
+            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#C8102E] pl-3">
               1. Name und Kontaktdaten des Verantwortlichen
             </h2>
             <p className="text-xs text-slate-300 leading-relaxed">
@@ -56,7 +56,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
 
           {/* 2. Erhebung und Speicherung personenbezogener Daten */}
           <div className="space-y-3">
-            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#FF5E2E] pl-3">
+            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#C8102E] pl-3">
               2. Erhebung und Speicherung personenbezogener Daten
             </h2>
             <p className="text-xs text-slate-300 leading-relaxed">
@@ -65,7 +65,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
               <div className="bg-slate-950 border border-slate-800 p-4 rounded-xl space-y-1 text-xs">
                 <span className="font-bold text-white flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-[#FF5E2E]" />
+                  <FileText className="w-3.5 h-3.5 text-[#C8102E]" />
                   Kontaktaufnahme & Rückruf
                 </span>
                 <p className="text-slate-400 text-[11px] leading-relaxed">
@@ -86,7 +86,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
 
           {/* 3. Server-Log-Files & Hosting */}
           <div className="space-y-3">
-            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#FF5E2E] pl-3">
+            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#C8102E] pl-3">
               3. Server-Log-Files & Cloud-Infrastruktur
             </h2>
             <p className="text-xs text-slate-300 leading-relaxed">
@@ -105,7 +105,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
 
           {/* 4. Firebase Cloud Services & Authentifizierung */}
           <div className="space-y-3">
-            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#FF5E2E] pl-3">
+            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#C8102E] pl-3">
               4. Nutzung von Firebase Cloud Services & Authentifizierung
             </h2>
             <p className="text-xs text-slate-300 leading-relaxed">
@@ -123,7 +123,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
 
           {/* 5. Cookies & Google Analytics */}
           <div className="space-y-3">
-            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#FF5E2E] pl-3">
+            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#C8102E] pl-3">
               5. Cookies & Google Analytics
             </h2>
             <p className="text-xs text-slate-300 leading-relaxed">
@@ -153,7 +153,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
 
           {/* 6. Betroffenenrechte */}
           <div className="space-y-3">
-            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#FF5E2E] pl-3">
+            <h2 className="text-base font-extrabold text-white flex items-center gap-2 border-l-2 border-[#C8102E] pl-3">
               6. Ihre Rechte gemäß DSGVO
             </h2>
             <p className="text-xs text-slate-300 leading-relaxed">

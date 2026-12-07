@@ -188,9 +188,9 @@ export default function Header({
       )}
 
       {/* Sticky Premium Header */}
-      <header id="main-header" className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+      <header id="main-header" className="sticky top-0 z-40 w-full glass-effect border-b border-black/5 shadow-[0_8px_30px_-20px_rgba(17,18,22,.35)] transition-all duration-300">
         {/* Top Info Banner */}
-        <div className="w-full bg-slate-900 text-slate-300 py-2 px-4 text-xs font-medium tracking-wide flex justify-between items-center hidden md:flex">
+        <div className="w-full bg-[#0c0d10] text-white/70 py-2 px-4 text-[13px] font-medium flex justify-between items-center hidden md:flex">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -202,12 +202,12 @@ export default function Header({
             <span>Fachberatung & Support</span>
           </div>
           <div className="flex items-center gap-3">
-            <a href="tel:+43725521100" className="flex items-center gap-1.5 font-bold text-white hover:text-emerald-400 transition-colors">
+            <a href="tel:+43725521100" className="flex items-center gap-1.5 font-bold text-white hover:text-[#ff4d5e] transition-colors">
               <Phone className="w-3.5 h-3.5" />
               +43 7255 211 00
             </a>
             <span>•</span>
-            <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 font-bold text-white hover:text-emerald-400 transition-colors">
+            <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 font-bold text-white hover:text-[#ff4d5e] transition-colors">
               <Mail className="w-3.5 h-3.5" />
               support@it-market.at
             </a>
@@ -218,7 +218,7 @@ export default function Header({
             <span>•</span>
             <button 
               onClick={onOpenAdmin} 
-              className="text-orange-400 hover:text-orange-300 font-bold transition-colors cursor-pointer flex items-center gap-1 bg-slate-800/80 px-2.5 py-0.5 rounded-md border border-slate-700"
+              className="text-white/60 hover:text-white font-semibold transition-colors cursor-pointer flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-white/15"
             >
               <Settings className="w-3 h-3" />
               <span>Admin</span>
@@ -252,12 +252,12 @@ export default function Header({
                     <button
                       key={idx}
                       onClick={() => handleMenuItemClick(item)}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-500/10 transition-all cursor-pointer ml-1"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold text-sm shadow-lg shadow-[#ab0310]/25 transition-all cursor-pointer ml-1"
                     >
                       <ShoppingBag className="w-4 h-4" />
                       <span>Warenkorb</span>
                       {cartTotalItems > 0 && (
-                        <span className="ml-0.5 bg-white text-blue-600 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">
+                        <span className="ml-0.5 bg-white text-[#ab0310] text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                           {cartTotalItems}
                         </span>
                       )}
@@ -270,10 +270,10 @@ export default function Header({
                     key={idx}
                     href={menuItemHref(item)}
                     onClick={(e) => handleMenuItemClick(item, e)}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap no-underline ${
+                    className={`px-3 py-2 rounded-full text-[15px] font-medium transition-all cursor-pointer whitespace-nowrap no-underline ${
                       isActive
-                        ? "text-red-600 bg-red-50 border border-red-100 shadow-xs font-bold"
-                        : "text-slate-700 hover:text-blue-600 hover:bg-slate-100"
+                        ? "text-[#ab0310] bg-[#ab0310]/[.07] font-semibold"
+                        : "text-slate-800 hover:text-[#ab0310] hover:bg-black/[.04]"
                     }`}
                   >
                     {item.name}
@@ -450,7 +450,7 @@ export default function Header({
                   }}
                   className="w-full bg-slate-900 text-white text-center py-3 rounded-xl text-xs font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-2 border border-slate-800 shadow-sm active:scale-95 cursor-pointer"
                 >
-                  <Settings className="w-4 h-4 text-[#FF5E2E]" />
+                  <Settings className="w-4 h-4 text-[#C8102E]" />
                   <span>Admin-Bereich öffnen</span>
                 </button>
               </div>

@@ -935,7 +935,7 @@ export default function App() {
           ) : (
             // Noch keine echten Daten -> Ladeanzeige (kein voreiliges 404/Uebersicht).
             <div className="min-h-[60vh] max-w-3xl mx-auto px-4 py-20 text-center">
-              <div className="inline-block w-8 h-8 border-2 border-slate-300 border-t-[#FF5E2E] rounded-full animate-spin mb-4" />
+              <div className="inline-block w-8 h-8 border-2 border-slate-300 border-t-[#C8102E] rounded-full animate-spin mb-4" />
               <p className="text-slate-500 text-sm">Beitrag wird geladen …</p>
             </div>
           )
