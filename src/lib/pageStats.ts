@@ -1,3 +1,4 @@
+import { idleGate } from "./idle";
 // Einfacher, cookieloser eigener Seitenzähler (aggregiert & anonym).
 // Zählt pro Bereich/URL die Aufrufe hoch – ohne Cookies, ohne personenbezogene
 // Daten – daher DSGVO-unkritisch und unabhängig vom Cookie-Consent.
@@ -101,6 +102,7 @@ export function aggregateDays(
 export async function recordPageView(routeKey: string): Promise<void> {
   try {
     if (await shouldSkipTracking()) return; // eigene/Büro-Besuche nicht zählen
+    await idleGate; // Firebase erst laden, wenn die Seite steht
     const [{ db }, { doc, setDoc, increment }] = await Promise.all([
       import("./firebase"),
       import("firebase/firestore"),

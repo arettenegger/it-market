@@ -29,6 +29,7 @@ const ProductPage = lazy(() => import("./components/ProductPage"));
 import { Product, CartItem, BlogPost, ConfiguratorData, Review, Category, PageSeo, HomeVideo, DEFAULT_HOME_VIDEOS, formatPrice, registerCategorySpecLabels } from "./types";
 import { productSlug, resolveProduct, categoryIdFromName, blogSlug, resolveBlogPost } from "./lib/slug";
 import { setWebMcpProducts } from "./lib/webmcp";
+import { idleGate } from "./lib/idle";
 import { DEFAULT_CONFIGURATOR_DATA, REVIEWS, CATEGORIES } from "./data";
 import { initAnalytics, trackPageView } from "./lib/analytics";
 import { descriptionToPlain } from "./components/ProductDescription";
@@ -152,6 +153,8 @@ export default function App() {
     (async () => {
       // Firebase-Auth erst nach dem ersten Rendern laden, damit das schwere
       // Firebase-SDK nicht den initialen Seitenaufbau (Mobile-Performance) blockiert.
+      await idleGate;
+      if (!active) return;
       const [{ auth }, { onAuthStateChanged }] = await Promise.all([
         import("./lib/firebase"),
         import("firebase/auth"),
@@ -324,6 +327,7 @@ export default function App() {
 
     (async () => {
       try {
+        await idleGate;
         const [{ SHOP_DOC_REF }, { onSnapshot }] = await Promise.all([
           import("./lib/firebase"),
           import("firebase/firestore"),
