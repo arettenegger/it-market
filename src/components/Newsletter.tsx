@@ -122,7 +122,7 @@ export default function Newsletter() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-blue-600/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="bg-[#ab0310] hover:bg-[#86020c] active:scale-95 text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-blue-600/20 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <span>{isSubmitting ? "Wird gesendet..." : "Jetzt anmelden"}</span>
                   <Send className="w-3.5 h-3.5" />

@@ -1999,10 +1999,10 @@ export default function AdminPanel({
     return (
       <div className="fixed inset-0 z-50 bg-slate-950 text-slate-100 flex items-center justify-center p-4 animate-fadeIn">
         <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#FF5E2E] via-amber-500 to-cyan-500" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#C8102E] via-amber-500 to-cyan-500" />
           
           <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-2xl bg-[#FF5E2E]/10 border border-[#FF5E2E]/20 flex items-center justify-center text-[#FF5E2E] mx-auto mb-3 shadow-lg shadow-[#FF5E2E]/10">
+            <div className="w-16 h-16 rounded-2xl bg-[#C8102E]/10 border border-[#C8102E]/20 flex items-center justify-center text-[#C8102E] mx-auto mb-3 shadow-lg shadow-[#C8102E]/10">
               <Shield className="w-8 h-8" />
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[11px] font-bold uppercase tracking-wider mb-1">
@@ -2033,7 +2033,7 @@ export default function AdminPanel({
                     value={mfaCode}
                     onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                     placeholder="123456"
-                    className="w-full bg-slate-950 border border-slate-800 focus:border-[#FF5E2E] rounded-xl px-4 py-3 text-center text-lg font-mono tracking-[0.4em] text-white outline-none transition-all"
+                    className="w-full bg-slate-950 border border-slate-800 focus:border-[#C8102E] rounded-xl px-4 py-3 text-center text-lg font-mono tracking-[0.4em] text-white outline-none transition-all"
                   />
                   {fbAuthError && (
                     <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-400 text-xs font-semibold">{fbAuthError}</div>
@@ -2041,7 +2041,7 @@ export default function AdminPanel({
                   <button
                     type="submit"
                     disabled={fbAuthLoading}
-                    className="w-full py-3 bg-gradient-to-r from-[#FF5E2E] to-amber-500 hover:from-[#ff4d17] hover:to-amber-400 text-white font-extrabold text-xs rounded-xl shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
+                    className="w-full py-3 bg-gradient-to-r from-[#C8102E] to-amber-500 hover:from-[#ff4d17] hover:to-amber-400 text-white font-extrabold text-xs rounded-xl shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
                   >
                     {fbAuthLoading ? <RefreshCw className="w-4 h-4 animate-spin text-white" /> : <LogIn className="w-4 h-4" />}
                     <span>Bestätigen & anmelden</span>
@@ -2068,7 +2068,7 @@ export default function AdminPanel({
                       value={emailInput}
                       onChange={(e) => setEmailInput(e.target.value)}
                       placeholder="admin@ihredomaene.de"
-                      className="w-full bg-slate-950 border border-slate-800 focus:border-[#FF5E2E] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white outline-none transition-all"
+                      className="w-full bg-slate-950 border border-slate-800 focus:border-[#C8102E] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -2085,7 +2085,7 @@ export default function AdminPanel({
                       value={passwordInput}
                       onChange={(e) => setPasswordInput(e.target.value)}
                       placeholder="••••••••••••"
-                      className="w-full bg-slate-950 border border-slate-800 focus:border-[#FF5E2E] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white outline-none transition-all"
+                      className="w-full bg-slate-950 border border-slate-800 focus:border-[#C8102E] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -2133,7 +2133,7 @@ export default function AdminPanel({
                 <button
                   type="submit"
                   disabled={fbAuthLoading}
-                  className="w-full py-3 bg-gradient-to-r from-[#FF5E2E] to-amber-500 hover:from-[#ff4d17] hover:to-amber-400 text-white font-extrabold text-xs rounded-xl shadow-lg shadow-[#FF5E2E]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-gradient-to-r from-[#C8102E] to-amber-500 hover:from-[#ff4d17] hover:to-amber-400 text-white font-extrabold text-xs rounded-xl shadow-lg shadow-[#C8102E]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   {fbAuthLoading ? (
                     <RefreshCw className="w-4 h-4 animate-spin text-white" />
@@ -2166,13 +2166,13 @@ export default function AdminPanel({
       {/* Top Banner Header */}
       <div className="px-6 py-4 bg-slate-950 border-b border-slate-800 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#FF5E2E]/10 flex items-center justify-center text-[#FF5E2E] border border-[#FF5E2E]/20">
+          <div className="w-10 h-10 rounded-xl bg-[#C8102E]/10 flex items-center justify-center text-[#C8102E] border border-[#C8102E]/20">
             <Settings className="w-5 h-5 animate-spin-slow" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="text-base font-extrabold font-display tracking-tight text-white">Administration</span>
-              <span className="bg-[#FF5E2E]/20 text-[#FF5E2E] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#FF5E2E]/20">
+              <span className="bg-[#C8102E]/20 text-[#C8102E] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#C8102E]/20">
                 Live Backend
               </span>
             </div>
@@ -2208,7 +2208,7 @@ export default function AdminPanel({
             onClick={onClose}
             className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-xl text-xs font-bold transition-all border border-slate-700 cursor-pointer text-slate-300"
           >
-            <ArrowLeft className="w-4 h-4 text-[#FF5E2E]" />
+            <ArrowLeft className="w-4 h-4 text-[#C8102E]" />
             Zurück zum Shop
           </button>
         </div>
@@ -2227,7 +2227,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("products")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "products" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2242,7 +2242,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("configurator")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "configurator" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2257,7 +2257,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("inquiries")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "inquiries" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2274,7 +2274,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("callbacks")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "callbacks" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2291,7 +2291,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("newsletter")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "newsletter" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2308,7 +2308,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("analytics")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "analytics" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2320,7 +2320,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("seo")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "seo"
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold"
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold"
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2332,7 +2332,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("homeseo")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "homeseo"
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold"
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold"
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2344,7 +2344,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("blog")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "blog" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2359,7 +2359,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("reviews")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "reviews" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2374,7 +2374,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("categories")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "categories" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2389,7 +2389,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("logo")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "logo" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2401,7 +2401,7 @@ export default function AdminPanel({
             onClick={() => setActiveTab("storage")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "storage" 
-                ? "bg-[#FF5E2E] text-white shadow-lg shadow-[#FF5E2E]/10 font-bold" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
                 : "text-slate-400 hover:text-white hover:bg-slate-900"
             }`}
           >
@@ -2418,7 +2418,7 @@ export default function AdminPanel({
               onClick={handleResetToDefaults}
               className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 rounded-lg text-xs font-semibold transition-all cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-[#FF5E2E]" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#C8102E]" />
               Katalog zurücksetzen
             </button>
             <div className="text-[10px] text-slate-600 font-mono text-center leading-relaxed">
@@ -2431,14 +2431,14 @@ export default function AdminPanel({
         <div className="md:hidden fixed bottom-0 inset-x-0 bg-slate-950 border-t border-slate-800 grid grid-cols-4 p-2 z-40 text-center">
           <button 
             onClick={() => setActiveTab("products")}
-            className={`flex flex-col items-center py-2 text-[10px] font-bold ${activeTab === "products" ? "text-[#FF5E2E]" : "text-slate-400"}`}
+            className={`flex flex-col items-center py-2 text-[10px] font-bold ${activeTab === "products" ? "text-[#C8102E]" : "text-slate-400"}`}
           >
             <Database className="w-4 h-4 mb-1" />
             Produkte
           </button>
           <button 
             onClick={() => setActiveTab("inquiries")}
-            className={`flex flex-col items-center py-2 text-[10px] font-bold relative ${activeTab === "inquiries" ? "text-[#FF5E2E]" : "text-slate-400"}`}
+            className={`flex flex-col items-center py-2 text-[10px] font-bold relative ${activeTab === "inquiries" ? "text-[#C8102E]" : "text-slate-400"}`}
           >
             <ClipboardList className="w-4 h-4 mb-1" />
             Anfragen
@@ -2448,7 +2448,7 @@ export default function AdminPanel({
           </button>
           <button 
             onClick={() => setActiveTab("callbacks")}
-            className={`flex flex-col items-center py-2 text-[10px] font-bold relative ${activeTab === "callbacks" ? "text-[#FF5E2E]" : "text-slate-400"}`}
+            className={`flex flex-col items-center py-2 text-[10px] font-bold relative ${activeTab === "callbacks" ? "text-[#C8102E]" : "text-slate-400"}`}
           >
             <PhoneCall className="w-4 h-4 mb-1" />
             Rückrufe
@@ -2458,7 +2458,7 @@ export default function AdminPanel({
           </button>
           <button 
             onClick={() => setActiveTab("analytics")}
-            className={`flex flex-col items-center py-2 text-[10px] font-bold ${activeTab === "analytics" ? "text-[#FF5E2E]" : "text-slate-400"}`}
+            className={`flex flex-col items-center py-2 text-[10px] font-bold ${activeTab === "analytics" ? "text-[#C8102E]" : "text-slate-400"}`}
           >
             <TrendingUp className="w-4 h-4 mb-1" />
             Statistik
@@ -2491,14 +2491,14 @@ export default function AdminPanel({
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
                   activeTab === tab.id
-                    ? "bg-[#FF5E2E] text-white shadow-md shadow-[#FF5E2E]/20"
+                    ? "bg-[#C8102E] text-white shadow-md shadow-[#C8102E]/20"
                     : "bg-slate-800 text-slate-300 border border-slate-700/60"
                 }`}
               >
                 <span>{tab.label}</span>
                 {tab.count !== undefined && tab.count > 0 && (
                   <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                    activeTab === tab.id ? "bg-white text-[#FF5E2E]" : "bg-slate-700 text-slate-300"
+                    activeTab === tab.id ? "bg-white text-[#C8102E]" : "bg-slate-700 text-slate-300"
                   }`}>
                     {tab.count}
                   </span>
@@ -2593,7 +2593,7 @@ export default function AdminPanel({
                     placeholder="Produkte durchsuchen..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-200 outline-none focus:border-[#FF5E2E] transition-all"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-sm text-slate-200 outline-none focus:border-[#C8102E] transition-all"
                   />
                 </div>
 
@@ -2644,7 +2644,7 @@ export default function AdminPanel({
                   <button
                     type="button"
                     onClick={handleStartAdd}
-                    className="bg-[#FF5E2E] hover:bg-[#ff7347] text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#FF5E2E]/20 active:scale-95"
+                    className="bg-[#C8102E] hover:bg-[#ff7347] text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#C8102E]/20 active:scale-95"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Produkt anlegen</span>
@@ -2708,18 +2708,18 @@ export default function AdminPanel({
                         <div 
                           key={prod.id} 
                           className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors hover:bg-slate-900/40 text-left ${
-                            editingProduct?.id === prod.id ? "bg-[#FF5E2E]/5 border-l-2 border-[#FF5E2E]" : ""
+                            editingProduct?.id === prod.id ? "bg-[#C8102E]/5 border-l-2 border-[#C8102E]" : ""
                           }`}
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-[10px] font-bold text-[#FF5E2E] font-mono border border-slate-800 shrink-0">
+                            <div className="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-[10px] font-bold text-[#C8102E] font-mono border border-slate-800 shrink-0">
                               {prod.category.substring(0, 3).toUpperCase()}
                             </div>
                             <div>
                               <div className="flex items-center gap-2">
                                 <h4 className="text-sm font-bold text-white font-display leading-snug">{prod.name}</h4>
                                 {prod.isBestseller && (
-                                  <span className="bg-[#FF5E2E]/10 text-[#FF5E2E] text-[9px] font-extrabold px-1.5 py-0.2 rounded border border-[#FF5E2E]/20">
+                                  <span className="bg-[#C8102E]/10 text-[#C8102E] text-[9px] font-extrabold px-1.5 py-0.2 rounded border border-[#C8102E]/20">
                                     Bestseller
                                   </span>
                                 )}
@@ -2774,7 +2774,7 @@ export default function AdminPanel({
                 {/* Right Side: Add / Edit Panel Form */}
                 <div className="bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-xl text-left">
                   <div className="p-4 border-b border-slate-800 bg-slate-950/80 flex items-center gap-2">
-                    <FolderPlus className="w-4 h-4 text-[#FF5E2E]" />
+                    <FolderPlus className="w-4 h-4 text-[#C8102E]" />
                     <h3 className="text-sm font-extrabold text-white font-display">
                       {isAddingNew ? "Neues Produkt erstellen" : editingProduct ? "Produkt bearbeiten" : "Produktpflege-Assistent"}
                     </h3>
@@ -2799,7 +2799,7 @@ export default function AdminPanel({
                           value={formName}
                           onChange={(e) => setFormName(e.target.value)}
                           placeholder="z.B. Pro Dome 4K"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all"
                         />
                       </div>
 
@@ -2811,7 +2811,7 @@ export default function AdminPanel({
                             <button
                               type="button"
                               onClick={() => setFormSlug(slugify(formName))}
-                              className="text-[10px] text-[#FF5E2E] hover:text-[#ff7a52] font-semibold underline cursor-pointer"
+                              className="text-[10px] text-[#C8102E] hover:text-[#ff7a52] font-semibold underline cursor-pointer"
                             >
                               Aus Name erzeugen
                             </button>
@@ -2824,7 +2824,7 @@ export default function AdminPanel({
                             value={formSlug}
                             onChange={(e) => setFormSlug(e.target.value)}
                             placeholder={formName.trim() ? slugify(formName) : "z.B. reolink-video-doorbell"}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all font-mono"
+                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all font-mono"
                           />
                         </div>
                         <span className="text-[10px] text-slate-500 block mt-1">
@@ -2842,7 +2842,7 @@ export default function AdminPanel({
                           value={formArticleNumber}
                           onChange={(e) => setFormArticleNumber(e.target.value)}
                           placeholder="z.B. CAM-4K-001 (nicht auf der Website sichtbar)"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all"
                         />
                       </div>
 
@@ -2854,7 +2854,7 @@ export default function AdminPanel({
                             <button
                               type="button"
                               onClick={handleAddNewCategoryInline}
-                              className="text-[10px] text-[#FF5E2E] hover:underline font-extrabold flex items-center gap-1 cursor-pointer"
+                              className="text-[10px] text-[#C8102E] hover:underline font-extrabold flex items-center gap-1 cursor-pointer"
                             >
                               <Plus className="w-3 h-3" />
                               Neue Gruppe
@@ -2869,7 +2869,7 @@ export default function AdminPanel({
                                 setFormCategory(e.target.value);
                               }
                             }}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all"
+                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all"
                           >
                             {Array.from(new Set([
                               ...categories.map(c => c.name),
@@ -2883,7 +2883,7 @@ export default function AdminPanel({
                                 {catName}
                               </option>
                             ))}
-                            <option value="__new__" className="text-[#FF5E2E] font-bold">+ Neue Produktgruppe anlegen...</option>
+                            <option value="__new__" className="text-[#C8102E] font-bold">+ Neue Produktgruppe anlegen...</option>
                           </select>
                         </div>
 
@@ -2893,7 +2893,7 @@ export default function AdminPanel({
                           <select
                             value={formInStock ? "yes" : "no"}
                             onChange={(e) => setFormInStock(e.target.value === "yes")}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all"
+                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all"
                           >
                             <option value="yes">Auf Lager</option>
                             <option value="no">Ausverkauft</option>
@@ -2907,7 +2907,7 @@ export default function AdminPanel({
                         <select
                           value={formShippingStatus}
                           onChange={(e) => setFormShippingStatus(e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all"
                         >
                           <option value="5-7 Werktage">5-7 Werktage</option>
                           <option value="Sofort lieferbar (1-2 Werktage)">Sofort lieferbar (1-2 Werktage)</option>
@@ -2929,7 +2929,7 @@ export default function AdminPanel({
                             min={0}
                             value={formPrice}
                             onChange={(e) => setFormPrice(Number(e.target.value))}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all font-mono"
+                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all font-mono"
                           />
                         </div>
 
@@ -2943,7 +2943,7 @@ export default function AdminPanel({
                             min={0}
                             value={formOldPrice}
                             onChange={(e) => setFormOldPrice(Number(e.target.value))}
-                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all font-mono"
+                            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all font-mono"
                           />
                         </div>
                       </div>
@@ -2953,8 +2953,8 @@ export default function AdminPanel({
                         <div className="flex items-center justify-between mb-1">
                           <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kurzbeschreibung <span className="text-slate-500 normal-case font-normal">(für die Karte auf der Kategorieseite)</span></label>
                           <div className="flex rounded-md overflow-hidden border border-slate-700 text-[10px] font-bold">
-                            <button type="button" onClick={() => setShortDescMode("text")} className={`px-2.5 py-0.5 transition-colors ${shortDescMode === "text" ? "bg-[#FF5E2E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>Text</button>
-                            <button type="button" onClick={() => setShortDescMode("html")} className={`px-2.5 py-0.5 transition-colors ${shortDescMode === "html" ? "bg-[#FF5E2E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>HTML</button>
+                            <button type="button" onClick={() => setShortDescMode("text")} className={`px-2.5 py-0.5 transition-colors ${shortDescMode === "text" ? "bg-[#C8102E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>Text</button>
+                            <button type="button" onClick={() => setShortDescMode("html")} className={`px-2.5 py-0.5 transition-colors ${shortDescMode === "html" ? "bg-[#C8102E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>HTML</button>
                           </div>
                         </div>
                         <textarea
@@ -2964,7 +2964,7 @@ export default function AdminPanel({
                           placeholder={shortDescMode === "html"
                             ? 'HTML erlaubt, z. B. <b>fett</b>, <a href="/kontakt/">Link</a>, <br>'
                             : "1–2 kurze Sätze. Leer lassen = es wird automatisch der Anfang der Beschreibung verwendet."}
-                          className={`w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all resize-y ${shortDescMode === "html" ? "font-mono text-xs leading-relaxed" : "text-sm"}`}
+                          className={`w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all resize-y ${shortDescMode === "html" ? "font-mono text-xs leading-relaxed" : "text-sm"}`}
                         />
                         {shortDescMode === "html" && formShortDescription.trim() && (
                           <div className="mt-2">
@@ -2982,8 +2982,8 @@ export default function AdminPanel({
                         <div className="flex items-center justify-between mb-1">
                           <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Beschreibung</label>
                           <div className="flex rounded-md overflow-hidden border border-slate-700 text-[10px] font-bold">
-                            <button type="button" onClick={() => setDescMode("text")} className={`px-2.5 py-0.5 transition-colors ${descMode === "text" ? "bg-[#FF5E2E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>Text</button>
-                            <button type="button" onClick={() => setDescMode("html")} className={`px-2.5 py-0.5 transition-colors ${descMode === "html" ? "bg-[#FF5E2E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>HTML</button>
+                            <button type="button" onClick={() => setDescMode("text")} className={`px-2.5 py-0.5 transition-colors ${descMode === "text" ? "bg-[#C8102E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>Text</button>
+                            <button type="button" onClick={() => setDescMode("html")} className={`px-2.5 py-0.5 transition-colors ${descMode === "html" ? "bg-[#C8102E] text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>HTML</button>
                           </div>
                         </div>
                         <textarea
@@ -2993,7 +2993,7 @@ export default function AdminPanel({
                           placeholder={descMode === "html"
                             ? 'HTML erlaubt, z. B. <b>fett</b>, <ul><li>Punkt</li></ul>, <a href="/kontakt/">Link</a>, <br>'
                             : "Produktbeschreibung. Leerzeile = Absatz. Zeilen mit • werden zu einer Aufzählung."}
-                          className={`w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#FF5E2E] transition-all resize-y min-h-[11rem] ${descMode === "html" ? "font-mono text-xs leading-relaxed" : "text-sm"}`}
+                          className={`w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all resize-y min-h-[11rem] ${descMode === "html" ? "font-mono text-xs leading-relaxed" : "text-sm"}`}
                         />
                         {descMode === "html" && (
                           <div className="mt-2">
@@ -3013,7 +3013,7 @@ export default function AdminPanel({
                           {/* Choose file / Drag & drop */}
                           <div className="flex gap-2">
                             <label className="flex-grow flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 p-2 rounded-lg cursor-pointer transition-all">
-                              <Upload className="w-3.5 h-3.5 text-[#FF5E2E]" />
+                              <Upload className="w-3.5 h-3.5 text-[#C8102E]" />
                               <span className="text-[11px] font-semibold">Bild hochladen / komprimieren</span>
                               <input 
                                 type="file" 
@@ -3036,7 +3036,7 @@ export default function AdminPanel({
                           </div>
 
                           {isUploadingImage && (
-                            <div className="text-[9px] text-[#FF5E2E] animate-pulse">
+                            <div className="text-[9px] text-[#C8102E] animate-pulse">
                               Bild wird optimiert (maximal 500x500px, JPEG-Komprimierung)...
                             </div>
                           )}
@@ -3049,7 +3049,7 @@ export default function AdminPanel({
                               value={formImage.startsWith("data:") ? "" : formImage}
                               onChange={(e) => setFormImage(e.target.value)}
                               placeholder="https://images.unsplash.com/... oder leer lassen"
-                              className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 outline-none focus:border-[#FF5E2E] transition-all font-mono text-[11px]"
+                              className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 outline-none focus:border-[#C8102E] transition-all font-mono text-[11px]"
                             />
                           </div>
 
@@ -3062,7 +3062,7 @@ export default function AdminPanel({
                               onChange={(e) => setFormImageAlt(e.target.value)}
                               placeholder="z. B. SwitchBot Video-Türklingel mit Kamera, weiß"
                               maxLength={125}
-                              className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 outline-none focus:border-[#FF5E2E] transition-all text-[11px]"
+                              className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-slate-200 outline-none focus:border-[#C8102E] transition-all text-[11px]"
                             />
                             <span className="block text-[9px] text-slate-500 leading-snug">
                               Beschreibt das Foto für Google &amp; Screenreader. Leer lassen = automatisch der Produktname.
@@ -3142,7 +3142,7 @@ export default function AdminPanel({
                             type="checkbox"
                             checked={formIsBestseller}
                             onChange={(e) => setFormIsBestseller(e.target.checked)}
-                            className="rounded border-slate-700 text-[#FF5E2E] focus:ring-0 bg-slate-950 w-4 h-4 cursor-pointer"
+                            className="rounded border-slate-700 text-[#C8102E] focus:ring-0 bg-slate-950 w-4 h-4 cursor-pointer"
                           />
                           <div>
                             <span className="text-xs text-white font-bold block">Bestseller (im Bestseller-Bereich anzeigen)</span>
@@ -3160,7 +3160,7 @@ export default function AdminPanel({
                             placeholder="Neues Feature eingeben"
                             value={newFeatureText}
                             onChange={(e) => setNewFeatureText(e.target.value)}
-                            className="flex-grow bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-[11px] outline-none focus:border-[#FF5E2E]"
+                            className="flex-grow bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-[11px] outline-none focus:border-[#C8102E]"
                           />
                           <button
                             type="button"
@@ -3204,7 +3204,7 @@ export default function AdminPanel({
                         </button>
                         <button
                           type="submit"
-                          className="flex-1 bg-[#FF5E2E] hover:bg-[#ff7347] text-white py-2.5 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                          className="flex-1 bg-[#C8102E] hover:bg-[#ff7347] text-white py-2.5 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Speichern
@@ -3230,7 +3230,7 @@ export default function AdminPanel({
                 </div>
                 <div className="text-right">
                   <span className="text-xs text-slate-400 block">Kalkulierter Gesamtwert</span>
-                  <span className="text-lg font-extrabold text-[#FF5E2E] font-mono">{totalInquiriesVal}€</span>
+                  <span className="text-lg font-extrabold text-[#C8102E] font-mono">{totalInquiriesVal}€</span>
                 </div>
               </div>
 
@@ -3258,7 +3258,7 @@ export default function AdminPanel({
                       {/* Header line */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-850">
                         <div className="flex items-center gap-2.5">
-                          <span className="bg-[#FF5E2E]/10 text-[#FF5E2E] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#FF5E2E]/20">
+                          <span className="bg-[#C8102E]/10 text-[#C8102E] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#C8102E]/20">
                             ID: {inq.id}
                           </span>
                           <span className="text-[11px] text-slate-500 flex items-center gap-1 font-mono">
@@ -3394,13 +3394,13 @@ export default function AdminPanel({
                             onClick={() => handleToggleCallbackStatus(call.id)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
                               call.status === "Offen"
-                                ? "bg-[#FF5E2E]/10 text-[#FF5E2E] border-[#FF5E2E]/20 hover:bg-[#FF5E2E]/25"
+                                ? "bg-[#C8102E]/10 text-[#C8102E] border-[#C8102E]/20 hover:bg-[#C8102E]/25"
                                 : "bg-emerald-500/10 text-emerald-400 border-emerald-500/25 hover:bg-emerald-500/20"
                             }`}
                           >
                             {call.status === "Offen" ? (
                               <>
-                                <span className="w-1.5 h-1.5 bg-[#FF5E2E] rounded-full animate-ping"></span>
+                                <span className="w-1.5 h-1.5 bg-[#C8102E] rounded-full animate-ping"></span>
                                 <span>Offen (Als Erledigt markieren)</span>
                               </>
                             ) : (
@@ -3569,7 +3569,7 @@ export default function AdminPanel({
             <div className="space-y-6 animate-fadeIn pb-12 text-left">
               <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-xl">
                 <div className="flex items-center gap-2 mb-2">
-                  <Search className="w-5 h-5 text-[#FF5E2E]" />
+                  <Search className="w-5 h-5 text-[#C8102E]" />
                   <h3 className="text-lg font-extrabold text-white font-display">SEO &amp; Meta-Daten</h3>
                 </div>
                 <p className="text-xs text-slate-400 mb-4 leading-relaxed">
@@ -3577,7 +3577,7 @@ export default function AdminPanel({
                 </p>
                 <div className="flex gap-2 flex-wrap">
                   {([["pages", "Unterseiten"], ["blog", "Blog-Artikel"], ["products", "Produkte"], ["baseconfigs", "Basiskonfigurationen"]] as const).map(([id, label]) => (
-                    <button key={id} type="button" onClick={() => setSeoSection(id)} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${seoSection === id ? "bg-[#FF5E2E] text-white" : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"}`}>{label}</button>
+                    <button key={id} type="button" onClick={() => setSeoSection(id)} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${seoSection === id ? "bg-[#C8102E] text-white" : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"}`}>{label}</button>
                   ))}
                 </div>
               </div>
@@ -3595,17 +3595,17 @@ export default function AdminPanel({
                         <div className="grid gap-3">
                           <div>
                             <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">SEO-Titel</label>
-                            <input value={v.title || ""} onChange={(e) => setSeoPageDraft((d) => ({ ...d, [r.key]: { ...d[r.key], title: e.target.value } }))} placeholder="Wird sonst automatisch gesetzt" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1" />
+                            <input value={v.title || ""} onChange={(e) => setSeoPageDraft((d) => ({ ...d, [r.key]: { ...d[r.key], title: e.target.value } }))} placeholder="Wird sonst automatisch gesetzt" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
                             <span className={`text-[10px] ${(v.title || "").length > 60 ? "text-amber-400" : "text-slate-500"}`}>{(v.title || "").length}/60 Zeichen</span>
                           </div>
                           <div>
                             <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Meta-Beschreibung</label>
-                            <textarea value={v.description || ""} onChange={(e) => setSeoPageDraft((d) => ({ ...d, [r.key]: { ...d[r.key], description: e.target.value } }))} rows={2} placeholder="1–2 Sätze, die bei Google unter dem Titel erscheinen" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1 resize-none" />
+                            <textarea value={v.description || ""} onChange={(e) => setSeoPageDraft((d) => ({ ...d, [r.key]: { ...d[r.key], description: e.target.value } }))} rows={2} placeholder="1–2 Sätze, die bei Google unter dem Titel erscheinen" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1 resize-none" />
                             <span className={`text-[10px] ${(v.description || "").length > 160 ? "text-amber-400" : "text-slate-500"}`}>{(v.description || "").length}/160 Zeichen</span>
                           </div>
                           <div>
                             <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Keywords (kommagetrennt)</label>
-                            <input value={v.keywords || ""} onChange={(e) => setSeoPageDraft((d) => ({ ...d, [r.key]: { ...d[r.key], keywords: e.target.value } }))} placeholder="z. B. IP-Kamera, Überwachung, Netzwerk" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1" />
+                            <input value={v.keywords || ""} onChange={(e) => setSeoPageDraft((d) => ({ ...d, [r.key]: { ...d[r.key], keywords: e.target.value } }))} placeholder="z. B. IP-Kamera, Überwachung, Netzwerk" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
                           </div>
                         </div>
                       </div>
@@ -3624,15 +3624,15 @@ export default function AdminPanel({
                       <div className="grid gap-3">
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">SEO-Titel</label>
-                          <input value={p.seoTitle || ""} onChange={(e) => setSeoBlogDraft((d) => d.map((x, xi) => (xi === i ? { ...x, seoTitle: e.target.value } : x)))} placeholder={p.title} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1" />
+                          <input value={p.seoTitle || ""} onChange={(e) => setSeoBlogDraft((d) => d.map((x, xi) => (xi === i ? { ...x, seoTitle: e.target.value } : x)))} placeholder={p.title} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
                         </div>
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Meta-Beschreibung</label>
-                          <textarea value={p.metaDescription || ""} onChange={(e) => setSeoBlogDraft((d) => d.map((x, xi) => (xi === i ? { ...x, metaDescription: e.target.value } : x)))} rows={2} placeholder={p.excerpt} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1 resize-none" />
+                          <textarea value={p.metaDescription || ""} onChange={(e) => setSeoBlogDraft((d) => d.map((x, xi) => (xi === i ? { ...x, metaDescription: e.target.value } : x)))} rows={2} placeholder={p.excerpt} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1 resize-none" />
                         </div>
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Keywords / Tags (kommagetrennt)</label>
-                          <TagInput tags={p.tags || []} onChange={(tags) => setSeoBlogDraft((d) => d.map((x, xi) => (xi === i ? { ...x, tags } : x)))} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1" />
+                          <TagInput tags={p.tags || []} onChange={(tags) => setSeoBlogDraft((d) => d.map((x, xi) => (xi === i ? { ...x, tags } : x)))} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
                         </div>
                       </div>
                     </div>
@@ -3650,15 +3650,15 @@ export default function AdminPanel({
                       <div className="grid gap-3">
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">SEO-Titel</label>
-                          <input value={p.seoTitle || ""} onChange={(e) => setSeoProductDraft((d) => d.map((x, xi) => (xi === i ? { ...x, seoTitle: e.target.value } : x)))} placeholder={p.name} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1" />
+                          <input value={p.seoTitle || ""} onChange={(e) => setSeoProductDraft((d) => d.map((x, xi) => (xi === i ? { ...x, seoTitle: e.target.value } : x)))} placeholder={p.name} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
                         </div>
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Meta-Beschreibung</label>
-                          <textarea value={p.metaDescription || ""} onChange={(e) => setSeoProductDraft((d) => d.map((x, xi) => (xi === i ? { ...x, metaDescription: e.target.value } : x)))} rows={2} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1 resize-none" />
+                          <textarea value={p.metaDescription || ""} onChange={(e) => setSeoProductDraft((d) => d.map((x, xi) => (xi === i ? { ...x, metaDescription: e.target.value } : x)))} rows={2} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1 resize-none" />
                         </div>
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Keywords (kommagetrennt)</label>
-                          <input value={p.keywords || ""} onChange={(e) => setSeoProductDraft((d) => d.map((x, xi) => (xi === i ? { ...x, keywords: e.target.value } : x)))} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1" />
+                          <input value={p.keywords || ""} onChange={(e) => setSeoProductDraft((d) => d.map((x, xi) => (xi === i ? { ...x, keywords: e.target.value } : x)))} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
                         </div>
                       </div>
                     </div>
@@ -3677,15 +3677,15 @@ export default function AdminPanel({
                       <div className="grid gap-3">
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">SEO-Titel</label>
-                          <input value={c.seoTitle || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, seoTitle: e.target.value } : x)))} placeholder={c.name} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1" />
+                          <input value={c.seoTitle || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, seoTitle: e.target.value } : x)))} placeholder={c.name} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
                         </div>
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Meta-Beschreibung</label>
-                          <textarea value={c.metaDescription || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, metaDescription: e.target.value } : x)))} rows={2} placeholder={c.description || ""} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1 resize-none" />
+                          <textarea value={c.metaDescription || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, metaDescription: e.target.value } : x)))} rows={2} placeholder={c.description || ""} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1 resize-none" />
                         </div>
                         <div>
                           <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Keywords (kommagetrennt)</label>
-                          <input value={c.keywords || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, keywords: e.target.value } : x)))} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E] mt-1" />
+                          <input value={c.keywords || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, keywords: e.target.value } : x)))} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
                         </div>
                       </div>
                     </div>
@@ -3705,7 +3705,7 @@ export default function AdminPanel({
               <div className="bg-slate-950 rounded-2xl border border-slate-800 p-5 shadow-lg">
                 <div className="flex items-center justify-between mb-3 flex-wrap gap-3">
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-[#FF5E2E]" />
+                    <TrendingUp className="w-5 h-5 text-[#C8102E]" />
                     <h3 className="text-base font-extrabold text-white">Website-Aufrufe je Bereich</h3>
                   </div>
                   <div className="flex items-center gap-2">
@@ -3733,7 +3733,7 @@ export default function AdminPanel({
                       onClick={() => setStatsRange(opt.key)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         statsRange === opt.key
-                          ? "bg-[#FF5E2E] text-white shadow"
+                          ? "bg-[#C8102E] text-white shadow"
                           : "text-slate-400 hover:text-white hover:bg-slate-800"
                       }`}
                     >
@@ -3763,7 +3763,7 @@ export default function AdminPanel({
                         <div key={route} className="flex items-center gap-3">
                           <span className="text-xs font-mono text-slate-300 w-32 sm:w-44 truncate" title={route}>{route}</span>
                           <div className="flex-1 bg-slate-900 rounded-full h-3 overflow-hidden">
-                            <div className="h-full bg-[#FF5E2E] rounded-full" style={{ width: `${(Number(count) / max) * 100}%` }} />
+                            <div className="h-full bg-[#C8102E] rounded-full" style={{ width: `${(Number(count) / max) * 100}%` }} />
                           </div>
                           <span className="text-xs font-bold text-white w-12 text-right">{count as number}</span>
                         </div>
@@ -3786,7 +3786,7 @@ export default function AdminPanel({
                 <div className="bg-slate-950 rounded-2xl border border-slate-800 p-5 shadow-lg">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Produkte im Katalog</span>
-                    <div className="w-8 h-8 rounded-lg bg-[#FF5E2E]/10 flex items-center justify-center text-[#FF5E2E]">
+                    <div className="w-8 h-8 rounded-lg bg-[#C8102E]/10 flex items-center justify-center text-[#C8102E]">
                       <Package className="w-4 h-4" />
                     </div>
                   </div>
@@ -3875,7 +3875,7 @@ export default function AdminPanel({
                           </div>
                           <div className="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-850">
                             <div 
-                              className="bg-[#FF5E2E] h-full rounded-full transition-all duration-1000"
+                              className="bg-[#C8102E] h-full rounded-full transition-all duration-1000"
                               style={{ width: `${percentage}%` }}
                             />
                           </div>
@@ -3946,7 +3946,7 @@ export default function AdminPanel({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-xl">
                 <div>
                   <div className="flex items-center gap-2">
-                    <BookOpen className="w-5 h-5 text-[#FF5E2E]" />
+                    <BookOpen className="w-5 h-5 text-[#C8102E]" />
                     <h3 className="text-lg font-extrabold text-white font-display">
                       Blog & Magazin Verwaltung
                     </h3>
@@ -3970,7 +3970,7 @@ export default function AdminPanel({
 
                   <button
                     onClick={handleNewBlogPost}
-                    className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#FF5E2E]/20 cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#C8102E]/20 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     Neuer Artikel
@@ -4036,7 +4036,7 @@ export default function AdminPanel({
                     placeholder="Titel, Tags oder Schlagwort..."
                     value={blogSearchQuery}
                     onChange={(e) => setBlogSearchQuery(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 outline-none focus:border-[#FF5E2E]"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 outline-none focus:border-[#C8102E]"
                   />
                 </div>
 
@@ -4045,7 +4045,7 @@ export default function AdminPanel({
                   <select
                     value={blogCategoryFilter}
                     onChange={(e) => setBlogCategoryFilter(e.target.value)}
-                    className="bg-slate-900 border border-slate-800 text-slate-200 text-xs rounded-lg px-3 py-1.5 outline-none focus:border-[#FF5E2E]"
+                    className="bg-slate-900 border border-slate-800 text-slate-200 text-xs rounded-lg px-3 py-1.5 outline-none focus:border-[#C8102E]"
                   >
                     <option value="Alle">Alle Kategorien</option>
                     {availableCategories.map((cat) => (
@@ -4114,7 +4114,7 @@ export default function AdminPanel({
                             <span>{post.date}</span>
                           </div>
 
-                          <h4 className="text-sm font-bold text-white line-clamp-2 leading-snug pt-0.5 mb-2 group-hover:text-[#FF5E2E] transition-colors">
+                          <h4 className="text-sm font-bold text-white line-clamp-2 leading-snug pt-0.5 mb-2 group-hover:text-[#C8102E] transition-colors">
                             {post.title}
                           </h4>
 
@@ -4216,7 +4216,7 @@ export default function AdminPanel({
                 {/* Header */}
                 <div className="flex justify-between items-center border-b border-slate-800 pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FF5E2E]/10 text-[#FF5E2E] flex items-center justify-center border border-[#FF5E2E]/20">
+                    <div className="w-10 h-10 rounded-xl bg-[#C8102E]/10 text-[#C8102E] flex items-center justify-center border border-[#C8102E]/20">
                       <BookOpen className="w-5 h-5" />
                     </div>
                     <div>
@@ -4302,7 +4302,7 @@ export default function AdminPanel({
                         value={blogTitle}
                         onChange={(e) => setBlogTitle(e.target.value)}
                         placeholder="z.B. 4K IP-Kamera vs. Full HD im Vergleich..."
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-[#FF5E2E]"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-[#C8102E]"
                       />
                     </div>
 
@@ -4354,7 +4354,7 @@ export default function AdminPanel({
                               setBlogCategory(e.target.value);
                             }
                           }}
-                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-[#C8102E]"
                         >
                           {availableCategories.map((cat) => (
                             <option key={cat} value={cat}>
@@ -4375,7 +4375,7 @@ export default function AdminPanel({
                         <button
                           type="button"
                           onClick={() => setBlogSlugInput(slugify(blogTitle))}
-                          className="text-[10px] text-[#FF5E2E] hover:text-[#ff7a52] font-semibold underline cursor-pointer"
+                          className="text-[10px] text-[#C8102E] hover:text-[#ff7a52] font-semibold underline cursor-pointer"
                         >
                           Aus Titel erzeugen
                         </button>
@@ -4388,7 +4388,7 @@ export default function AdminPanel({
                         value={blogSlugInput}
                         onChange={(e) => setBlogSlugInput(e.target.value)}
                         placeholder={blogTitle.trim() ? slugify(blogTitle) : "z.B. unifi-oder-tp-link"}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5E2E] font-mono"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#C8102E] font-mono"
                       />
                     </div>
                     <span className="text-[10px] text-slate-400 block mt-0.5">
@@ -4405,7 +4405,7 @@ export default function AdminPanel({
                       value={blogExcerpt}
                       onChange={(e) => setBlogExcerpt(e.target.value)}
                       placeholder="Eine prägnante Zusammenfassung für die Vorschaukarte..."
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-[#FF5E2E] resize-none"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white outline-none focus:border-[#C8102E] resize-none"
                     />
                   </div>
 
@@ -4421,7 +4421,7 @@ export default function AdminPanel({
                       value={blogContent}
                       onChange={(e) => setBlogContent(e.target.value)}
                       placeholder="Geben Sie hier den vollständigen Artikeltext ein..."
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-200 outline-none focus:border-[#FF5E2E] font-mono leading-relaxed resize-y"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-200 outline-none focus:border-[#C8102E] font-mono leading-relaxed resize-y"
                     />
                   </div>
 
@@ -4433,7 +4433,7 @@ export default function AdminPanel({
                         type="text"
                         value={blogAuthor}
                         onChange={(e) => setBlogAuthor(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5E2E]"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#C8102E]"
                       />
                     </div>
 
@@ -4444,7 +4444,7 @@ export default function AdminPanel({
                         value={blogDate}
                         onChange={(e) => setBlogDate(e.target.value)}
                         placeholder="z.B. 24. Juli 2026"
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5E2E]"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#C8102E]"
                       />
                     </div>
 
@@ -4455,7 +4455,7 @@ export default function AdminPanel({
                         value={blogReadTime}
                         onChange={(e) => setBlogReadTime(e.target.value)}
                         placeholder="z.B. 5 min Lesezeit"
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5E2E]"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#C8102E]"
                       />
                     </div>
 
@@ -4466,7 +4466,7 @@ export default function AdminPanel({
                         value={blogTags}
                         onChange={(e) => setBlogTags(e.target.value)}
                         placeholder="z.B. IP-Kamera, DSGVO, Überwachung, 4K, Smart Home"
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5E2E]"
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#C8102E]"
                       />
                       <span className="text-[10px] text-slate-400 block mt-0.5">SEO-Keywords & Schlüsselwörter für Suche & Google</span>
                     </div>
@@ -4478,7 +4478,7 @@ export default function AdminPanel({
                           type="datetime-local"
                           value={blogPublishAt}
                           onChange={(e) => setBlogPublishAt(e.target.value)}
-                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#C8102E]"
                         />
                         {blogPublishAt && (
                           <button
@@ -4508,8 +4508,8 @@ export default function AdminPanel({
                       )}
 
                       <div className="flex-1 w-full space-y-2">
-                        <label className="flex items-center justify-center gap-2 py-2.5 px-4 bg-slate-950 border border-dashed border-slate-700 hover:border-[#FF5E2E] rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
-                          <Upload className="w-4 h-4 text-[#FF5E2E]" />
+                        <label className="flex items-center justify-center gap-2 py-2.5 px-4 bg-slate-950 border border-dashed border-slate-700 hover:border-[#C8102E] rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                          <Upload className="w-4 h-4 text-[#C8102E]" />
                           <span>{isUploadingBlogImage ? "Bild wird verarbeitet..." : "Titelbild hochladen"}</span>
                           <input 
                             type="file" 
@@ -4523,7 +4523,7 @@ export default function AdminPanel({
                           value={blogImage}
                           onChange={(e) => setBlogImage(e.target.value)}
                           placeholder="Oder Bild-URL direkt eingeben (http/https)..."
-                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-1.5 text-[11px] text-slate-400 outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-1.5 text-[11px] text-slate-400 outline-none focus:border-[#C8102E]"
                         />
                       </div>
                     </div>
@@ -4537,7 +4537,7 @@ export default function AdminPanel({
                           type="checkbox"
                           checked={blogIsPublished}
                           onChange={(e) => setBlogIsPublished(e.target.checked)}
-                          className="w-4 h-4 rounded text-[#FF5E2E] focus:ring-0 bg-slate-950 border-slate-800"
+                          className="w-4 h-4 rounded text-[#C8102E] focus:ring-0 bg-slate-950 border-slate-800"
                         />
                         <span>Veröffentlicht (freigegeben)</span>
                       </label>
@@ -4547,7 +4547,7 @@ export default function AdminPanel({
                           type="checkbox"
                           checked={blogIsFeatured}
                           onChange={(e) => setBlogIsFeatured(e.target.checked)}
-                          className="w-4 h-4 rounded text-[#FF5E2E] focus:ring-0 bg-slate-950 border-slate-800"
+                          className="w-4 h-4 rounded text-[#C8102E] focus:ring-0 bg-slate-950 border-slate-800"
                         />
                         <span>Als Hero-Beitrag hervorheben</span>
                       </label>
@@ -4565,7 +4565,7 @@ export default function AdminPanel({
                       <button
                         type="submit"
                         disabled={isSavingBlog}
-                        className="px-6 py-2 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#FF5E2E]/20 cursor-pointer flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="px-6 py-2 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#C8102E]/20 cursor-pointer flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {isSavingBlog && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                         {isSavingBlog ? "Speichere & lade Bild…" : (isAddingNewBlog ? "Artikel erstellen" : "Änderungen speichern")}
@@ -5271,7 +5271,7 @@ export default function AdminPanel({
 
                 <button
                   onClick={handleNewReview}
-                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#FF5E2E]/20 cursor-pointer"
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#C8102E]/20 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   Neue Bewertung hinzufügen
@@ -5303,7 +5303,7 @@ export default function AdminPanel({
                           value={revName}
                           onChange={(e) => setRevName(e.target.value)}
                           placeholder="z.B. Dr. Thomas Weber"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
                       <div>
@@ -5313,7 +5313,7 @@ export default function AdminPanel({
                           value={revRole}
                           onChange={(e) => setRevRole(e.target.value)}
                           placeholder="z.B. Zahnarztpraxis"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
                       <div>
@@ -5321,7 +5321,7 @@ export default function AdminPanel({
                         <select
                           value={revRating}
                           onChange={(e) => setRevRating(Number(e.target.value))}
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         >
                           <option value={5}>★★★★★ (5 Sterne)</option>
                           <option value={4}>★★★★☆ (4 Sterne)</option>
@@ -5340,7 +5340,7 @@ export default function AdminPanel({
                           value={revDate}
                           onChange={(e) => setRevDate(e.target.value)}
                           placeholder="z.B. 14. Mai 2026"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
                       <div>
@@ -5351,7 +5351,7 @@ export default function AdminPanel({
                             value={revAvatar}
                             onChange={(e) => setRevAvatar(e.target.value)}
                             placeholder="https://..."
-                            className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E] font-mono"
+                            className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E] font-mono"
                           />
                           <label className="px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 shrink-0">
                             <Upload className="w-3.5 h-3.5 text-amber-400" />
@@ -5370,7 +5370,7 @@ export default function AdminPanel({
                         value={revComment}
                         onChange={(e) => setRevComment(e.target.value)}
                         placeholder="Erfahrungsbericht des Kunden..."
-                        className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                        className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                       />
                     </div>
 
@@ -5384,7 +5384,7 @@ export default function AdminPanel({
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-md shadow-[#FF5E2E]/20 cursor-pointer"
+                        className="px-6 py-2 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-md shadow-[#C8102E]/20 cursor-pointer"
                       >
                         Bewertung speichern
                       </button>
@@ -5459,7 +5459,7 @@ export default function AdminPanel({
                   value={homeSeoDraft.seoTitle || ""}
                   onChange={(e) => setHomeSeoDraft((d) => ({ ...d, seoTitle: e.target.value }))}
                   placeholder="Titel für Google / Browser-Tab (ca. 50–60 Zeichen)"
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                 />
                 <span className={`text-[10px] ${(homeSeoDraft.seoTitle || "").length > 60 ? "text-amber-400" : "text-slate-500"}`}>{(homeSeoDraft.seoTitle || "").length}/60 Zeichen</span>
               </div>
@@ -5470,7 +5470,7 @@ export default function AdminPanel({
                   value={homeSeoDraft.metaDescription || ""}
                   onChange={(e) => setHomeSeoDraft((d) => ({ ...d, metaDescription: e.target.value }))}
                   placeholder="1–2 Sätze, die bei Google unter dem Titel erscheinen (ca. 150–160 Zeichen)"
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                 />
                 <span className={`text-[10px] ${(homeSeoDraft.metaDescription || "").length > 160 ? "text-amber-400" : "text-slate-500"}`}>{(homeSeoDraft.metaDescription || "").length}/160 Zeichen</span>
               </div>
@@ -5481,7 +5481,7 @@ export default function AdminPanel({
                   value={homeSeoDraft.h1 || ""}
                   onChange={(e) => setHomeSeoDraft((d) => ({ ...d, h1: e.target.value }))}
                   placeholder="SEO-Hauptüberschrift der Startseite (für Suchmaschinen)"
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                 />
               </div>
               <button
@@ -5490,7 +5490,7 @@ export default function AdminPanel({
                   metaDescription: (homeSeoDraft.metaDescription || "").trim(),
                   h1: (homeSeoDraft.h1 || "").trim(),
                 })}
-                className="bg-[#FF5E2E] hover:bg-[#ff4d15] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-all cursor-pointer"
+                className="bg-[#C8102E] hover:bg-[#ff4d15] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-all cursor-pointer"
               >
                 Startseiten-SEO speichern
               </button>
@@ -5517,7 +5517,7 @@ export default function AdminPanel({
 
                 <button
                   onClick={handleNewCategory}
-                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#FF5E2E]/20 cursor-pointer"
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-extrabold transition-all shadow-lg shadow-[#C8102E]/20 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   Kategorie hinzufügen
@@ -5549,7 +5549,7 @@ export default function AdminPanel({
                           value={catName}
                           onChange={(e) => setCatName(e.target.value)}
                           placeholder="z.B. PC-Hardware"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
                       <div>
@@ -5559,7 +5559,7 @@ export default function AdminPanel({
                           value={catTagline}
                           onChange={(e) => setCatTagline(e.target.value)}
                           placeholder="z.B. Performance & Server-Hardware"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
                     </div>
@@ -5570,7 +5570,7 @@ export default function AdminPanel({
                         <select
                           value={catIconName}
                           onChange={(e) => setCatIconName(e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         >
                           <option value="Shield">Schild (Shield)</option>
                           <option value="Eye">Auge (Eye)</option>
@@ -5586,7 +5586,7 @@ export default function AdminPanel({
                             value={catImage}
                             onChange={(e) => setCatImage(e.target.value)}
                             placeholder="https://..."
-                            className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E] font-mono"
+                            className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E] font-mono"
                           />
                           <label className="px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 shrink-0">
                             <Upload className="w-3.5 h-3.5 text-cyan-400" />
@@ -5605,13 +5605,13 @@ export default function AdminPanel({
                         value={catDesc}
                         onChange={(e) => setCatDesc(e.target.value)}
                         placeholder="Kurzer Text auf der Kategorie-Kachel (Startseite)…"
-                        className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                        className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                       />
                     </div>
 
                     {/* SEO & Seiteninhalt der Kategorieseite */}
                     <div className="border-t border-slate-800 pt-4 mt-1 space-y-4">
-                      <p className="text-[11px] font-bold text-[#FF5E2E] uppercase tracking-wider">SEO & Seiteninhalt der Kategorieseite</p>
+                      <p className="text-[11px] font-bold text-[#C8102E] uppercase tracking-wider">SEO & Seiteninhalt der Kategorieseite</p>
                       <div>
                         <label className="block text-xs font-bold text-slate-300 mb-1">SEO-Titel</label>
                         <input
@@ -5619,7 +5619,7 @@ export default function AdminPanel({
                           value={catSeoTitle}
                           onChange={(e) => setCatSeoTitle(e.target.value)}
                           placeholder="Titel für Google / Browser-Tab (ca. 50–60 Zeichen)"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                         <span className={`text-[10px] ${catSeoTitle.length > 60 ? "text-amber-400" : "text-slate-500"}`}>{catSeoTitle.length}/60 Zeichen</span>
                       </div>
@@ -5630,7 +5630,7 @@ export default function AdminPanel({
                           value={catMetaDescription}
                           onChange={(e) => setCatMetaDescription(e.target.value)}
                           placeholder="1–2 Sätze, die bei Google unter dem Titel erscheinen (ca. 150–160 Zeichen)"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                         <span className={`text-[10px] ${catMetaDescription.length > 160 ? "text-amber-400" : "text-slate-500"}`}>{catMetaDescription.length}/160 Zeichen</span>
                       </div>
@@ -5641,7 +5641,7 @@ export default function AdminPanel({
                           value={catKeywords}
                           onChange={(e) => setCatKeywords(e.target.value)}
                           placeholder="z.B. ip kamera, überwachungskamera, videoüberwachung"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
                       <div>
@@ -5651,7 +5651,7 @@ export default function AdminPanel({
                           value={catH1}
                           onChange={(e) => setCatH1(e.target.value)}
                           placeholder="Sichtbare Hauptüberschrift auf der Kategorieseite"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
                       <div>
@@ -5661,7 +5661,7 @@ export default function AdminPanel({
                           value={catSubtitle}
                           onChange={(e) => setCatSubtitle(e.target.value)}
                           placeholder="Einleitender Text direkt unter der Überschrift"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E]"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
                     </div>
@@ -5671,11 +5671,11 @@ export default function AdminPanel({
                       <label className="block text-xs font-bold text-slate-300 mb-1">Spezifikations-Felder (optional)</label>
                       <p className="text-[10px] text-slate-500 mb-2">Eigene Bezeichnungen für die 5 Spezifikations-Zeilen der Produkte dieser Kategorie (z.B. bei NVR: „Kanäle / Kameras"). Leer lassen = Standard-Bezeichnung.</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" value={catSpecResolution} onChange={(e) => setCatSpecResolution(e.target.value)} placeholder={`Feld 1 – Standard: ${getSpecLabels(catName).resolution}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E]" />
-                        <input type="text" value={catSpecViewAngle} onChange={(e) => setCatSpecViewAngle(e.target.value)} placeholder={`Feld 2 – Standard: ${getSpecLabels(catName).viewAngle}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E]" />
-                        <input type="text" value={catSpecNightVision} onChange={(e) => setCatSpecNightVision(e.target.value)} placeholder={`Feld 3 – Standard: ${getSpecLabels(catName).nightVision}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E]" />
-                        <input type="text" value={catSpecStorage} onChange={(e) => setCatSpecStorage(e.target.value)} placeholder={`Feld 4 – Standard: ${getSpecLabels(catName).storage}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E]" />
-                        <input type="text" value={catSpecPower} onChange={(e) => setCatSpecPower(e.target.value)} placeholder={`Feld 5 – Standard: ${getSpecLabels(catName).power}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#FF5E2E]" />
+                        <input type="text" value={catSpecResolution} onChange={(e) => setCatSpecResolution(e.target.value)} placeholder={`Feld 1 – Standard: ${getSpecLabels(catName).resolution}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E]" />
+                        <input type="text" value={catSpecViewAngle} onChange={(e) => setCatSpecViewAngle(e.target.value)} placeholder={`Feld 2 – Standard: ${getSpecLabels(catName).viewAngle}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E]" />
+                        <input type="text" value={catSpecNightVision} onChange={(e) => setCatSpecNightVision(e.target.value)} placeholder={`Feld 3 – Standard: ${getSpecLabels(catName).nightVision}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E]" />
+                        <input type="text" value={catSpecStorage} onChange={(e) => setCatSpecStorage(e.target.value)} placeholder={`Feld 4 – Standard: ${getSpecLabels(catName).storage}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E]" />
+                        <input type="text" value={catSpecPower} onChange={(e) => setCatSpecPower(e.target.value)} placeholder={`Feld 5 – Standard: ${getSpecLabels(catName).power}`} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E]" />
                       </div>
                     </div>
 
@@ -5695,7 +5695,7 @@ export default function AdminPanel({
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2.5 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-bold shadow-lg shadow-[#FF5E2E]/20 cursor-pointer"
+                        className="px-6 py-2.5 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-bold shadow-lg shadow-[#C8102E]/20 cursor-pointer"
                       >
                         Kategorie speichern
                       </button>
@@ -5912,7 +5912,7 @@ export default function AdminPanel({
                         value={currentLogoUrl}
                         onChange={(e) => setCurrentLogoUrl(e.target.value)}
                         placeholder="https://example.com/logo.png"
-                        className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF5E2E] font-mono"
+                        className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E] font-mono"
                       />
                       <label className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0">
                         <Upload className="w-4 h-4 text-cyan-400" />
@@ -5955,7 +5955,7 @@ export default function AdminPanel({
                   <div className="flex gap-3 pt-2">
                     <button
                       type="submit"
-                      className="px-6 py-2.5 bg-[#FF5E2E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-bold shadow-lg shadow-[#FF5E2E]/20 cursor-pointer"
+                      className="px-6 py-2.5 bg-[#C8102E] hover:bg-[#e04e22] text-white rounded-xl text-xs font-bold shadow-lg shadow-[#C8102E]/20 cursor-pointer"
                     >
                       Logo speichern
                     </button>
@@ -6121,7 +6121,7 @@ export default function AdminPanel({
                       onClick={() => setImportMode("merge")}
                       className={`p-3.5 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${
                         importMode === "merge" 
-                          ? "bg-[#FF5E2E]/10 border-[#FF5E2E] text-white" 
+                          ? "bg-[#C8102E]/10 border-[#C8102E] text-white" 
                           : "bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700"
                       }`}
                     >
@@ -6130,7 +6130,7 @@ export default function AdminPanel({
                         name="importMode" 
                         checked={importMode === "merge"} 
                         onChange={() => setImportMode("merge")}
-                        className="mt-1 text-[#FF5E2E] focus:ring-0" 
+                        className="mt-1 text-[#C8102E] focus:ring-0" 
                       />
                       <div>
                         <span className="text-xs font-bold block text-white">Bestehende ergänzen / aktualisieren (Empfohlen)</span>
@@ -6226,7 +6226,7 @@ export default function AdminPanel({
                   type="button"
                   onClick={handleConfirmProductImport}
                   disabled={isImportingToStorage}
-                  className="px-5 py-2.5 bg-[#FF5E2E] hover:bg-[#ff7347] text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#FF5E2E]/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="px-5 py-2.5 bg-[#C8102E] hover:bg-[#ff7347] text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#C8102E]/20 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isImportingToStorage ? (
                     <>

@@ -412,7 +412,7 @@ export default function Hero({
   return (
     <section 
       id="hero" 
-      className="relative w-full h-[640px] sm:h-[680px] md:h-[720px] lg:h-[760px] bg-slate-950 overflow-hidden flex items-center"
+      className="relative w-full h-[640px] sm:h-[680px] md:h-[720px] lg:h-[760px] bg-[#0c0d10] overflow-hidden flex items-center"
       aria-label="Produkt-Highlights Diashow"
     >
       
@@ -435,9 +435,9 @@ export default function Hero({
               }`}
             >
               {/* Dark glassmorphic filter overlay & high contrast visual shielding */}
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/75 to-transparent z-10 pointer-events-none" />
-              <div className="absolute inset-0 bg-slate-950/25 z-10 pointer-events-none" />
-              <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-slate-950 to-transparent z-10 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0c0d10] via-[#0c0d10]/75 to-transparent z-10 pointer-events-none" />
+              <div className="absolute inset-0 z-10 pointer-events-none bg-[radial-gradient(40%_55%_at_88%_18%,rgba(200,16,46,.38),transparent_70%),radial-gradient(45%_60%_at_8%_95%,rgba(91,61,245,.35),transparent_70%)]" />
+              <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0c0d10] to-transparent z-10 pointer-events-none" />
 
               {/* Bild/Video erst zeigen, wenn die echten Bilder aus der Cloud geladen sind
                   (verhindert kurzes Aufblitzen der Standard-/Unsplash-Bilder beim Start) */}
@@ -477,10 +477,10 @@ export default function Hero({
               setIsAutoPlaying(false);
               setIsEditModalOpen(true);
             }}
-            className="flex items-center gap-1.5 sm:gap-2 bg-slate-950/85 hover:bg-[#FF5E2E] border border-white/20 hover:border-[#FF5E2E] text-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold shadow-lg backdrop-blur-md transition-all active:scale-95 cursor-pointer group"
+            className="flex items-center gap-1.5 sm:gap-2 bg-slate-950/85 hover:bg-[#C8102E] border border-white/20 hover:border-[#C8102E] text-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold shadow-lg backdrop-blur-md transition-all active:scale-95 cursor-pointer group"
             title="Hintergrundbild oder Video für dieses Highlight anpassen"
           >
-            <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF5E2E] group-hover:text-white shrink-0" />
+            <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C8102E] group-hover:text-white shrink-0" />
             <span className="hidden sm:inline">Bild / Video für '{activeSlide.category}' anpassen</span>
             <span className="sm:hidden text-[11px]">Medien anpassen</span>
           </button>
@@ -500,8 +500,8 @@ export default function Hero({
           {/* Tagline category selector indicator */}
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white border border-white/10 text-xs font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider animate-fadeIn">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5E2E] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF5E2E]"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8102E] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8102E]"></span>
             </span>
             {activeSlide.subtitle}
           </div>
@@ -517,7 +517,7 @@ export default function Hero({
                                   word.toLowerCase().includes("heimnetzwerke");
               return (
                 <span key={i} className="inline-block mr-2.5">
-                  <span className={isHighlight ? "text-[#FF5E2E]" : "text-white"}>
+                  <span className={isHighlight ? "text-[#C8102E]" : "text-white"}>
                     {word}
                   </span>
                 </span>
@@ -537,9 +537,9 @@ export default function Hero({
             {activeSlide.highlights.map((highlight, idx) => (
               <div 
                 key={idx} 
-                className="flex items-center gap-3 bg-white/5 border border-white/5 p-3 rounded-xl backdrop-blur-sm"
+                className="flex items-center gap-3 glass-chip p-3 rounded-2xl"
               >
-                <div className="w-5 h-5 rounded-full bg-[#FF5E2E]/25 border border-[#FF5E2E]/30 flex items-center justify-center text-[#FF5E2E] shrink-0">
+                <div className="w-5 h-5 rounded-full bg-[#C8102E]/25 border border-[#C8102E]/30 flex items-center justify-center text-[#C8102E] shrink-0">
                   <Check className="w-3 h-3 stroke-[3]" />
                 </div>
                 <span className="text-xs sm:text-sm text-slate-200 font-semibold truncate">
@@ -553,14 +553,14 @@ export default function Hero({
           <div className="flex flex-wrap gap-4 items-center">
             <button
               onClick={() => handleDiscoverCategory(activeSlide.category)}
-              className="bg-[#FF5E2E] hover:bg-[#ff4d15] text-white font-extrabold px-7 py-3.5 sm:px-8 sm:py-4 rounded-xl shadow-lg hover:shadow-[#FF5E2E]/20 transition-all flex items-center gap-2 cursor-pointer text-sm"
+              className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 py-3.5 sm:px-8 sm:py-4 rounded-full shadow-lg shadow-[#ab0310]/30 transition-all flex items-center gap-2 cursor-pointer text-sm"
             >
               {activeSlide.actionText}
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
               onClick={onOpenCallback}
-              className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold px-7 py-3.5 sm:px-8 sm:py-4 rounded-xl backdrop-blur-md transition-all flex items-center gap-2 cursor-pointer text-sm"
+              className="glass-chip hover:bg-white/20 text-white font-semibold px-7 py-3.5 sm:px-8 sm:py-4 rounded-full transition-all flex items-center gap-2 cursor-pointer text-sm"
             >
               Kostenlose Beratung
               <ArrowUpRight className="w-4 h-4" />
@@ -573,7 +573,7 @@ export default function Hero({
       {/* Slide Navigation Left/Right Arrow Paddles */}
       <button
         onClick={handlePrevSlide}
-        className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-[#FF5E2E]/80 text-white/80 hover:text-white border border-white/10 hover:border-[#FF5E2E]/30 transition-all cursor-pointer backdrop-blur-sm active:scale-95"
+        className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-[#C8102E]/80 text-white/80 hover:text-white border border-white/10 hover:border-[#C8102E]/30 transition-all cursor-pointer backdrop-blur-sm active:scale-95"
         aria-label="Vorherige Kategorie"
       >
         <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -581,7 +581,7 @@ export default function Hero({
 
       <button
         onClick={handleNextSlide}
-        className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-[#FF5E2E]/80 text-white/80 hover:text-white border border-white/10 hover:border-[#FF5E2E]/30 transition-all cursor-pointer backdrop-blur-sm active:scale-95"
+        className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/30 hover:bg-[#C8102E]/80 text-white/80 hover:text-white border border-white/10 hover:border-[#C8102E]/30 transition-all cursor-pointer backdrop-blur-sm active:scale-95"
         aria-label="Nächste Kategorie"
       >
         <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -594,7 +594,7 @@ export default function Hero({
             key={idx}
             onClick={() => handleSelectSlide(idx)}
             className={`h-2 rounded-full transition-all cursor-pointer ${
-              currentSlide === idx ? "w-8 bg-[#FF5E2E]" : "w-2 bg-white/40 hover:bg-white/70"
+              currentSlide === idx ? "w-8 bg-[#C8102E]" : "w-2 bg-white/40 hover:bg-white/70"
             }`}
             aria-label={`Gehe zu Slide ${idx + 1}`}
           />
@@ -610,7 +610,7 @@ export default function Hero({
             <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
               <div>
                 <h3 className="text-sm font-black font-display text-white flex items-center gap-1.5">
-                  <Camera className="w-4 h-4 text-[#FF5E2E]" />
+                  <Camera className="w-4 h-4 text-[#C8102E]" />
                   Hintergrundmedien anpassen
                 </h3>
                 <span className="text-[10px] text-slate-400">Kategorie: {activeSlide.category}</span>
@@ -629,7 +629,7 @@ export default function Hero({
                 onClick={() => setActiveTab("image")}
                 className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   activeTab === "image"
-                    ? "bg-[#FF5E2E] text-white shadow-md shadow-[#FF5E2E]/20"
+                    ? "bg-[#C8102E] text-white shadow-md shadow-[#C8102E]/20"
                     : "text-slate-400 hover:text-white hover:bg-white/5"
                 }`}
               >
@@ -640,7 +640,7 @@ export default function Hero({
                 onClick={() => setActiveTab("video")}
                 className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   activeTab === "video"
-                    ? "bg-[#FF5E2E] text-white shadow-md shadow-[#FF5E2E]/20"
+                    ? "bg-[#C8102E] text-white shadow-md shadow-[#C8102E]/20"
                     : "text-slate-400 hover:text-white hover:bg-white/5"
                 }`}
               >
@@ -661,8 +661,8 @@ export default function Hero({
                   <div className="space-y-2">
                     <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Option A: Eigenes Bild hochladen</span>
                     
-                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-[#FF5E2E]/60 bg-slate-950/30 hover:bg-slate-950/50 p-5 rounded-xl cursor-pointer transition-all group">
-                      <Upload className="w-7 h-7 text-slate-500 group-hover:text-[#FF5E2E] mb-2 transition-colors" />
+                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-[#C8102E]/60 bg-slate-950/30 hover:bg-slate-950/50 p-5 rounded-xl cursor-pointer transition-all group">
+                      <Upload className="w-7 h-7 text-slate-500 group-hover:text-[#C8102E] mb-2 transition-colors" />
                       <span className="text-xs font-bold text-slate-300">Lokales Bild auswählen</span>
                       <span className="text-[10px] text-slate-500 mt-1">PNG, JPG, WEBP (automatisch komprimiert)</span>
                       <input 
@@ -674,7 +674,7 @@ export default function Hero({
                     </label>
 
                     {isUploading && (
-                      <div className="text-center text-[10px] font-semibold text-[#FF5E2E] animate-pulse">
+                      <div className="text-center text-[10px] font-semibold text-[#C8102E] animate-pulse">
                         Datei wird hochgeladen & vorbereitet...
                       </div>
                     )}
@@ -688,7 +688,7 @@ export default function Hero({
                       value={customUrlInput}
                       onChange={(e) => setCustomUrlInput(e.target.value)}
                       placeholder="https://images.unsplash.com/... oder Bild-URL"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none focus:border-[#FF5E2E] transition-all font-mono"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none focus:border-[#C8102E] transition-all font-mono"
                     />
                   </div>
 
@@ -703,7 +703,7 @@ export default function Hero({
                             onClick={() => setCustomUrlInput(preset.url)}
                             className={`aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all relative cursor-pointer hover:scale-105 ${
                               customUrlInput === preset.url 
-                                ? "border-[#FF5E2E] shadow-lg shadow-[#FF5E2E]/10" 
+                                ? "border-[#C8102E] shadow-lg shadow-[#C8102E]/10" 
                                 : "border-slate-800 hover:border-slate-700"
                             }`}
                             title={preset.name}
@@ -725,8 +725,8 @@ export default function Hero({
                   <div className="space-y-2">
                     <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Option A: Eigenes MP4 / WebM Video hochladen</span>
                     
-                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-[#FF5E2E]/60 bg-slate-950/30 hover:bg-slate-950/50 p-5 rounded-xl cursor-pointer transition-all group">
-                      <Video className="w-7 h-7 text-slate-500 group-hover:text-[#FF5E2E] mb-2 transition-colors" />
+                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-[#C8102E]/60 bg-slate-950/30 hover:bg-slate-950/50 p-5 rounded-xl cursor-pointer transition-all group">
+                      <Video className="w-7 h-7 text-slate-500 group-hover:text-[#C8102E] mb-2 transition-colors" />
                       <span className="text-xs font-bold text-slate-300">Videodatei auswählen (MP4/WebM)</span>
                       <span className="text-[10px] text-slate-500 mt-1">Max. 25MB flüssiges Loop-Video</span>
                       <input 
@@ -738,7 +738,7 @@ export default function Hero({
                     </label>
 
                     {isUploading && (
-                      <div className="text-center text-[10px] font-semibold text-[#FF5E2E] animate-pulse">
+                      <div className="text-center text-[10px] font-semibold text-[#C8102E] animate-pulse">
                         Video wird hochgeladen & geladen...
                       </div>
                     )}
@@ -752,7 +752,7 @@ export default function Hero({
                       value={customVideoInput}
                       onChange={(e) => setCustomVideoInput(e.target.value)}
                       placeholder="z.B. https://www.youtube.com/watch?v=... oder https://youtu.be/..."
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none focus:border-[#FF5E2E] transition-all font-mono"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none focus:border-[#C8102E] transition-all font-mono"
                     />
                     <span className="text-[10px] text-slate-500 block">
                       Unterstützt YouTube-Videos (watch, shorts, embed, youtu.be) & direkte MP4/WebM-Dateien.
@@ -770,16 +770,16 @@ export default function Hero({
                             onClick={() => setCustomVideoInput(preset.url)}
                             className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
                               customVideoInput === preset.url
-                                ? "bg-[#FF5E2E]/10 border-[#FF5E2E] text-white"
+                                ? "bg-[#C8102E]/10 border-[#C8102E] text-white"
                                 : "bg-slate-950/60 border-slate-800 hover:border-slate-700 text-slate-300"
                             }`}
                           >
                             <div className="flex items-center gap-2 overflow-hidden">
-                              <Video className="w-3.5 h-3.5 text-[#FF5E2E] shrink-0" />
+                              <Video className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
                               <span className="text-xs font-bold truncate">{preset.name}</span>
                             </div>
                             {customVideoInput === preset.url && (
-                              <Check className="w-3.5 h-3.5 text-[#FF5E2E] shrink-0" />
+                              <Check className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
                             )}
                           </button>
                         ))}
@@ -806,7 +806,7 @@ export default function Hero({
               <div className="space-y-1.5 bg-slate-950/60 border border-slate-800 p-3 rounded-xl">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Live-Vorschau</span>
-                  <span className="text-[10px] text-[#FF5E2E] font-bold">
+                  <span className="text-[10px] text-[#C8102E] font-bold">
                     {customVideoInput ? (getYouTubeId(customVideoInput) ? "YouTube Video Aktiv" : "Video-Hintergrund Aktiv") : "Bild-Hintergrund Aktiv"}
                   </span>
                 </div>
@@ -841,7 +841,7 @@ export default function Hero({
                 className="flex items-center gap-1.5 px-3 py-2 border border-slate-800 hover:bg-slate-900 hover:text-white rounded-lg text-xs font-bold text-slate-400 transition-all cursor-pointer"
                 title="Auf Werkseinstellungen zurücksetzen"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-[#FF5E2E]" />
+                <RotateCcw className="w-3.5 h-3.5 text-[#C8102E]" />
                 Standard
               </button>
 
@@ -854,7 +854,7 @@ export default function Hero({
                 </button>
                 <button
                   onClick={handleApplyCustomMedia}
-                  className="px-4 py-2 bg-[#FF5E2E] hover:bg-[#ff7347] text-white rounded-lg text-xs font-bold shadow-md shadow-[#FF5E2E]/10 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[#C8102E] hover:bg-[#ff7347] text-white rounded-lg text-xs font-bold shadow-md shadow-[#C8102E]/10 transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Übernehmen</span>

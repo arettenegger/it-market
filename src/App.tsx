@@ -1,6 +1,7 @@
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
+import HomeHero from "./components/HomeHero";
+import HomeSections from "./components/HomeSections";
 import Categories from "./components/Categories";
 import Bestsellers from "./components/Bestsellers";
 import WhyUs from "./components/WhyUs";
@@ -786,7 +787,7 @@ export default function App() {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80; // height of sticky header
+      const offset = (document.getElementById("main-header")?.offsetHeight || 80) + 12; // Höhe der Kopfzeile
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;
@@ -819,6 +820,7 @@ export default function App() {
         onNavigatePage={handleNavigatePage}
         onSelectCategory={handleSelectCategory}
         selectedCategory={selectedCategory}
+        activeCategoryId={currentPage === "category" ? activeCategoryId : undefined}
         logoImage={logoImage}
       />
 
@@ -861,66 +863,23 @@ export default function App() {
         ) : currentPage === "home" ? (
           <>
             {/* Hero Banner with live stateful simulator */}
-            <Hero
-              isAdmin={isAdmin}
-              cloudLoaded={cloudLoaded}
+            <HomeHero
               homeH1={homeSeo.h1}
-              heroImages={heroImages}
-              heroVideos={heroVideos}
-              onUpdateHeroImages={handleUpdateHeroImages}
-              onUpdateHeroVideos={handleUpdateHeroVideos}
-              onDiscoverClick={() => scrollToSection("kategorien")}
               onOpenCallback={() => handleOpenCallbackWithTopic()}
-              onSelectCategory={handleSelectCategory}
               scrollToSection={scrollToSection}
             />
 
-            {/* Categories Section with vector illustrations */}
-            <Categories
-              selectedCategory={selectedCategory}
-              onSelectCategory={handleSelectCategory}
+            {/* Startseiten-Abschnitte (Redesign) */}
+            <HomeSections
               categories={categories}
-            />
-
-            {/* Smart Interactive Kamera-Konfigurator (conversion asset) */}
-            <Suspense fallback={<div className="py-16" />}>
-              <Configurator onAddToCart={handleAddToCart} />
-            </Suspense>
-
-            {/* Dynamic Bestsellers list */}
-            <Bestsellers
               products={products}
-              wishlist={wishlist}
-              onToggleWishlist={handleToggleWishlist}
-              onAddToCart={handleAddToCart}
-              onOpenProduct={handleNavigateProduct}
-              selectedCategory={selectedCategory}
-            />
-
-            {/* Why Us section explaining features with high trust */}
-            <WhyUs />
-
-            {/* Brand partners endless logoband + advantages trust row */}
-            <Brands />
-
-            {/* Areas of application grid containing safety tips */}
-            <Applications />
-
-            {/* Slideable customer reviews list */}
-            <Reviews reviews={reviews} />
-
-            {/* Blog Teaser Section on Homepage linking to full page */}
-            <BlogTeaser
               blogPosts={blogPosts}
+              onSelectCategory={handleSelectCategory}
+              onOpenProduct={handleNavigateProduct}
+              onAddToCart={handleAddToCart}
               onOpenBlogPage={() => handleNavigatePage("blog")}
               onOpenArticle={handleNavigateBlogPost}
             />
-
-            {/* FAQ Accordion list */}
-            <Faq />
-
-            {/* High-converting Newsletter CTA with input verification */}
-            <Newsletter />
           </>
         ) : currentPage === "blogPost" && !resolveBlogPost(blogPosts, activeBlogSlug) ? (
           dataConfirmed ? (
@@ -935,7 +894,7 @@ export default function App() {
           ) : (
             // Noch keine echten Daten -> Ladeanzeige (kein voreiliges 404/Uebersicht).
             <div className="min-h-[60vh] max-w-3xl mx-auto px-4 py-20 text-center">
-              <div className="inline-block w-8 h-8 border-2 border-slate-300 border-t-[#FF5E2E] rounded-full animate-spin mb-4" />
+              <div className="inline-block w-8 h-8 border-2 border-slate-300 border-t-[#C8102E] rounded-full animate-spin mb-4" />
               <p className="text-slate-500 text-sm">Beitrag wird geladen …</p>
             </div>
           )
@@ -950,9 +909,6 @@ export default function App() {
               onOpenCallback={() => handleOpenCallbackWithTopic()}
               onBackToHome={() => handleNavigatePage("home")}
             />
-
-            {/* High-converting Newsletter CTA */}
-            <Newsletter />
           </>
         )}
         </Suspense>
