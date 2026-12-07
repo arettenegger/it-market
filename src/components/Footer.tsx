@@ -79,7 +79,7 @@ export default function Footer({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10">
           <div>
             <a href="/" onClick={(e) => go(e, handleScrollToTop)} aria-label="IT-MARKET Startseite" className="inline-block">
-              <img src="/logo-it-market-weiss.webp" alt="IT-MARKET" width={139} height={56} className="h-14 w-auto" />
+              <img src="/logo-it-market-weiss.webp" alt="IT-MARKET" width={159} height={64} className="h-16 w-auto" />
             </a>
             <p className="mt-3.5 max-w-[36ch]">Shop und Montage-Service von IT-Service Rettenegger, Reichraming.</p>
             <div className="flex gap-2.5 mt-4">

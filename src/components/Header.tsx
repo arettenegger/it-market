@@ -292,13 +292,13 @@ export default function Header({
         </div>
       <header id="main-header" className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center gap-4 h-16 md:h-[72px]">
+          <div className="flex justify-between items-center gap-4 h-[68px] md:h-[76px] lg:h-20">
             {/* Logo */}
             <div
               onClick={() => handleNavClick("hero")}
               className="flex items-center cursor-pointer group py-1 shrink-0"
             >
-              <Logo variant="dark" size="lg" showSubtitle={false} showText={false} logoImage={logoImage || "/logo-it-market.webp"} className="[&_img]:!h-11 sm:[&_img]:!h-12 [&_img]:!rounded-none" />
+              <Logo variant="dark" size="lg" showSubtitle={false} showText={false} logoImage={logoImage || "/logo-it-market.webp"} className="[&_img]:!h-12 md:[&_img]:!h-14 lg:[&_img]:!h-16 [&_img]:!rounded-none" />
             </div>
 
             {/* Hauptnavigation (Redesign): Leistungen, Produkte-Menü, Berater, Ratgeber, Über uns, Kontakt */}
