@@ -28,6 +28,22 @@ interface CategoryPageProps {
   configuratorData?: ConfiguratorData;
 }
 
+// Positionen der Produkte auf der Bühne (1, 2 oder 3 Produkte).
+const HERO_POS: { img: string; tag: string }[][] = [
+  [{ img: "left-[18%] bottom-[16%] w-[64%] z-[1]", tag: "left-1/2" }],
+  [
+    { img: "left-[-2%] bottom-[14%] w-[54%] z-[1]", tag: "left-[26%]" },
+    { img: "right-[-2%] bottom-[24%] w-[54%] z-[2]", tag: "left-[74%]" },
+  ],
+  [
+    { img: "left-[-8%] bottom-[13%] w-[46%] z-[1]", tag: "left-[18%]" },
+    { img: "left-[24%] bottom-[34%] w-[56%] z-[2]", tag: "left-1/2" },
+    { img: "right-[-6%] bottom-[12%] w-[42%] z-[3]", tag: "left-[82%]" },
+  ],
+];
+// Kurzname fürs Preis-Schild: die ersten zwei Wörter des Produktnamens.
+const shortName = (name: string) => (name || "").replace(/\s*[|–-].*$/, "").split(/\s+/).slice(0, 2).join(" ");
+
 export default function CategoryPage({
   categoryId,
   category,
@@ -65,6 +81,11 @@ export default function CategoryPage({
     return pCatNorm.includes(categoryName.toLowerCase().replace(/[\s_-]+/g, ""));
   });
 
+  // Bis zu drei Produkte mit echtem Foto für die Bühne im Kopfbereich (Bestseller zuerst).
+  const heroProducts = [...filteredProducts]
+    .filter((p) => !!p.image && (p.image.startsWith("http") || p.image.startsWith("data:")))
+    .sort((a, b) => Number(!!b.isBestseller) - Number(!!a.isBestseller))
+    .slice(0, 3);
   const brandOf = (p: Product) => (p.name || "").trim().split(/\s+/)[0] || "";
   const brands = useMemo(() => {
     const set = Array.from(new Set(filteredProducts.map(brandOf).filter(Boolean)));
@@ -255,77 +276,77 @@ export default function CategoryPage({
   return (
     <div className="min-h-screen bg-white pb-16">
       
-      {/* Category Subpage Hero Banner */}
-      <div className="glow-dark text-white relative overflow-hidden pt-20 pb-28 sm:pt-28 sm:pb-36 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
-        {["netzwerke", "hotspot", "nas", "kameras", "nvr", "pc-hardware", "smarthome", "smart-home"].includes(categoryId) && (
-          <div className="absolute inset-0 z-0">
-            {(categoryId === "smarthome" || categoryId === "smart-home") && configuratorData?.smartHomeBannerVideo && !videoError ? (
-              <VideoBackground
-                src={configuratorData.smartHomeBannerVideo}
-                onError={() => setVideoError(true)}
-                poster={configuratorData?.smartHomeBannerImage || "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=1920"}
-                className="w-full h-full object-cover opacity-90"
-              />
-            ) : (
-              <img 
-                src={
-                  categoryId === "netzwerke" ? (configuratorData?.netzwerkeBannerImage || "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=1920") :
-                  categoryId === "hotspot" ? (configuratorData?.hotspotBannerImage || "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=1920") :
-                  categoryId === "nas" ? (configuratorData?.nasBannerImage || "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&q=80&w=1920") :
-                  categoryId === "kameras" ? (configuratorData?.camerasBannerImage || "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&q=80&w=1920") :
-                  categoryId === "nvr" ? "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&q=80&w=1920" :
-                  categoryId === "smarthome" || categoryId === "smart-home" ? (configuratorData?.smartHomeBannerImage || "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=1920") :
-                  (configuratorData?.hardwareBannerImage || "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&q=80&w=1920")
-                } 
-                alt={categoryName} 
-                className="w-full h-full object-cover opacity-90 animate-ken-burns"
-                loading="lazy" decoding="async" referrerPolicy="no-referrer"
-              />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0d10]/90 via-[#0c0d10]/55 to-[#0c0d10]/20" />
-          </div>
-        )}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(220,38,38,0.15),transparent_50%)] pointer-events-none z-10"></div>
-        
-        <div className="max-w-7xl mx-auto relative z-20">
-
-          {/* Title & Subtitle */}
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-white/90 text-sm font-medium mb-5">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{categoryName}</span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold font-display text-white leading-[1.05]">
+      {/* Kategorie-Kopfbereich nach Redesign-Prototyp: helle Studio-Bühne mit bis zu
+          drei Produkten aus dieser Kategorie und Preis-Schildern. */}
+      <section className="relative isolate overflow-hidden mx-4 sm:mx-6 lg:mx-8 mt-4 rounded-[28px] bg-[radial-gradient(70%_90%_at_70%_40%,#ffffff_0%,#f1f2f5_45%,#e2e5ea_100%)] text-[#111216] p-7 sm:p-10 lg:p-14">
+        <div className="absolute -z-10 left-[30%] -right-[10%] -bottom-[40%] h-[70%] bg-[radial-gradient(closest-side,rgba(200,16,46,.16),transparent)] blur-[10px]" aria-hidden="true" />
+        <div className={`max-w-7xl mx-auto grid grid-cols-1 ${heroProducts.length ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" : ""} gap-8 lg:gap-12 items-center`}>
+          <div>
+            <span className="text-sm font-semibold text-[#ab0310]">{categoryName}</span>
+            <h1 className="font-display font-semibold text-[32px] sm:text-[42px] lg:text-[50px] leading-[1.08] mt-2">
               {categoryInfo.h1 || (categoryId === "netzwerke" ? "Schnell. Sicher. Lückenlos." : services.title)}
             </h1>
-            <p className="mt-5 text-white/75 text-lg leading-relaxed max-w-2xl">
-              {categoryInfo.subtitle || (categoryId === "netzwerke" ? "Professionelle PoE-Switches, High-Speed Mesh Access Points und Enterprise-Router für ausfallsichere Netzwerk-Infrastruktur im Wohn- and Geschäftsbereich." : services.subtitle)}
+            <p className="text-lg text-[#45474f] leading-relaxed max-w-[50ch] mt-4 mb-7">
+              {categoryInfo.subtitle || (categoryId === "netzwerke" ? "Professionelle PoE-Switches, Mesh Access Points und Router für ein ausfallsicheres Netzwerk zu Hause und im Betrieb." : services.subtitle)}
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-3">
               <button
-                onClick={() => {
-                  const target = document.getElementById(categoryId === "hotspot" ? "kategorie-loesungen" : "kategorie-produkte");
-                  target?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold text-base px-7 py-3.5 rounded-full shadow-lg shadow-[#ab0310]/30 transition-all flex items-center gap-2 cursor-pointer"
+                onClick={() => document.getElementById(categoryId === "hotspot" && !filteredProducts.length ? "kategorie-loesungen" : "kategorie-produkte")?.scrollIntoView({ behavior: "smooth" })}
+                className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-[#ab0310]/25 transition-colors flex items-center gap-2 cursor-pointer"
               >
-                <span>{categoryId === "hotspot" ? "Unsere Lösungen ansehen" : "Produkte ansehen"}</span>
-                <ArrowRight className="w-4 h-4" />
+                {categoryId === "hotspot" && !filteredProducts.length ? "Unsere Lösungen ansehen" : "Produkte ansehen"} <ArrowRight className="w-4 h-4" />
               </button>
-
               <button
                 onClick={() => onOpenCallback(`Anfrage bezüglich Kategorie: ${categoryName}`)}
-                className="glass-chip hover:bg-white/20 text-white font-semibold text-base px-7 py-3.5 rounded-full transition-all flex items-center gap-2 cursor-pointer"
+                className="text-[#111216] hover:bg-black/[.06] border border-black/15 font-semibold px-7 py-3.5 rounded-full transition-colors flex items-center gap-2 cursor-pointer"
               >
-                <PhoneCall className="w-4 h-4" />
-                <span>Kostenfreie Expertenberatung</span>
+                <PhoneCall className="w-4 h-4" /> Beratung anfragen
               </button>
             </div>
           </div>
 
+          {heroProducts.length > 0 && (
+            <div className="relative w-full aspect-[16/11]" role="group" aria-label={`Auswahl aus ${categoryName}`}>
+              <div className="absolute left-[6%] right-[6%] bottom-[14%] h-[12%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(17,18,22,.16),transparent)]" aria-hidden="true" />
+              {heroProducts.map((p, idx) => {
+                const pos = HERO_POS[heroProducts.length - 1][idx];
+                return (
+                  <a
+                    key={p.id}
+                    href={`/produkt/${productSlug(p)}/`}
+                    onClick={(e) => { e.preventDefault(); onOpenProduct(p); }}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className={`absolute block mix-blend-multiply transition-transform duration-300 hover:-translate-y-1.5 ${pos.img}`}
+                  >
+                    <img
+                      src={p.image}
+                      alt=""
+                      className="block w-full h-auto [mask-image:radial-gradient(75%_75%_at_50%_50%,#000_70%,transparent_100%)] [-webkit-mask-image:radial-gradient(75%_75%_at_50%_50%,#000_70%,transparent_100%)]"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                    />
+                  </a>
+                );
+              })}
+              {heroProducts.map((p, idx) => {
+                const pos = HERO_POS[heroProducts.length - 1][idx];
+                return (
+                  <a
+                    key={p.id + "-tag"}
+                    href={`/produkt/${productSlug(p)}/`}
+                    onClick={(e) => { e.preventDefault(); onOpenProduct(p); }}
+                    className={`absolute bottom-[3%] -translate-x-1/2 inline-flex items-center gap-1.5 min-h-8 sm:min-h-9 px-2.5 sm:px-3.5 rounded-full text-xs sm:text-sm font-medium font-display whitespace-nowrap max-w-[29%] sm:max-w-[44%] bg-white/60 border border-white/90 shadow-[0_6px_18px_rgba(17,18,22,.08)] backdrop-blur-md hover:bg-white/90 transition-colors ${pos.tag}`}
+                  >
+                    <span className="truncate">{shortName(p.name)}</span>
+                    <b className="hidden sm:inline shrink-0 font-semibold text-[#ab0310]">{formatPrice(p.price)} €</b>
+                  </a>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </div>
+      </section>
 
       {/* SECTION 1: Service & Dienstleistungen Explanation — für Hotspot in WirelessSections verschoben */}
       {categoryId !== "hotspot" && (

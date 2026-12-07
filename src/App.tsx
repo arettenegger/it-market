@@ -1,6 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
+import HomeHero from "./components/HomeHero";
 import Categories from "./components/Categories";
 import Bestsellers from "./components/Bestsellers";
 import WhyUs from "./components/WhyUs";
@@ -861,17 +861,9 @@ export default function App() {
         ) : currentPage === "home" ? (
           <>
             {/* Hero Banner with live stateful simulator */}
-            <Hero
-              isAdmin={isAdmin}
-              cloudLoaded={cloudLoaded}
+            <HomeHero
               homeH1={homeSeo.h1}
-              heroImages={heroImages}
-              heroVideos={heroVideos}
-              onUpdateHeroImages={handleUpdateHeroImages}
-              onUpdateHeroVideos={handleUpdateHeroVideos}
-              onDiscoverClick={() => scrollToSection("kategorien")}
               onOpenCallback={() => handleOpenCallbackWithTopic()}
-              onSelectCategory={handleSelectCategory}
               scrollToSection={scrollToSection}
             />
 
