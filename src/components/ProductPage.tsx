@@ -47,6 +47,13 @@ export default function ProductPage({
   const buyRef = useRef<HTMLDivElement>(null);
   // Sprungmarken kleben direkt unter der Kopfzeile – deren Höhe hängt von der Bildschirmbreite ab.
   const [headerH, setHeaderH] = useState(64);
+  // Sprungmarke „Technische Daten“ auf die Überschrift in der Beschreibung setzen, falls dort eine Tabelle steht.
+  useEffect(() => {
+    if (document.getElementById("daten")) return;
+    const h = Array.from(document.querySelectorAll("#ueberblick h2, #ueberblick h3")).find((x) => /technische daten/i.test(x.textContent || ""));
+    const target = h || document.querySelector("#ueberblick table");
+    if (target) { target.id = "daten"; (target as HTMLElement).style.scrollMarginTop = "10rem"; }
+  });
   useEffect(() => {
     const m = () => setHeaderH(document.getElementById("main-header")?.offsetHeight || 64);
     m();
@@ -155,9 +162,13 @@ export default function ProductPage({
   // Streichpreis nur zeigen, wenn die Ersparnis spürbar ist (ab 3 %), sonst wirkt es unseriös (z. B. 0,01 €).
   const saving = product.oldPrice && product.oldPrice > product.price && (product.oldPrice - product.price) / product.oldPrice >= 0.03 ? product.oldPrice - product.price : 0;
   const goCat = (e: React.MouseEvent) => { e.preventDefault(); onSelectCategory(catName); };
+  // Hat die Beschreibung eine eigene Tabelle (z. B. „Technische Daten“), gilt diese –
+  // der Block aus den Spezifikations-Feldern wird dann nicht zusätzlich angezeigt.
+  const descHasTable = /<table[\s>]/i.test(product.description || "") || /^\s*\|.+\|\s*$/m.test(product.description || "");
+  const showSpecs = specItems.length > 0 && !descHasTable;
   const anchors = [
     { id: "ueberblick", label: "Überblick", show: features.length > 0 || !!product.description?.trim() },
-    { id: "daten", label: "Technische Daten", show: specItems.length > 0 },
+    { id: "daten", label: "Technische Daten", show: showSpecs || descHasTable },
     { id: "alternativen", label: "Alternativen", show: related.length > 0 },
     { id: "beratung", label: "Beratung", show: true },
   ].filter((a) => a.show);
@@ -293,7 +304,7 @@ export default function ProductPage({
       )}
 
       {/* Technische Daten */}
-      {specItems.length > 0 && (
+      {showSpecs && (
         <section id="daten" className="scroll-mt-40 py-16 sm:py-20 bg-slate-50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#111216] mb-8">Technische Daten</h2>
