@@ -489,19 +489,28 @@ export default function CategoryPage({
                         {product.name}
                       </h3>
                     </a>
-                    {Array.isArray(product.features) && product.features.filter(Boolean).length > 0 ? (
-                      <ul className="mt-3 grid gap-1.5">
-                        {product.features.filter(Boolean).slice(0, 3).map((f, i) => (
-                          <li key={i} className="flex gap-2 text-[15px] text-slate-600 leading-snug"><Check className="w-4 h-4 text-[#c8102e] shrink-0 mt-0.5" />{f}</li>
-                        ))}
-                      </ul>
-                    ) : (product.shortDescription && product.shortDescription.trim())
-                      ? (descriptionHasHtml(product.shortDescription)
-                          ? <div className="card-desc-fade mt-2 text-[15px] text-slate-600 leading-snug max-h-[110px] overflow-hidden">
-                              <ProductDescription text={product.shortDescription} className="text-[15px] text-slate-600 leading-snug" />
-                            </div>
-                          : <p className="mt-2 text-[15px] text-slate-600 leading-snug line-clamp-3">{product.shortDescription}</p>)
-                      : <p className="mt-2 text-[15px] text-slate-600 leading-snug line-clamp-3">{descriptionToPlain(product.description)}</p>}
+                    {(() => {
+                      // Karte: Einleitungssatz (max. 2 Zeilen) + bis zu 3 Punkte mit Häkchen.
+                      // Quelle: Merkmale des Produkts, sonst die Aufzählung in der Kurzbeschreibung.
+                      const short = (product.shortDescription || "").trim();
+                      const strip = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+                      const shortItems = Array.from(short.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)).map((m) => strip(m[1])).filter(Boolean);
+                      const feats = Array.isArray(product.features) ? product.features.filter(Boolean) : [];
+                      const bullets = (feats.length ? feats : shortItems).slice(0, 3);
+                      const leadSrc = short ? (descriptionHasHtml(short) ? strip((short.match(/<p[^>]*>([\s\S]*?)<\/p>/i) || ["", short.replace(/<ul[\s\S]*$/i, "")])[1]) : short) : descriptionToPlain(product.description);
+                      return (
+                        <>
+                          {leadSrc && <p className={`mt-2 text-[15px] text-slate-600 leading-snug ${bullets.length ? "line-clamp-2" : "line-clamp-3"}`}>{leadSrc}</p>}
+                          {bullets.length > 0 && (
+                            <ul className="mt-3 grid gap-1.5">
+                              {bullets.map((f, i) => (
+                                <li key={i} className="flex gap-2 text-[15px] text-slate-600 leading-snug"><Check className="w-4 h-4 text-[#c8102e] shrink-0 mt-0.5" />{f}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </>
+                      );
+                    })()}
 
                     <div className="mt-auto pt-5 flex items-end justify-between gap-3">
                       <div>
