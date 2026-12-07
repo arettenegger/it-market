@@ -288,3 +288,25 @@ export function getSpecLabels(category: string): SpecLabels {
 export function formatPrice(price: number): string {
   return Number(price || 0).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
+
+// YouTube-Videos für die Startseite (im Admin gepflegt)
+export interface HomeVideo {
+  url: string;     // YouTube-Link oder Video-ID
+  title: string;
+  thumb?: string;  // optional: eigenes Vorschaubild (z. B. aus Firebase Storage)
+}
+
+// Video-ID aus einem YouTube-Link (watch?v=, youtu.be/, shorts/, embed/) oder direkt einer ID lesen.
+export function youtubeId(input: string): string {
+  const s = (input || "").trim();
+  if (/^[\w-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+  return m ? m[1] : "";
+}
+
+// Startbelegung, solange im Admin noch keine Videos gespeichert sind.
+export const DEFAULT_HOME_VIDEOS: HomeVideo[] = [
+  { url: "https://www.youtube.com/watch?v=OhGg2h2TvE4", title: "Kein WLAN im Garten? So löst du das Problem für jeden Geldbeutel" },
+  { url: "https://www.youtube.com/watch?v=Cy_nVwArGv0", title: "Überwachungskamera ohne Abo: So sparst du tausende Euro" },
+  { url: "https://www.youtube.com/watch?v=t7SC-DGPDkI", title: "Smarte Steckdosen im Test – Strom sparen mit Smart Home" },
+];

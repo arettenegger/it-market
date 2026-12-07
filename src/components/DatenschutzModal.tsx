@@ -151,10 +151,20 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
             </div>
           </div>
 
-          {/* 6. Betroffenenrechte */}
+          {/* 6. YouTube-Videos */}
           <div className="space-y-3">
             <h2 className="text-base font-semibold text-[#111216] flex items-center gap-2 border-l-2 border-[#C8102E] pl-3">
-              6. Ihre Rechte gemäß DSGVO
+              6. YouTube-Videos
+            </h2>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Auf der Startseite zeigen wir Videos unseres YouTube-Kanals „bewacht und vernetzt“. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Die Videos werden erst geladen, wenn Sie auf „Abspielen“ klicken. Vorher besteht keine Verbindung zu YouTube. Mit dem Klick wird das Video über den erweiterten Datenschutzmodus (youtube-nocookie.com) geladen; dabei werden Daten wie Ihre IP-Adresse an YouTube bzw. Google übertragen, möglicherweise auch in die USA. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#5b3df5] underline">policies.google.com/privacy</a>.
+            </p>
+          </div>
+
+          {/* 7. Betroffenenrechte */}
+          <div className="space-y-3">
+            <h2 className="text-base font-semibold text-[#111216] flex items-center gap-2 border-l-2 border-[#C8102E] pl-3">
+              7. Ihre Rechte gemäß DSGVO
             </h2>
             <p className="text-xs text-slate-700 leading-relaxed">
               Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu.

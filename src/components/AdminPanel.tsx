@@ -62,7 +62,8 @@ import {
   FileDown,
   AlertCircle,
   Info,
-  Cloud
+  Cloud,
+  Youtube,
 } from "lucide-react";
 import { auth, firebaseConfig } from "../lib/firebase";
 import {
@@ -76,7 +77,7 @@ import {
   MultiFactorResolver,
   TotpSecret,
 } from "firebase/auth";
-import { Product, BlogPost, ConfiguratorData, ConfiguratorOption, BaseConfiguration, Review, Category, PageSeo, getSpecLabels } from "../types";
+import { Product, BlogPost, ConfiguratorData, ConfiguratorOption, BaseConfiguration, Review, Category, PageSeo, HomeVideo, youtubeId, getSpecLabels } from "../types";
 import { PRODUCTS, INITIAL_BLOG_POSTS, DEFAULT_CONFIGURATOR_DATA, CATEGORIES } from "../data";
 import { 
   fetchAllSubscribers, 
@@ -104,6 +105,8 @@ interface AdminPanelProps {
   onUpdatePageSeo?: (updated: Record<string, PageSeo>) => void;
   homeSeo?: { seoTitle?: string; metaDescription?: string; h1?: string };
   onUpdateHomeSeo?: (updated: { seoTitle?: string; metaDescription?: string; h1?: string }) => void;
+  homeVideos?: HomeVideo[];
+  onUpdateHomeVideos?: (updated: HomeVideo[]) => void;
   lastSyncedAt?: Date | null;
   onRefreshFromCloud?: () => Promise<void>;
   /** Meldet dem Eltern-Component, ob der Admin per Firebase eingeloggt ist. */
@@ -162,12 +165,16 @@ export default function AdminPanel({
   onUpdatePageSeo,
   homeSeo = {},
   onUpdateHomeSeo,
+  homeVideos = [],
+  onUpdateHomeVideos,
   lastSyncedAt,
   onRefreshFromCloud,
   onAuthChange
 }: AdminPanelProps) {
-  const [activeTab, setActiveTab] = useState<"products" | "configurator" | "inquiries" | "callbacks" | "newsletter" | "analytics" | "blog" | "reviews" | "categories" | "logo" | "storage" | "seo" | "homeseo">("products");
+  const [activeTab, setActiveTab] = useState<"products" | "configurator" | "videos" | "inquiries" | "callbacks" | "newsletter" | "analytics" | "blog" | "reviews" | "categories" | "logo" | "storage" | "seo" | "homeseo">("products");
   const [searchQuery, setSearchQuery] = useState("");
+  const [videoDraft, setVideoDraft] = useState<HomeVideo[]>([]);
+  const [videoSavedMsg, setVideoSavedMsg] = useState<string | null>(null);
   const [homeSeoDraft, setHomeSeoDraft] = useState<{ seoTitle?: string; metaDescription?: string; h1?: string }>(homeSeo);
 
   // --- SEO-Manager: Unterseiten-Routen + lokale Entwürfe ---
@@ -215,6 +222,12 @@ export default function AdminPanel({
     }
     if (activeTab === "seo") {
       setHomeSeoDraft({ ...homeSeo });
+    }
+    if (activeTab === "videos") {
+      const d = (homeVideos || []).map((v) => ({ ...v }));
+      while (d.length < 3) d.push({ url: "", title: "" });
+      setVideoDraft(d.slice(0, 3));
+      setVideoSavedMsg(null);
     }
   }, [activeTab]);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -2356,6 +2369,18 @@ export default function AdminPanel({
           </button>
 
           <button
+            onClick={() => setActiveTab("videos")}
+            className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
+              activeTab === "videos"
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold"
+                : "text-slate-400 hover:text-white hover:bg-slate-900"
+            }`}
+          >
+            <Youtube className="w-4 h-4 shrink-0 text-red-400" />
+            YouTube-Videos
+          </button>
+
+          <button
             onClick={() => setActiveTab("logo")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "logo" 
@@ -2450,6 +2475,7 @@ export default function AdminPanel({
               { id: "seo", label: "SEO & Meta" },
               { id: "blog", label: "Blog", count: blogPosts.length },
               { id: "reviews", label: "Bewertungen", count: reviews.length },
+              { id: "videos", label: "YouTube" },
               { id: "logo", label: "Logo" },
               { id: "storage", label: "Firebase Storage" }
             ].map(tab => (
@@ -5325,6 +5351,56 @@ export default function AdminPanel({
               />
             </div>
           )}
+          {/* TAB: YOUTUBE-VIDEOS (Startseite) */}
+          {activeTab === "videos" && (
+            <div className="space-y-6 animate-fadeIn pb-12 max-w-3xl">
+              <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                <div className="flex items-center gap-2">
+                  <Youtube className="w-5 h-5 text-red-400" />
+                  <h3 className="text-lg font-extrabold text-white font-display">YouTube-Videos auf der Startseite</h3>
+                </div>
+                <p className="text-xs text-slate-400 mt-1">Bis zu drei Videos erscheinen auf der Startseite im Bereich „So machen wir das – auf YouTube“. Leere Zeilen werden ignoriert; ohne Video wird der Bereich ausgeblendet. Die Videos laden erst, wenn ein Besucher auf Abspielen klickt.</p>
+                <p className="text-xs text-slate-400 mt-2">Vorschaubild (optional): eigenes Bild hochladen (z. B. im Bereich „Firebase Storage“) und den Link hier eintragen. Ohne Bild erscheint eine dunkle Karte mit Play-Knopf – so wird vor dem Klick nichts von YouTube geladen.</p>
+              </div>
+              {videoDraft.map((v, i) => {
+                const id = youtubeId(v.url);
+                return (
+                  <div key={i} className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+                    <span className="text-sm font-bold text-white">Video {i + 1}</span>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">YouTube-Link</label>
+                      <input value={v.url} onChange={(e) => setVideoDraft((d) => d.map((x, xi) => (xi === i ? { ...x, url: e.target.value } : x)))} placeholder="https://www.youtube.com/watch?v=…" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]" />
+                      {v.url.trim() && <span className={`text-[10px] ${id ? "text-emerald-400" : "text-amber-400"}`}>{id ? `Video-ID erkannt: ${id}` : "Kein gültiger YouTube-Link"}</span>}
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">Titel</label>
+                      <input value={v.title} onChange={(e) => setVideoDraft((d) => d.map((x, xi) => (xi === i ? { ...x, title: e.target.value } : x)))} placeholder="z. B. Überwachungskamera ohne Abo einrichten" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-300 mb-1">Vorschaubild-Link (optional)</label>
+                      <input value={v.thumb || ""} onChange={(e) => setVideoDraft((d) => d.map((x, xi) => (xi === i ? { ...x, thumb: e.target.value } : x)))} placeholder="https://firebasestorage.googleapis.com/…" className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]" />
+                    </div>
+                  </div>
+                );
+              })}
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => {
+                    const cleaned = videoDraft
+                      .filter((v) => youtubeId(v.url))
+                      .map((v) => ({ url: v.url.trim(), title: v.title.trim(), ...(v.thumb && v.thumb.trim() ? { thumb: v.thumb.trim() } : {}) }));
+                    onUpdateHomeVideos?.(cleaned);
+                    setVideoSavedMsg(`${cleaned.length} Video${cleaned.length === 1 ? "" : "s"} gespeichert.`);
+                  }}
+                  className="px-6 py-3 bg-[#C8102E] hover:bg-[#a50d25] text-white rounded-xl text-sm font-bold cursor-pointer transition-all"
+                >
+                  Videos speichern
+                </button>
+                {videoSavedMsg && <span className="text-xs text-emerald-400 font-semibold">{videoSavedMsg}</span>}
+              </div>
+            </div>
+          )}
+
           {activeTab === "logo" && (
             <div className="space-y-6 animate-fadeIn pb-12">
               <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-xl">

@@ -26,7 +26,7 @@ const DatenschutzModal = lazy(() => import("./components/DatenschutzModal"));
 const AboutUsModal = lazy(() => import("./components/AboutUsModal"));
 const ContactPage = lazy(() => import("./components/ContactPage"));
 const ProductPage = lazy(() => import("./components/ProductPage"));
-import { Product, CartItem, BlogPost, ConfiguratorData, Review, Category, PageSeo, formatPrice, registerCategorySpecLabels } from "./types";
+import { Product, CartItem, BlogPost, ConfiguratorData, Review, Category, PageSeo, HomeVideo, DEFAULT_HOME_VIDEOS, formatPrice, registerCategorySpecLabels } from "./types";
 import { productSlug, resolveProduct, categoryIdFromName, blogSlug, resolveBlogPost } from "./lib/slug";
 import { DEFAULT_CONFIGURATOR_DATA, REVIEWS, CATEGORIES } from "./data";
 import { initAnalytics, trackPageView } from "./lib/analytics";
@@ -172,6 +172,7 @@ export default function App() {
   const [logoImage, setLogoImage] = useState<string>("");
   const [pageSeo, setPageSeo] = useState<Record<string, PageSeo>>(() => APP_SEED.pageSeo || {});
   const [homeSeo, setHomeSeo] = useState<HomeSeo>(() => APP_SEED.homeSeo || {});
+  const [homeVideos, setHomeVideos] = useState<HomeVideo[]>(DEFAULT_HOME_VIDEOS);
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(new Date());
   const [heroImages, setHeroImages] = useState<Record<string, string>>(() => ({
     kameras: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&q=80&w=1920",
@@ -302,6 +303,7 @@ export default function App() {
       if (typeof data?.logoImage === "string") setLogoImage(data.logoImage);
       if (data?.pageSeo && typeof data.pageSeo === "object") setPageSeo(data.pageSeo);
       if (data?.homeSeo && typeof data.homeSeo === "object") setHomeSeo(data.homeSeo);
+      if (Array.isArray(data?.homeVideos)) setHomeVideos(data.homeVideos);
       if (data?.heroImages && typeof data.heroImages === "object") {
         setHeroImages((prev) => ({ ...prev, ...data.heroImages }));
       }
@@ -543,6 +545,7 @@ export default function App() {
         if (data.logoImage !== undefined) setLogoImage(data.logoImage);
         if (data.heroImages) setHeroImages(data.heroImages);
         if (data.heroVideos) setHeroVideos(data.heroVideos);
+        if (Array.isArray(data.homeVideos)) setHomeVideos(data.homeVideos);
 
         setToastMessage("☁️ Alle Daten (Blog, Produkte, Header etc.) erfolgreich aus der Cloud aktualisiert!");
         setTimeout(() => setToastMessage(null), 4000);
@@ -612,6 +615,11 @@ export default function App() {
     syncToFirestore({ pageSeo: updated });
     triggerToast("SEO-Einstellungen gespeichert!");
     triggerToast("Logo Branding synchronisiert!");
+  };
+
+  const handleUpdateHomeVideos = (updated: HomeVideo[]) => {
+    setHomeVideos(updated);
+    syncToFirestore({ homeVideos: updated });
   };
 
   const handleUpdateHomeSeo = (updated: HomeSeo) => {
@@ -879,6 +887,7 @@ export default function App() {
               onAddToCart={handleAddToCart}
               onOpenBlogPage={() => handleNavigatePage("blog")}
               onOpenArticle={handleNavigateBlogPost}
+              videos={homeVideos}
             />
           </>
         ) : currentPage === "blogPost" && !resolveBlogPost(blogPosts, activeBlogSlug) ? (
@@ -974,6 +983,8 @@ export default function App() {
             onUpdatePageSeo={handleUpdatePageSeo}
             homeSeo={homeSeo}
             onUpdateHomeSeo={handleUpdateHomeSeo}
+            homeVideos={homeVideos}
+            onUpdateHomeVideos={handleUpdateHomeVideos}
             lastSyncedAt={lastSyncedAt}
             onRefreshFromCloud={handleRefreshFromCloud}
           />
