@@ -908,9 +908,6 @@ export default function App() {
               onOpenCallback={() => handleOpenCallbackWithTopic()}
               onBackToHome={() => handleNavigatePage("home")}
             />
-
-            {/* High-converting Newsletter CTA */}
-            <Newsletter />
           </>
         )}
         </Suspense>

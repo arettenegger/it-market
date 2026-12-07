@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { requestDoubleOptIn } from "../lib/newsletterService";
 import { 
+  ArrowRight,
   BookOpen, 
   Search, 
   Clock, 
@@ -737,378 +738,185 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
     </aside>
   );
 
+  const showPdfs = selectedCategory === "Quick-Start PDFs";
+  const listPosts = featuredPost && selectedCategory === "Alle" && !searchQuery ? filteredPosts.filter((p) => p.id !== featuredPost.id) : filteredPosts;
+
   return (
-    <section id="ratgeber" className="py-16 bg-slate-50/80 border-t border-slate-100 relative overflow-hidden">
-      
-      {/* Background Subtle Highlights */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl -z-10 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-100/30 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+    <section id="ratgeber" className={`relative ${activeArticle ? "py-16 bg-slate-50/80 border-t border-slate-100" : "bg-white"}`}>
 
       {!activeArticle && (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Breadcrumb Navigation */}
-        <div className="flex items-center justify-between gap-4 text-xs text-slate-500 mb-6 font-medium">
-          <div className="flex items-center gap-2">
-            <button 
-              onClick={onBackToHome} 
-              className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-blue-600 transition-colors cursor-pointer group"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform text-blue-600" />
-              <span>Zurück zur Startseite</span>
-            </button>
-            <span>/</span>
-            <span className="text-slate-900 font-bold">Blog & Magazin</span>
-            {selectedCategory !== "Alle" && (
-              <>
-                <span>/</span>
-                <span className="text-blue-600 font-semibold">{selectedCategory}</span>
-              </>
-            )}
-          </div>
-
-          {onBackToHome && (
-            <button
-              onClick={onBackToHome}
-              className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all font-semibold shadow-xs cursor-pointer text-xs flex items-center gap-1.5"
-            >
-              <span>Shop-Übersicht</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-
-        {/* Hero Header Banner (IT-Market Style) */}
-        <div className="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 rounded-3xl p-6 sm:p-10 text-white mb-10 shadow-xl border border-slate-800 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>IT & Security Know-How</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-white tracking-tight leading-tight">
-              Ratgeber & Technik-Magazin
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
-              Praxisnahes Fachwissen zu Überwachungssystemen, Netzwerkinfrastruktur, Kamera-Tests und rechtlichen Vorgaben (DSGVO).
-            </p>
-
-            {/* Quick Hero Search Input */}
-            <div className="mt-6 max-w-xl relative">
-              <input 
-                type="text"
-                placeholder="Ratgeber durchsuchen (z.B. IP-Kamera, PoE, DSGVO)..."
+      <>
+        {/* Kopf: Brotkrümel, Titel, Suche, Themen (Redesign-Prototyp) */}
+        <header className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
+          <nav aria-label="Brotkrümel" className="text-sm text-slate-500 mb-6">
+            <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome?.(); }} className="hover:text-[#ab0310]">Startseite</a>
+            <span className="mx-2" aria-hidden="true">›</span>
+            <span aria-current="page" className="text-[#111216]">Ratgeber</span>
+          </nav>
+          <h1 className="font-display font-semibold text-4xl sm:text-5xl text-[#111216] leading-tight">Ratgeber aus der Praxis</h1>
+          <p className="text-lg text-slate-600 mt-3 max-w-[62ch]">Kameras, WLAN, NAS, Smart Home und PC – so erklärt, wie wir es auch beim Kunden vor Ort erklären.</p>
+          <div className="mt-8 flex flex-col lg:flex-row lg:items-center gap-4">
+            <label className="relative flex items-center w-full lg:w-[380px] h-12 rounded-full bg-black/[.06] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#5b3df5]/30 transition-colors">
+              <Search className="w-[18px] h-[18px] text-slate-500 absolute left-4 pointer-events-none" />
+              <input
+                type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-800/90 border border-slate-700/80 rounded-2xl pl-10 pr-10 py-3 text-xs sm:text-sm text-white placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-inner"
+                placeholder="Ratgeber durchsuchen, z. B. WLAN Garten"
+                aria-label="Ratgeber durchsuchen"
+                className="w-full h-full bg-transparent pl-11 pr-10 rounded-full outline-none text-[15px] text-[#111216] placeholder:text-slate-500"
               />
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               {searchQuery && (
-                <button 
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                <button onClick={() => setSearchQuery("")} className="absolute right-3 p-1 text-slate-400 hover:text-[#111216] cursor-pointer" aria-label="Suche leeren"><X className="w-4 h-4" /></button>
               )}
-            </div>
-          </div>
-        </div>
-
-        {/* Main WordPress Layout: 2 Columns on Desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Main Content Area (Column 8/12) */}
-          <main className="lg:col-span-8 space-y-8">
-
-            {/* Active Filter Bar / Category Tabs */}
-            <div className="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none w-full sm:w-auto">
-                {categories.map((cat) => (
+            </label>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Nach Thema filtern">
+              {categories.map((cat) => {
+                const n = cat === "Alle" ? publishedPosts.length : cat === "Quick-Start PDFs" ? QUICK_START_GUIDES.length : publishedPosts.filter((p) => p.category === cat).length;
+                if (n === 0 && cat !== "Alle") return null;
+                return (
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
-                      selectedCategory === cat
-                        ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                        : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                    aria-pressed={selectedCategory === cat}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[15px] font-medium border transition-colors cursor-pointer ${
+                      selectedCategory === cat ? "bg-[#111216] text-white border-[#111216]" : "bg-white text-slate-700 border-black/10 hover:border-black/25"
                     }`}
                   >
-                    {cat}
+                    {cat === "Quick-Start PDFs" ? "Anleitungen (PDF)" : cat}
+                    <b className={`text-xs font-semibold ${selectedCategory === cat ? "text-white/70" : "text-slate-400"}`}>{n}</b>
                   </button>
-                ))}
-              </div>
-
-              {(selectedCategory !== "Alle" || searchQuery) && (
-                <button
-                  onClick={() => { setSelectedCategory("Alle"); setSearchQuery(""); }}
-                  className="text-xs font-bold text-slate-500 hover:text-blue-600 flex items-center gap-1.5 cursor-pointer ml-auto"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Filter zurücksetzen</span>
-                </button>
-              )}
+                );
+              })}
             </div>
+          </div>
+        </header>
 
-            {/* Active Search/Filter Status Message */}
-            {(selectedCategory !== "Alle" || searchQuery) && (
-              <div className="bg-blue-50/80 border border-blue-200/70 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs text-blue-900">
-                <span>
-                  Zeige Beiträge in <strong>{selectedCategory}</strong>
-                  {searchQuery && <> für Suchbegriff "<strong>{searchQuery}</strong>"</>} ({filteredPosts.length} {filteredPosts.length === 1 ? "Beitrag" : "Beiträge"})
-                </span>
-                <button 
-                  onClick={() => { setSelectedCategory("Alle"); setSearchQuery(""); }}
-                  className="text-blue-600 font-bold hover:underline"
-                >
-                  Alle anzeigen
-                </button>
-              </div>
-            )}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+          {downloadNotice && (
+            <div className="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 rounded-2xl flex items-center gap-2.5 text-sm" role="status">
+              <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" /> {downloadNotice}
+            </div>
+          )}
 
-            {/* Download Notification Toast */}
-            {downloadNotice && (
-              <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 rounded-2xl flex items-center justify-between text-xs font-semibold shadow-lg animate-fadeIn">
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" />
-                  <span>{downloadNotice}</span>
-                </div>
-                <span className="text-[10px] text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded font-mono">PDF bereit</span>
-              </div>
-            )}
-
-            {/* Quick-Start PDFs View */}
-            {selectedCategory === "Quick-Start PDFs" ? (
-              <div className="space-y-6 animate-fadeIn">
-                <div className="bg-gradient-to-br from-blue-900 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden border border-blue-800">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                  <div className="relative z-10 max-w-2xl">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider border border-blue-500/30 mb-3">
-                      <FileText className="w-3.5 h-3.5" />
-                      <span>Download-Center & Anleitungen</span>
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold font-display">
-                      IP-Kamera Quick-Start Installations-Guides (PDF)
-                    </h2>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Laden Sie unsere offiziellen, bebilderten Schritt-für-Schritt Installations-Handbücher herunter. Ideal für Techniker, Installateure und ambitionierte Heimwerker.
-                    </p>
+          {showPdfs ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {QUICK_START_GUIDES.map((guide) => (
+                <div key={guide.id} className="bg-white rounded-[20px] border border-black/[.08] p-6 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3 text-sm text-slate-500">
+                    <span className="font-medium text-[#5b3df5]">{guide.category}</span>
+                    <span>{guide.pages} · {guide.fileSize}</span>
+                  </div>
+                  <h3 className="font-display font-semibold text-xl text-[#111216] leading-snug">{guide.title}</h3>
+                  <p className="text-slate-600">{guide.description}</p>
+                  <div className="mt-auto pt-4 flex flex-wrap gap-2.5">
+                    <button onClick={() => setSelectedQuickStart(guide)} className="px-5 py-2.5 rounded-full border border-black/15 hover:border-[#5b3df5] font-semibold text-[#111216] inline-flex items-center gap-2 cursor-pointer"><FileText className="w-4 h-4" /> Online lesen</button>
+                    <button onClick={() => handleDownloadPdf(guide)} className="px-5 py-2.5 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold inline-flex items-center gap-2 cursor-pointer"><Download className="w-4 h-4" /> PDF herunterladen</button>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {QUICK_START_GUIDES.map((guide) => (
-                    <div 
-                      key={guide.id}
-                      className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between group"
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded uppercase tracking-wider">
-                            {guide.category}
-                          </span>
-                          <span className="text-[10px] text-slate-500 font-mono bg-slate-100 px-2 py-0.5 rounded">
-                            {guide.version} • {guide.pages} ({guide.fileSize})
-                          </span>
-                        </div>
-
-                        <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
-                          {guide.title}
-                        </h3>
-
-                        <p className="text-xs text-slate-600 leading-relaxed">
-                          {guide.description}
-                        </p>
-
-                        <div className="bg-slate-50 rounded-xl p-3 space-y-1.5 border border-slate-100">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
-                            Auszug aus den Schritten:
-                          </span>
-                          {guide.steps.slice(0, 2).map((step, idx) => (
-                            <p key={idx} className="text-xs text-slate-700 truncate">
-                              • {step}
-                            </p>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between gap-3">
-                        <button
-                          onClick={() => setSelectedQuickStart(guide)}
-                          className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
-                        >
-                          <FileText className="w-3.5 h-3.5 text-blue-600" />
-                          <span>Online lesen</span>
-                        </button>
-
-                        <button
-                          onClick={() => handleDownloadPdf(guide)}
-                          className="flex-1 px-4 py-2 bg-[#ab0310] hover:bg-[#86020c] text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>PDF herunterladen</span>
-                        </button>
-                      </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              {/* Hervorgehobener Artikel */}
+              {featuredPost && selectedCategory === "Alle" && !searchQuery && (
+                <a
+                  href={`/blog/${blogSlug(featuredPost)}`}
+                  onClick={(e) => { e.preventDefault(); openArticle(featuredPost); }}
+                  className="glow-dark group grid grid-cols-1 md:grid-cols-2 rounded-[28px] overflow-hidden text-white no-underline mb-10"
+                >
+                  {featuredPost.image && (
+                    <div className="aspect-[16/10] md:aspect-auto overflow-hidden">
+                      <img src={featuredPost.image} alt="" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                     </div>
+                  )}
+                  <div className="p-7 sm:p-10 flex flex-col justify-center gap-3">
+                    <span className="text-sm text-white/70">{[featuredPost.category, featuredPost.date, featuredPost.readTime].filter(Boolean).join(" · ")}</span>
+                    <h2 className="font-display font-semibold text-2xl sm:text-3xl leading-tight">{featuredPost.title}</h2>
+                    <p className="text-[#d4d5dc] text-[17px] line-clamp-3">{featuredPost.excerpt}</p>
+                    <span className="mt-2 inline-flex items-center gap-1.5 font-display font-medium text-[#ff8a95]">Weiterlesen <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
+                  </div>
+                </a>
+              )}
+
+              <p className="text-sm text-slate-500 mb-5" aria-live="polite">
+                {listPosts.length} {listPosts.length === 1 ? "Artikel" : "Artikel"}
+                {selectedCategory !== "Alle" && <> in „{selectedCategory}“</>}
+                {searchQuery && <> zu „{searchQuery}“</>}
+                {(selectedCategory !== "Alle" || searchQuery) && (
+                  <button onClick={() => { setSelectedCategory("Alle"); setSearchQuery(""); }} className="ml-3 font-medium text-[#5b3df5] hover:underline cursor-pointer">Alle anzeigen</button>
+                )}
+              </p>
+
+              {listPosts.length === 0 ? (
+                <div className="rounded-[20px] border border-black/[.08] p-10 text-center">
+                  <h3 className="font-display font-semibold text-xl text-[#111216]">Keine Artikel gefunden</h3>
+                  <p className="text-slate-600 mt-2">Versuchen Sie einen anderen Suchbegriff oder ein anderes Thema.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {listPosts.map((post) => (
+                    <a
+                      key={post.id}
+                      href={`/blog/${blogSlug(post)}`}
+                      onClick={(e) => { e.preventDefault(); openArticle(post); }}
+                      className="group bg-white border border-black/[.08] rounded-[20px] overflow-hidden flex flex-col no-underline hover:border-[#5b3df5] hover:-translate-y-0.5 transition-all"
+                    >
+                      {post.image && (
+                        <div className="aspect-[16/9] overflow-hidden">
+                          <img src={post.image} alt="" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                        </div>
+                      )}
+                      <div className="p-6 flex flex-col gap-2.5 flex-1">
+                        <span className="text-sm text-slate-500">{[post.category, post.date, post.readTime].filter(Boolean).join(" · ")}</span>
+                        <h3 className="font-display font-semibold text-lg text-[#111216] leading-snug group-hover:text-[#ab0310] transition-colors">{post.title}</h3>
+                        <p className="text-slate-600 line-clamp-3">{post.excerpt}</p>
+                        <span className="mt-auto pt-1 font-display font-medium text-[15px] text-[#5b3df5]">Weiterlesen →</span>
+                      </div>
+                    </a>
                   ))}
                 </div>
-              </div>
-            ) : (
-              <>
-                {/* Featured Post Hero Banner (Only shown if no specific search query & "Alle" category) */}
-                {featuredPost && selectedCategory === "Alle" && !searchQuery && (
-              <div 
-                onClick={() => openArticle(featuredPost)}
-                className="bg-slate-900 rounded-3xl overflow-hidden shadow-xl border border-slate-800 grid grid-cols-1 md:grid-cols-12 group cursor-pointer hover:border-slate-700 transition-all duration-300"
-              >
-                <div className="md:col-span-6 lg:col-span-6 relative h-60 md:h-auto overflow-hidden">
-                  <img 
-                    src={featuredPost.image} 
-                    alt={featuredPost.title} 
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 opacity-90"
-                    loading="lazy" decoding="async" referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent md:bg-gradient-to-r md:from-transparent md:to-slate-900"></div>
-                  <div className="absolute top-3 left-3 bg-[#C8102E] text-white text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1.5">
-                    <Sparkles className="w-3 h-3" />
-                    <span>Hervorgehoben</span>
-                  </div>
-                </div>
-
-                <div className="md:col-span-6 lg:col-span-6 p-6 flex flex-col justify-between text-white">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
-                      <span className="bg-blue-500/20 text-blue-400 px-2.5 py-0.5 rounded-full font-bold border border-blue-500/30 text-[10px]">
-                        {featuredPost.category}
-                      </span>
-                      <span className="flex items-center gap-1 text-[11px]">
-                        <Clock className="w-3 h-3 text-slate-400" />
-                        {featuredPost.readTime}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-bold font-display text-white group-hover:text-blue-400 transition-colors leading-snug mb-2">
-                      {featuredPost.title}
-                    </h3>
-
-                    <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed mb-4">
-                      {featuredPost.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-blue-400 font-bold text-xs">
-                        <User className="w-3.5 h-3.5" />
-                      </div>
-                      <div>
-                        <span className="text-[11px] font-semibold text-slate-200 block">{featuredPost.author}</span>
-                        <span className="text-[10px] text-slate-500 block">{featuredPost.date}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-1 text-xs font-bold text-blue-400 group-hover:translate-x-1 transition-transform">
-                      <span>Lesen</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Articles Stream Grid (2 Columns on main content) */}
-            {filteredPosts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {filteredPosts.map((post) => (
-                  <a
-                    key={post.id}
-                    href={`/blog/${blogSlug(post)}/`}
-                    onClick={(e) => { e.preventDefault(); openArticle(post); }}
-                    className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 flex flex-col group cursor-pointer no-underline"
-                  >
-                    {/* Thumbnail */}
-                    <div className="relative h-48 bg-slate-100 overflow-hidden">
-                      <img 
-                        src={post.image} 
-                        alt={post.title} 
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy" decoding="async" referrerPolicy="no-referrer"
-                      />
-                      <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-slate-800 shadow-sm border border-slate-200">
-                        {post.category}
-                      </div>
-                      <div className="absolute bottom-3 right-3 bg-slate-900/80 text-white backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-blue-400" />
-                        {post.readTime}
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center gap-2 text-[11px] text-slate-400 mb-2 font-medium">
-                          <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                          <span>{post.date}</span>
-                          <span>•</span>
-                          <span className="truncate max-w-[120px]">{post.author}</span>
-                        </div>
-
-                        <h3 className="text-base font-bold font-display text-slate-900 group-hover:text-blue-600 transition-colors leading-snug pt-0.5 mb-2 line-clamp-2">
-                          {post.title}
-                        </h3>
-
-                        <p className="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">
-                          {post.excerpt}
-                        </p>
-                      </div>
-
-                      {/* Tags & Action */}
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                        <div className="flex items-center gap-1 overflow-hidden">
-                          {post.tags.slice(0, 2).map(tag => (
-                            <span key={tag} className="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">
-                              #{tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        <span className="text-xs font-bold text-blue-600 flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
-                          Lesen
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </span>
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 p-8">
-                <ShieldAlert className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-base font-bold text-slate-800">Keine Artikel gefunden</h3>
-                <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-                  Für Ihre Suchanfrage "{searchQuery}" in der Kategorie "{selectedCategory}" wurden keine Veröffentlichungen gefunden.
-                </p>
-                <button
-                  onClick={() => { setSelectedCategory("Alle"); setSearchQuery(""); }}
-                  className="mt-4 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition-all cursor-pointer"
-                >
-                  Filter zurücksetzen
-                </button>
-              </div>
-            )}
-              </>
-            )}
-
-          </main>
-
-          {/* WordPress Style Sidebar on Main Page (Column 4/12) */}
-          <div className="lg:col-span-4">
-            {renderSidebar(false)}
-          </div>
-
+              )}
+            </>
+          )}
         </div>
 
-      </div>
+        {/* Anleitungen als PDF */}
+        {!showPdfs && (
+          <div className="bg-slate-50 py-14 sm:py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex gap-4 items-start">
+                <span className="grid place-items-center w-12 h-12 rounded-[14px] bg-[#f0edff] text-[#5b3df5] shrink-0"><FileText className="w-6 h-6" /></span>
+                <div>
+                  <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#111216]">Schritt-für-Schritt-Anleitungen als PDF</h2>
+                  <p className="text-slate-600 text-lg mt-2 max-w-[60ch]">Kostenlose, bebilderte Installationsanleitungen für IP-Kameras und Netzwerke – zum Ausdrucken oder fürs Handy.</p>
+                </div>
+              </div>
+              <button onClick={() => { setSelectedCategory("Quick-Start PDFs"); document.getElementById("ratgeber")?.scrollIntoView({ behavior: "smooth" }); }}
+                className="shrink-0 bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 py-3.5 rounded-full cursor-pointer">
+                Alle {QUICK_START_GUIDES.length} Anleitungen ansehen
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Beratung */}
+        <div className="glow-dark text-white py-16 sm:py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.7fr)] gap-10 items-center">
+            <div>
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl leading-tight">Ihre Frage ist nicht dabei?</h2>
+              <p className="text-lg text-[#d4d5dc] mt-4 max-w-[62ch]">Rufen Sie an oder schreiben Sie uns. Wir beraten unverbindlich – und wenn es gewünscht ist, kommen wir vorbei und lösen das Problem direkt bei Ihnen.</p>
+            </div>
+            <div className="rounded-[22px] p-6 bg-white/[.07] border border-white/15 backdrop-blur-xl">
+              <ul className="grid gap-3 mb-5">
+                <li><a href="tel:+43725521100" className="hover:underline">+43 7255 211 00</a></li>
+                <li><a href="mailto:support@it-market.at" className="hover:underline">support@it-market.at</a></li>
+              </ul>
+              <button onClick={() => onOpenCallback?.()} className="w-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-6 py-3.5 rounded-full cursor-pointer">Kostenlose Erstberatung anfragen</button>
+            </div>
+          </div>
+        </div>
+      </>
       )}
 
       {/* Article Detail Reader – Vollseiten-Ansicht (kein Modal) */}
