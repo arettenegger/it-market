@@ -820,6 +820,7 @@ export default function App() {
         onNavigatePage={handleNavigatePage}
         onSelectCategory={handleSelectCategory}
         selectedCategory={selectedCategory}
+        activeCategoryId={currentPage === "category" ? activeCategoryId : undefined}
         logoImage={logoImage}
       />
 

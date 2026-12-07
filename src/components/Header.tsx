@@ -36,6 +36,7 @@ interface HeaderProps {
   onNavigatePage?: (page: "home" | "blog" | "category" | "impressum" | "datenschutz" | "about" | "kontakt", sectionId?: string) => void;
   onSelectCategory?: (categoryName: string) => void;
   selectedCategory?: string | null;
+  activeCategoryId?: string;
   logoImage?: string;
 }
 
@@ -52,6 +53,7 @@ export default function Header({
   onNavigatePage,
   onSelectCategory,
   selectedCategory,
+  activeCategoryId,
   logoImage
 }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -175,7 +177,7 @@ export default function Header({
     "pc-hardware": [["Service", "service"], ["PC-Vergleich", "vergleich"]],
   };
   const sectionMenu: [string, string][] | null =
-    currentPage === "category" && selectedCategory ? SECTION_MENU[categoryIdFromName(selectedCategory)] || null
+    currentPage === "category" && activeCategoryId ? SECTION_MENU[activeCategoryId] || null
     : currentPage === "product" ? [["Technische Daten", "daten"], ["Alternativen", "alternativen"]]
     : currentPage === "blog" ? [["Artikel", "artikel"], ["PDF-Anleitungen", "anleitungen"]]
     : null;
@@ -431,7 +433,7 @@ export default function Header({
           <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex items-center gap-1 h-12 lg:h-[60px]">
             <nav className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-w-0" aria-label="Kategorien">
               {CATEGORY_LINKS.map((c) => {
-                const active = currentPage === "category" && !!selectedCategory && (selectedCategory.toLowerCase().includes(c.cat.toLowerCase()) || c.cat.toLowerCase().includes(selectedCategory.toLowerCase()));
+                const active = currentPage === "category" && !!activeCategoryId && categoryIdFromName(c.cat) === activeCategoryId;
                 return (
                   <a key={c.cat} href={"/kategorie/" + categoryIdFromName(c.cat)} onClick={(e) => { e.preventDefault(); onSelectCategory?.(c.cat); }}
                     aria-current={active ? "page" : undefined}
