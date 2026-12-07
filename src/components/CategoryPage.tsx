@@ -340,7 +340,7 @@ export default function CategoryPage({
               </div>
 
               {(dark ? (h?.art?.length || 0) > 0 : heroProducts.length > 0) && (
-                <div className="relative w-full aspect-[16/11] isolate" role="group" aria-label={`Auswahl aus ${categoryName}`}>
+                <div className="@container relative w-full aspect-[16/11] isolate" role="group" aria-label={`Auswahl aus ${categoryName}`}>
                   {dark ? (
                     <>
                       <div className="absolute inset-[4%_10%_18%] -z-[2] blur-[8px] bg-[radial-gradient(closest-side,rgba(255,255,255,.16),rgba(200,16,46,.18)_55%,transparent)]" aria-hidden="true" />
@@ -373,7 +373,7 @@ export default function CategoryPage({
                       <button key={t.label} type="button" onClick={() => pickGroup(t.group, t.href)}
                         className={`absolute bottom-[3%] -translate-x-1/2 inline-flex items-center gap-1.5 min-h-9 px-2.5 sm:px-3.5 rounded-full font-display font-medium text-[13px] sm:text-sm whitespace-nowrap backdrop-blur-md transition-colors cursor-pointer ${tagCls} ${t.pos}`}>
                         {t.label}
-                        {price > 0 && <b className={`hidden sm:inline font-semibold ${dark ? "text-[#ff8a95]" : "text-[#ab0310]"}`}>ab {formatPrice(price)} €</b>}
+                        {price > 0 && <b className={`hidden @[600px]:inline font-semibold ${dark ? "text-[#ff8a95]" : "text-[#ab0310]"}`}>ab {formatPrice(price)} €</b>}
                       </button>
                     );
                   })}
