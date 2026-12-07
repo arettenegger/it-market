@@ -69,7 +69,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
                 <div>
                   <h3 className="text-xs font-bold text-slate-500 mb-1">Kontakt</h3>
                   <p className="text-slate-800 text-xs"><strong className="text-slate-500">Telefon:</strong> +43 (0) 7255 - 211 00</p>
-                  <p className="text-slate-800 text-xs"><strong className="text-slate-500">E-Mail:</strong> doris@it-market.at</p>
+                  <p className="text-slate-800 text-xs"><strong className="text-slate-500">E-Mail:</strong> support@it-market.at</p>
                   <p className="text-slate-800 text-xs"><strong className="text-slate-500">Web:</strong> www.it-market.at</p>
                 </div>
               </div>

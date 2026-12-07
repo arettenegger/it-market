@@ -49,7 +49,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
               <p>Inhaberin: Doris Rettenegger</p>
               <p>Sulzbachstraße 2, 4462 Reichraming, Österreich</p>
               <p><strong>Telefon:</strong> +43 (0) 7255 - 211 00</p>
-              <p><strong>E-Mail:</strong> doris@it-market.at</p>
+              <p><strong>E-Mail:</strong> support@it-market.at</p>
               <p><strong>Website:</strong> www.it-market.at</p>
             </div>
           </div>
@@ -180,7 +180,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
               </div>
             </div>
             <p className="text-xs text-slate-500 mt-2">
-              Wenn Sie glauben, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei uns (<strong className="text-slate-800">doris@it-market.at</strong>) oder der zuständigen Aufsichtsbehörde beschweren:
+              Wenn Sie glauben, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei uns (<strong className="text-slate-800">support@it-market.at</strong>) oder der zuständigen Aufsichtsbehörde beschweren:
             </p>
             <div className="bg-white border border-black/[.08] p-3 rounded-xl text-xs text-slate-700">
               <p className="font-bold text-[#111216]">Österreichische Datenschutzbehörde (DSB)</p>
