@@ -32,7 +32,7 @@ interface HeaderProps {
   onOpenCallback: () => void;
   products: Product[];
   onOpenAdmin: () => void;
-  currentPage?: "home" | "blog" | "category" | "impressum" | "datenschutz" | "about" | "kontakt";
+  currentPage?: string;
   onNavigatePage?: (page: "home" | "blog" | "category" | "impressum" | "datenschutz" | "about" | "kontakt", sectionId?: string) => void;
   onSelectCategory?: (categoryName: string) => void;
   selectedCategory?: string | null;
@@ -164,6 +164,32 @@ export default function Header({
     { label: "Hotspot & Richtfunk", cat: "Hotspot & Wireless-Lösungen", hint: "Gäste-WLAN, Funkbrücken" },
     { label: "PC-Hardware", cat: "PC-Hardware", hint: "Office- und Gaming-PCs" },
   ];
+  // Seitenmenü wie im Prototyp: Unterseiten zeigen Sprünge zu ihren eigenen Abschnitten.
+  const SECTION_MENU: Record<string, [string, string][]> = {
+    netzwerke: [["So funktioniert es", "aufbau"], ["Fragen", "faq"]],
+    kameras: [["Stromversorgung", "strom"], ["Fragen", "faq"]],
+    nas: [["Einsatz", "einsatz"], ["Vergleich", "vergleich"]],
+    hotspot: [["Lösungen", "loesungen"], ["Richtfunk-Vergleich", "vergleich"]],
+    smarthome: [["Was es kann", "einsatz"], ["Fragen", "faq"]],
+    "smart-home": [["Was es kann", "einsatz"], ["Fragen", "faq"]],
+    "pc-hardware": [["Service", "service"], ["PC-Vergleich", "vergleich"]],
+  };
+  const sectionMenu: [string, string][] | null =
+    currentPage === "category" && selectedCategory ? SECTION_MENU[categoryIdFromName(selectedCategory)] || null
+    : currentPage === "product" ? [["Technische Daten", "daten"], ["Alternativen", "alternativen"]]
+    : currentPage === "blog" ? [["Artikel", "artikel"], ["PDF-Anleitungen", "anleitungen"]]
+    : null;
+  const jumpTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const off = (document.getElementById("main-header")?.offsetHeight || 80) + 12;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
+  };
+  const ctaClick = () => {
+    if (sectionMenu && document.getElementById("beratung")) jumpTo("beratung");
+    else onOpenCallback();
+  };
+
   const navLink = (active: boolean) =>
     `px-2.5 xl:px-3 py-2 rounded-lg text-[15px] xl:text-base font-normal whitespace-nowrap no-underline transition-colors cursor-pointer ${active ? "text-[#ab0310] bg-black/[.04]" : "text-[#111216] hover:bg-black/[.04]"}`;
   const goHome = (section: string) => {
@@ -275,11 +301,14 @@ export default function Header({
 
             {/* Hauptnavigation (Redesign): Leistungen, Produkte-Menü, Berater, Ratgeber, Über uns, Kontakt */}
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto" aria-label="Hauptnavigation">
-              {[
-                { label: "Leistungen", href: "/#kategorien", go: () => goHome("kategorien") },
-              ].map((l) => (
-                <a key={l.label} href={l.href} onClick={(e) => { e.preventDefault(); l.go(); }} className={navLink(false)}>{l.label}</a>
-              ))}
+              {sectionMenu ? (
+                <>
+                  <a href="/" onClick={(e) => { e.preventDefault(); goHome("hero"); }} className={navLink(false)}>Startseite</a>
+                  <a href={`#${sectionMenu[0][1]}`} onClick={(e) => { e.preventDefault(); jumpTo(sectionMenu[0][1]); }} className={navLink(false)}>{sectionMenu[0][0]}</a>
+                </>
+              ) : (
+                <a href="/#kategorien" onClick={(e) => { e.preventDefault(); goHome("kategorien"); }} className={navLink(false)}>Leistungen</a>
+              )}
               <div className="relative group">
                 <button type="button" aria-haspopup="true" className={`${navLink(currentPage === "category")} inline-flex items-center gap-1`}>
                   Produkte <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
@@ -296,9 +325,15 @@ export default function Header({
                   </div>
                 </div>
               </div>
-              <a href="/#konfigurator" onClick={(e) => { e.preventDefault(); goHome("konfigurator"); }} className={navLink(false)}>Kamera-Berater</a>
-              <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigatePage ? onNavigatePage("blog") : scrollToSection("ratgeber"); }} className={navLink(currentPage === "blog")}>Ratgeber</a>
-              <a href="/ueber-uns" onClick={(e) => { e.preventDefault(); onNavigatePage?.("about"); }} className={navLink(currentPage === "about")}>Über uns</a>
+              {sectionMenu ? (
+                <a href={`#${sectionMenu[1][1]}`} onClick={(e) => { e.preventDefault(); jumpTo(sectionMenu[1][1]); }} className={navLink(false)}>{sectionMenu[1][0]}</a>
+              ) : (
+                <>
+                  <a href="/#konfigurator" onClick={(e) => { e.preventDefault(); goHome("konfigurator"); }} className={navLink(false)}>Kamera-Berater</a>
+                  <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigatePage ? onNavigatePage("blog") : scrollToSection("ratgeber"); }} className={navLink(currentPage === "blog")}>Ratgeber</a>
+                  <a href="/ueber-uns" onClick={(e) => { e.preventDefault(); onNavigatePage?.("about"); }} className={navLink(currentPage === "about")}>Über uns</a>
+                </>
+              )}
               <a href="/kontakt" onClick={(e) => { e.preventDefault(); onNavigatePage?.("kontakt"); }} className={navLink(currentPage === "kontakt")}>Kontakt</a>
             </nav>
 
@@ -373,10 +408,10 @@ export default function Header({
               </button>
 
               <button
-                onClick={onOpenCallback}
+                onClick={ctaClick}
                 className="hidden lg:inline-flex items-center bg-[#ab0310] hover:bg-[#86020c] text-white font-display font-medium text-[15px] xl:text-base px-4 xl:px-6 h-12 rounded-lg transition-colors cursor-pointer whitespace-nowrap ml-2"
               >
-                Erstberatung anfragen
+                {sectionMenu ? "Beratung anfragen" : "Erstberatung anfragen"}
               </button>
 
               {/* Mobile Menu Toggle */}

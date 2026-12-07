@@ -792,7 +792,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
           </div>
         </header>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+        <div id="artikel" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
           {downloadNotice && (
             <div className="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 rounded-2xl flex items-center gap-2.5 text-sm" role="status">
               <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" /> {downloadNotice}
@@ -883,7 +883,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
 
         {/* Anleitungen als PDF */}
         {!showPdfs && (
-          <div className="bg-slate-50 py-14 sm:py-20">
+          <div id="anleitungen" className="bg-slate-50 py-14 sm:py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex gap-4 items-start">
                 <span className="grid place-items-center w-12 h-12 rounded-[14px] bg-[#f0edff] text-[#5b3df5] shrink-0"><FileText className="w-6 h-6" /></span>
@@ -901,7 +901,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
         )}
 
         {/* Beratung */}
-        <div className="glow-dark text-white py-16 sm:py-24">
+        <div id="beratung" className="glow-dark text-white py-16 sm:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.7fr)] gap-10 items-center">
             <div>
               <h2 className="font-display font-semibold text-3xl sm:text-4xl leading-tight">Ihre Frage ist nicht dabei?</h2>
