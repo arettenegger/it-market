@@ -281,7 +281,18 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
       await setDoc(SHOP_DOC_REF, cleanData, { merge: true });
       setLastSyncedAt(new Date());
     } catch (err) {
-      handleFirestoreError(err, OperationType.WRITE, "shop_data/main_config");
+      // Fehler sichtbar machen (vorher nur in der Konsole, die Erfolgsmeldung erschien trotzdem).
+      const msg = err instanceof Error ? err.message : String(err);
+      const code = (err as { code?: string })?.code || "";
+      console.error("Firestore Error (shop_data/main_config):", code, msg);
+      const hint = /permission|unauthenticated/i.test(code + msg)
+        ? "Keine Berechtigung – bitte im Admin ab- und wieder anmelden."
+        : /maximum|exceeds|too large|size/i.test(msg)
+          ? "Die Daten sind zu groß für Firestore (Limit 1 MB pro Dokument) – z. B. ein Bild verkleinern oder entfernen."
+          : /offline|unavailable|network/i.test(code + msg)
+            ? "Keine Verbindung zu Firebase – Internetverbindung prüfen und erneut speichern."
+            : "";
+      window.alert(`Speichern fehlgeschlagen – die Änderung ist NICHT gespeichert.\n\n${hint ? hint + "\n\n" : ""}Technische Meldung: ${code ? code + ": " : ""}${msg}`);
     }
   };
 
