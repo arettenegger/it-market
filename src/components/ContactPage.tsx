@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { storeLead } from "../lib/storeLead";
 import { 
   Mail, 
   Phone, 
@@ -51,6 +52,7 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
     setIsSubmitting(true);
     setErrorMessage("");
 
+    const stored = storeLead({ source: "kontakt", name: formData.name, email: formData.email, phone: formData.phone, subject: formData.subject, message: formData.message });
     try {
       const response = await fetch("https://formspree.io/f/mpqvkzkr", {
         method: "POST",
@@ -69,7 +71,7 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
         })
       });
 
-      if (response.ok) {
+      if (response.ok || (await stored)) {
         setSubmitted(true);
         setFormData({ name: "", email: "", phone: "", subject: "Allgemeine Anfrage", message: "" });
       } else {
@@ -77,6 +79,11 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
       }
     } catch (err) {
       console.error("Kontaktformular Fehler:", err);
+      if (await stored) {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", phone: "", subject: "Allgemeine Anfrage", message: "" });
+        return;
+      }
       setErrorMessage("Verbindungsfehler. Bitte versuchen Sie es erneut.");
     } finally {
       setIsSubmitting(false);

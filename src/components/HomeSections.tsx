@@ -5,6 +5,7 @@ import {
 import { BlogPost, Category, Product, HomeVideo, formatPrice, isBlogPostLive, youtubeId } from "../types";
 import { CATEGORIES } from "../data";
 import { productSlug, blogSlug } from "../lib/slug";
+import { storeLead } from "../lib/storeLead";
 
 // Startseiten-Abschnitte nach dem Redesign-Prototyp (unter dem Kopfbereich).
 
@@ -102,6 +103,7 @@ export default function HomeSections({
       return;
     }
     setStatus("sending");
+    const stored = storeLead({ source: "erstberatung", name: form.name, email: form.email, phone: form.phone, subject: form.topic, message: form.msg });
     try {
       const r = await fetch("https://formspree.io/f/mpqvkzkr", {
         method: "POST",
@@ -118,9 +120,11 @@ export default function HomeSections({
           Datum: new Date().toLocaleString("de-DE"),
         }),
       });
-      setStatus(r.ok ? "sent" : "error");
-      if (r.ok) setForm({ name: "", email: "", phone: "", topic: TOPICS[0], msg: "" });
+      const ok = r.ok || (await stored);
+      setStatus(ok ? "sent" : "error");
+      if (ok) setForm({ name: "", email: "", phone: "", topic: TOPICS[0], msg: "" });
     } catch {
+      if (await stored) { setStatus("sent"); setForm({ name: "", email: "", phone: "", topic: TOPICS[0], msg: "" }); return; }
       setStatus("error");
     }
   };
