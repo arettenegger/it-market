@@ -6,7 +6,8 @@
 // erzeugt. Werte kommen aus Firestore (shop_data/main_config: products + pageSeo)
 // bzw. den Standard-Vorgaben. Robust: bricht den Build nie ab (immer exit 0).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 function extractArticleFaqSchema(markdown) {
   const startIdx = markdown.search(/^## +(FAQ|Häufige Fragen)/m);
   if (startIdx === -1) return null;
@@ -356,7 +357,10 @@ function renderHtml(base, { title, description, canonical, keywords, jsonLd, bod
   }
   // Body-Prerender: SEO-Inhalt in #root legen (React ersetzt ihn beim Laden via createRoot).
   if (bodyHtml) {
-    html = html.replace(/<div id="root">\s*<\/div>/i, `<div id="root">${bodyHtml}</div>`);
+    const isSsr = bodyHtml.startsWith("<!--SSR-->");
+    const inner = isSsr ? bodyHtml.slice("<!--SSR-->".length) : bodyHtml;
+    // data-ssr: main.tsx übernimmt das Markup per hydrateRoot statt es neu aufzubauen.
+    html = html.replace(/<div id="root">\s*<\/div>/i, () => `<div id="root"${isSsr ? " data-ssr" : ""}>${inner}</div>`);
   }
   return html;
 }
@@ -559,6 +563,48 @@ function writeMd(dir, title, url, parts) {
 }
 const mdUrlFor = (canonical) => canonical + "index.md";
 
+// ---- Server-Rendering der echten React-Seite (dist-ssr/entry-server.js) ----
+// Ergebnis: Kopf, Hero, Produkte usw. stehen fertig gestaltet im HTML und erscheinen,
+// sobald CSS und Schriften da sind – ohne auf JavaScript zu warten (Ladezeit/LCP).
+// Der Browser übernimmt das Markup per hydrateRoot. Ohne Seed oder bei Fehlern bleibt
+// der einfache SEO-Body.
+let ssrRender = null;
+try {
+  ({ render: ssrRender } = await import(pathToFileURL(resolve("dist-ssr", "entry-server.js")).href));
+} catch (e) {
+  console.warn("Prerender: kein SSR-Bundle (" + e.message + "), nutze einfachen Body.");
+}
+let ssrCount = 0;
+
+// Kritisches CSS: Die Regeln, die der sichtbare Seitenteil braucht, stehen direkt im HTML,
+// die vollständige CSS-Datei lädt nicht blockierend nach. Spart eine Anfrage vor der
+// ersten Anzeige (wichtig bei langsamen Mobilverbindungen).
+let beasties = null;
+try {
+  const { default: Beasties } = await import("beasties");
+  beasties = new Beasties({ path: DIST, publicPath: "/", preload: "swap", pruneSource: false, inlineFonts: false, preloadFonts: false, fonts: false, compress: true, logLevel: "warn", reduceInlineStyles: false });
+} catch (e) {
+  console.warn("Prerender: beasties nicht verfügbar (" + e.message + ").");
+}
+async function critical(html) {
+  if (!beasties || !/ data-ssr/.test(html)) return html;
+  try { return await beasties.process(html); } catch (e) { console.warn("Prerender: kritisches CSS fehlgeschlagen: " + e.message); return html; }
+}
+async function withSsr(path, seedJson, fallback) {
+  if (!ssrRender || !seedJson) return fallback;
+  const warn = console.warn, err = console.error;
+  console.warn = console.error = () => {};
+  try {
+    const html = await ssrRender(path, JSON.parse(seedJson));
+    if (html && html.length > 500) { ssrCount++; return "<!--SSR-->" + html; }
+  } catch (e) {
+    err.call(console, `Prerender: SSR für ${path} fehlgeschlagen: ${e.message}`);
+  } finally {
+    console.warn = warn; console.error = err;
+  }
+  return fallback;
+}
+
 try {
   const base = readFileSync(join(DIST, "index.html"), "utf8");
   const { pageSeo, products, blogPosts, seed } = await fetchMainConfig();
@@ -607,7 +653,7 @@ try {
     const html = renderHtml(base, {
       title, description, canonical,
       keywords: (liveCat && liveCat.keywords && liveCat.keywords.trim()) || override.keywords || "",
-      bodyHtml,
+      bodyHtml: await withSsr(r.home ? "/" : r.path + "/", makeSeedJson(pageSeed, pageBlog), bodyHtml),
       jsonLd: r.home ? [homeOffersLd(products)].filter(Boolean) : undefined,
       seedJson: makeSeedJson(pageSeed, pageBlog),
       mdUrl: mdUrlFor(canonical),
@@ -632,11 +678,11 @@ try {
       writeMd(dir, h1, canonical, parts);
     }
     if (r.home) {
-      writeFileSync(join(DIST, "index.html"), html, "utf8");
+      writeFileSync(join(DIST, "index.html"), await critical(html), "utf8");
     } else {
       const outDir = join(DIST, r.path);
       mkdirSync(outDir, { recursive: true });
-      writeFileSync(join(outDir, "index.html"), html, "utf8");
+      writeFileSync(join(outDir, "index.html"), await critical(html), "utf8");
     }
     count++;
   }
@@ -655,7 +701,7 @@ try {
       title, description, canonical,
       keywords: override.keywords || "",
       jsonLd: [productLdJson(p, canonical), breadcrumbLdJson(p)],
-      bodyHtml: productBody(p),
+      bodyHtml: await withSsr(path + "/", makeSeedJson(seedByCat(categoryIdFromName(p.category)), []), productBody(p)),
       image: p.image,
       seedJson: makeSeedJson(seedByCat(categoryIdFromName(p.category)), []),
       mdUrl: mdUrlFor(canonical),
@@ -672,7 +718,7 @@ try {
     }
     const outDir = join(DIST, path);
     mkdirSync(outDir, { recursive: true });
-    writeFileSync(join(outDir, "index.html"), html, "utf8");
+    writeFileSync(join(outDir, "index.html"), await critical(html), "utf8");
     productUrls.push({ loc: canonical, priority: "0.8", lastmod: toLastmod(p.updatedAt) });
     count++;
   }
@@ -694,7 +740,7 @@ try {
     const html = renderHtml(base, {
       title, description, canonical, keywords,
       jsonLd: [blogPostLdJson(post, canonical), blogBreadcrumbLdJson(post), extractArticleFaqSchema(post.content)].filter(Boolean),
-      bodyHtml: blogPostBody(post),
+      bodyHtml: await withSsr(path + "/", makeSeedJson([], blogSeedFor(slug)), blogPostBody(post)),
       image: post.image,
       seedJson: makeSeedJson([], blogSeedFor(slug)),
       mdUrl: mdUrlFor(canonical),
@@ -702,7 +748,7 @@ try {
     writeMd(join(DIST, path), post.title, canonical, [post.excerpt || "", htmlToMd(post.content || "")]);
     const outDir = join(DIST, path);
     mkdirSync(outDir, { recursive: true });
-    writeFileSync(join(outDir, "index.html"), html, "utf8");
+    writeFileSync(join(outDir, "index.html"), await critical(html), "utf8");
     blogUrls.push({ loc: canonical, priority: "0.7", lastmod: toIsoDate(post) || TODAY });
     count++;
   }
@@ -769,6 +815,7 @@ try {
   writeFileSync(join(DIST, "llms.txt"), llms, "utf8");
 
   const blogCount = blogUrls.length;
+  console.log(`Prerender: ${ssrCount} davon fertig gerendert (SSR).`);
   console.log(`Prerender: ${count} Seiten erzeugt (${products.length} Produkte, ${blogCount} Blog-Artikel), sitemap.xml mit ${sitemapUrls.length} URLs.`);
 } catch (e) {
   console.error("Prerender übersprungen (Build läuft trotzdem):", (e && e.message) || e);
