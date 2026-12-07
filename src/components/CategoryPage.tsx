@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { VideoBackground } from "./VideoBackground";
 import ProductDescription, { descriptionToPlain, descriptionHasHtml } from "./ProductDescription";
 import { Category, Product, ConfiguratorData, getSpecLabels, formatPrice } from "../types";
@@ -43,6 +43,9 @@ export default function CategoryPage({
 }: CategoryPageProps) {
   const [selectedProductForModal, setSelectedProductForModal] = useState<Product | null>(null);
   const [videoError, setVideoError] = useState(false);
+  const [brandFilter, setBrandFilter] = useState("Alle");
+  const [sortBy, setSortBy] = useState<"empfohlen" | "preis-auf" | "preis-ab">("empfohlen");
+  useEffect(() => { setBrandFilter("Alle"); setSortBy("empfohlen"); }, [categoryId]);
 
   // Live-Kategorie (Admin) hat Vorrang, sonst statische Fallback-Daten.
   const categoryInfo = category || CATEGORIES.find(c => c.id === categoryId) || CATEGORIES[0];
@@ -61,6 +64,18 @@ export default function CategoryPage({
     if (categoryId === "smarthome" || categoryId === "smart-home") return pCatNorm.includes("smarthome") || pCatNorm.includes("smart");
     return pCatNorm.includes(categoryName.toLowerCase().replace(/[\s_-]+/g, ""));
   });
+
+  const brandOf = (p: Product) => (p.name || "").trim().split(/\s+/)[0] || "";
+  const brands = useMemo(() => {
+    const set = Array.from(new Set(filteredProducts.map(brandOf).filter(Boolean)));
+    return ["Alle", ...set.sort((a, b) => a.localeCompare(b, "de"))];
+  }, [filteredProducts]);
+  const shownProducts = useMemo(() => {
+    const list = brandFilter === "Alle" ? filteredProducts : filteredProducts.filter((p) => brandOf(p) === brandFilter);
+    if (sortBy === "preis-auf") return [...list].sort((a, b) => a.price - b.price);
+    if (sortBy === "preis-ab") return [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }, [filteredProducts, brandFilter, sortBy]);
 
   const getSvgType = (imageName: string): "bullet" | "dome" | "ptz" | "set" | "smarthome" | "nas" | "netzwerk" => {
     if (!imageName) return "bullet";
@@ -238,7 +253,7 @@ export default function CategoryPage({
   const services = getCategoryServices();
 
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16">
+    <div className="min-h-screen bg-white pb-16">
       
       {/* Category Subpage Hero Banner */}
       <div className="glow-dark text-white relative overflow-hidden pt-20 pb-28 sm:pt-28 sm:pb-36 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
@@ -267,7 +282,7 @@ export default function CategoryPage({
                 loading="lazy" decoding="async" referrerPolicy="no-referrer"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-slate-950/20" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0d10]/90 via-[#0c0d10]/55 to-[#0c0d10]/20" />
           </div>
         )}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(220,38,38,0.15),transparent_50%)] pointer-events-none z-10"></div>
@@ -276,14 +291,14 @@ export default function CategoryPage({
 
           {/* Title & Subtitle */}
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-extrabold uppercase tracking-widest mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-white/90 text-sm font-medium mb-5">
               <Sparkles className="w-3.5 h-3.5" />
               <span>{categoryName}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-white leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold font-display text-white leading-[1.05]">
               {categoryInfo.h1 || (categoryId === "netzwerke" ? "Schnell. Sicher. Lückenlos." : services.title)}
             </h1>
-            <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p className="mt-5 text-white/75 text-lg leading-relaxed max-w-2xl">
               {categoryInfo.subtitle || (categoryId === "netzwerke" ? "Professionelle PoE-Switches, High-Speed Mesh Access Points und Enterprise-Router für ausfallsichere Netzwerk-Infrastruktur im Wohn- and Geschäftsbereich." : services.subtitle)}
             </p>
 
@@ -293,7 +308,7 @@ export default function CategoryPage({
                   const target = document.getElementById(categoryId === "hotspot" ? "kategorie-loesungen" : "kategorie-produkte");
                   target?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-lg shadow-red-600/20 transition-all flex items-center gap-2 cursor-pointer"
+                className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold text-base px-7 py-3.5 rounded-full shadow-lg shadow-[#ab0310]/30 transition-all flex items-center gap-2 cursor-pointer"
               >
                 <span>{categoryId === "hotspot" ? "Unsere Lösungen ansehen" : "Produkte ansehen"}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -301,9 +316,9 @@ export default function CategoryPage({
 
               <button
                 onClick={() => onOpenCallback(`Anfrage bezüglich Kategorie: ${categoryName}`)}
-                className="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl border border-slate-700 transition-all flex items-center gap-2 cursor-pointer"
+                className="glass-chip hover:bg-white/20 text-white font-semibold text-base px-7 py-3.5 rounded-full transition-all flex items-center gap-2 cursor-pointer"
               >
-                <PhoneCall className="w-4 h-4 text-red-400" />
+                <PhoneCall className="w-4 h-4" />
                 <span>Kostenfreie Expertenberatung</span>
               </button>
             </div>
@@ -316,13 +331,13 @@ export default function CategoryPage({
       {categoryId !== "hotspot" && (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-extrabold text-red-600 uppercase tracking-widest">
+          <span className="text-sm font-semibold text-[#ab0310]">
             Dienstleistung & Service
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-950 mt-1">
+          <h2 className="text-3xl sm:text-4xl font-semibold font-display text-[#111216] mt-2">
             Warum IT-MARKET für {categoryName}?
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm mt-2">
+          <p className="text-slate-600 text-lg mt-3">
             Wir liefern nicht nur einzelne Kartons, sondern durchdachte Gesamtlösungen inklusive Vorinstallation und technischem Support.
           </p>
         </div>
@@ -333,15 +348,15 @@ export default function CategoryPage({
             return (
               <div 
                 key={idx}
-                className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all group"
+                className="bg-slate-50 p-7 rounded-3xl border border-black/[.06] hover:bg-white hover:shadow-[0_20px_50px_-30px_rgba(17,18,22,.45)] transition-all group"
               >
-                <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center text-red-600 mb-4 group-hover:scale-110 transition-transform">
+                <div className="w-12 h-12 rounded-2xl bg-[#ab0310]/[.08] flex items-center justify-center text-[#ab0310] mb-5">
                   <IconComp className="w-6 h-6" />
                 </div>
-                <h3 className="font-extrabold font-display text-slate-900 text-lg mb-2">
+                <h3 className="font-semibold font-display text-[#111216] text-xl mb-2">
                   {feat.title}
                 </h3>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                <p className="text-slate-600 text-[15px] leading-relaxed">
                   {feat.desc}
                 </p>
               </div>
@@ -372,171 +387,160 @@ export default function CategoryPage({
         </div>
       )}
 
-      {/* SECTION 3: Auszug aus den Produkten (Product Grid) — bei reinen Dienstleistungs-
-          Kategorien (Hotspot) nur anzeigen, wenn tatsächlich Produkte vorhanden sind. */}
+      {/* SECTION 3: Produkte – helle Bühne, Filter nach Marke, Sortierung.
+          Bei reinen Dienstleistungs-Kategorien (Hotspot) nur, wenn Produkte vorhanden sind. */}
       {(categoryId !== "hotspot" || filteredProducts.length > 0) && (
-      <div id="kategorie-produkte" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-200 gap-4">
+      <section id="kategorie-produkte" className="scroll-mt-32 bg-slate-50 border-y border-black/[.04] py-16 sm:py-20">
+       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
           <div>
-            <span className="text-xs font-extrabold text-red-600 uppercase tracking-widest">
-              Geprüfte Hardware
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-slate-950 mt-1">
-              Produkte in {categoryName} ({filteredProducts.length})
+            <span className="text-sm font-semibold text-[#ab0310]">Geprüfte Hardware</span>
+            <h2 className="text-3xl sm:text-4xl font-semibold font-display text-[#111216] mt-2">
+              {categoryName} <span className="text-slate-400 font-normal">({shownProducts.length})</span>
             </h2>
           </div>
-          
-          <p className="text-xs text-slate-500 font-medium">
-            Alle Produkte für den 24/7 Dauerbetrieb zertifiziert.
-          </p>
+          {filteredProducts.length > 1 && (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              {brands.length > 2 && (
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Nach Marke filtern">
+                  {brands.map((b) => (
+                    <button
+                      key={b}
+                      onClick={() => setBrandFilter(b)}
+                      aria-pressed={brandFilter === b}
+                      className={`px-4 py-2 rounded-full text-[15px] font-medium border transition-all cursor-pointer ${
+                        brandFilter === b ? "bg-[#111216] text-white border-[#111216]" : "bg-white text-slate-700 border-black/10 hover:border-black/25"
+                      }`}
+                    >
+                      {b}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <label className="flex items-center gap-2 text-sm text-slate-500">
+                <span className="sr-only sm:not-sr-only">Sortieren</span>
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                  className="bg-white border border-black/10 rounded-full px-4 py-2 text-[15px] text-slate-800 cursor-pointer"
+                >
+                  <option value="empfohlen">Empfohlen</option>
+                  <option value="preis-auf">Preis aufsteigend</option>
+                  <option value="preis-ab">Preis absteigend</option>
+                </select>
+              </label>
+            </div>
+          )}
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="bg-white p-12 text-center rounded-2xl border border-slate-200">
-            <Info className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-slate-800">Aktuell keine Einzelprodukte in dieser Ansicht</h3>
-            <p className="text-slate-500 text-xs mt-1 max-w-md mx-auto">
-              Nutzen Sie unseren Konfigurator oder kontaktieren Sie uns für ein maßgeschneidertes Sonderangebot.
+          <div className="bg-white p-12 text-center rounded-3xl border border-black/[.07]">
+            <Info className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+            <h3 className="text-xl font-semibold font-display text-[#111216]">Aktuell keine Einzelprodukte in dieser Ansicht</h3>
+            <p className="text-slate-500 mt-2 max-w-md mx-auto">
+              Sagen Sie uns, was Sie brauchen. Wir stellen Ihnen ein passendes Angebot zusammen.
             </p>
             <button
               onClick={() => onOpenCallback(`Anfrage bezüglich Produkte in ${categoryName}`)}
-              className="mt-4 bg-red-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-red-700 transition-colors"
+              className="mt-6 bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-6 py-3 rounded-full transition-colors cursor-pointer"
             >
               Individuelles Angebot anfragen
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {filteredProducts.map(product => {
+            {shownProducts.map(product => {
               const isWishlisted = wishlist.includes(product.id);
+              const href = `/produkt/${productSlug(product)}/`;
+              const open = (e: React.MouseEvent) => { e.preventDefault(); onOpenProduct(product); };
+              const hasDiscount = !!product.discount && !/^-?0\s*%?$/.test(product.discount.trim());
               return (
-                <div
+                <article
                   key={product.id}
-                  className="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10 hover:border-red-200 transition-all duration-300 flex flex-col justify-between overflow-hidden group p-4 sm:p-4.5 relative"
+                  className="group relative bg-white rounded-[28px] border border-black/[.07] p-3 flex flex-col hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(17,18,22,.5)] transition-all duration-300"
                 >
-                  <div>
-                    {/* Discount Badge — nur bei echtem Rabatt (nicht "0 %"/leer) */}
-                    {!!product.discount && !/^-?0\s*%?$/.test(product.discount.trim()) && (
-                      <div className="absolute top-3.5 left-3.5 z-20 bg-red-700 text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow-md uppercase tracking-wider">
-                        {product.discount}
+                  {hasDiscount && (
+                    <span className="absolute top-6 left-6 z-20 bg-[#ab0310] text-white text-sm font-semibold px-3 py-0.5 rounded-full">{product.discount}</span>
+                  )}
+                  <button
+                    onClick={() => onToggleWishlist(product.id)}
+                    className={`absolute top-6 right-6 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                      isWishlisted ? "bg-[#ab0310] text-white" : "bg-white/80 text-slate-500 hover:text-[#ab0310] border border-black/5"
+                    }`}
+                    aria-label={isWishlisted ? "Von der Merkliste entfernen" : "Merken"}
+                    aria-pressed={isWishlisted}
+                  >
+                    <Heart className={`w-4 h-4 ${isWishlisted ? "fill-white" : ""}`} />
+                  </button>
+
+                  <a href={href} onClick={open} aria-label={product.name}
+                    className="relative aspect-[4/3] rounded-[22px] bg-[radial-gradient(70%_70%_at_50%_45%,#ffffff_0%,#f3f4f6_70%,#eaebef_100%)] flex items-center justify-center p-8 overflow-hidden cursor-pointer">
+                    {product.image && (product.image.startsWith("http") || product.image.startsWith("data:")) ? (
+                      <img src={product.image} alt={product.imageAlt || product.name}
+                        className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                    ) : (
+                      <div className="w-28 h-28">
+                        <CameraSvg type={getSvgType(product.image || "bullet")} isNightVision={false} isRecording={false} className="w-full h-full drop-shadow-lg" />
                       </div>
                     )}
+                    <span className="absolute inset-x-[22%] bottom-[8%] h-4 rounded-[50%] bg-black/10 blur-lg pointer-events-none" />
+                  </a>
 
-                    {/* Wishlist Button */}
-                    <button
-                      onClick={() => onToggleWishlist(product.id)}
-                      className={`absolute top-3.5 right-3.5 p-1.5 rounded-full transition-all cursor-pointer z-20 ${
-                        isWishlisted
-                          ? "bg-rose-500 text-white shadow-md scale-105"
-                          : "bg-slate-100 text-slate-400 hover:bg-slate-200 hover:text-rose-500"
-                      }`}
-                      aria-label="Zur Wunschliste hinzufügen"
-                      title="Merken"
-                    >
-                      <Heart className={`w-3.5 h-3.5 ${isWishlisted ? "fill-white" : ""}`} />
-                    </button>
-
-                    {/* Product Visual Area */}
-                    <a
-                      href={`/produkt/${productSlug(product)}/`}
-                      onClick={(e) => { e.preventDefault(); onOpenProduct(product); }}
-                      aria-label={product.name}
-                      className="relative h-56 sm:h-60 bg-slate-50 rounded-xl flex items-center justify-center p-1.5 mb-3 overflow-hidden group-hover:scale-[1.01] transition-transform block cursor-pointer">
-                      <div className="absolute inset-0 bg-gradient-to-tr from-blue-50/20 via-transparent to-slate-100/50"></div>
-                      <div className="w-full h-full relative transition-transform duration-500 group-hover:scale-[1.03] flex items-center justify-center">
-                        {product.image && (product.image.startsWith("http") || product.image.startsWith("data:")) ? (
-                          <img 
-                            src={product.image} 
-                            alt={product.imageAlt || product.name}
-                            className="max-h-full w-auto max-w-full object-contain rounded-lg drop-shadow-md"
-                            loading="lazy" decoding="async" referrerPolicy="no-referrer"
-                          />
-                        ) : (
-                          <div className="w-28 h-28">
-                            <CameraSvg
-                              type={getSvgType(product.image || "bullet")}
-                              isNightVision={false}
-                              isRecording={false}
-                              className="w-full h-full drop-shadow-lg"
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </a>
-
-                    {/* Title */}
-                    <a href={`/produkt/${productSlug(product)}/`} onClick={(e) => { e.preventDefault(); onOpenProduct(product); }}>
-                      <h3 className="font-extrabold font-display text-sm text-slate-900 mb-2 leading-snug group-hover:text-red-600 transition-colors line-clamp-2 cursor-pointer">
+                  <div className="px-3 pt-4 pb-2 flex flex-col flex-1">
+                    <a href={href} onClick={open} className="cursor-pointer">
+                      <h3 className="font-display font-semibold text-lg text-[#111216] leading-snug line-clamp-2 group-hover:text-[#ab0310] transition-colors">
                         {product.name}
                       </h3>
                     </a>
-
-                    {/* Divider */}
-                    <hr className="border-t border-slate-100 my-2" />
-
-                    {/* Kurzbeschreibung auf der Karte (statt der Spezifikationen).
-                        Eigenes Feld, falls gepflegt (Text oder HTML) – sonst Anfang
-                        der langen Beschreibung als reiner Text. */}
                     {(product.shortDescription && product.shortDescription.trim())
                       ? (descriptionHasHtml(product.shortDescription)
-                          ? <div className="card-desc-fade mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug min-h-[72px] max-h-[128px] overflow-hidden">
-                              <ProductDescription text={product.shortDescription} className="text-[11px] sm:text-xs text-slate-600 leading-snug" />
+                          ? <div className="card-desc-fade mt-2 text-[15px] text-slate-600 leading-snug max-h-[110px] overflow-hidden">
+                              <ProductDescription text={product.shortDescription} className="text-[15px] text-slate-600 leading-snug" />
                             </div>
-                          : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-4 min-h-[72px]">{product.shortDescription}</p>)
-                      : <p className="mb-3 text-[11px] sm:text-xs text-slate-600 leading-snug line-clamp-4 min-h-[72px]">{descriptionToPlain(product.description)}</p>}
+                          : <p className="mt-2 text-[15px] text-slate-600 leading-snug line-clamp-3">{product.shortDescription}</p>)
+                      : <p className="mt-2 text-[15px] text-slate-600 leading-snug line-clamp-3">{descriptionToPlain(product.description)}</p>}
 
-                  </div>
-
-                  {/* Pricing & Add to Cart Footer */}
-                  <div className="pt-2.5 border-t border-slate-100 mt-auto">
-                    <div className="flex items-end justify-between mb-2.5">
+                    <div className="mt-auto pt-5 flex items-end justify-between gap-3">
                       <div>
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-lg font-extrabold font-mono text-red-600">
-                            {formatPrice(product.price)} €*
-                          </span>
-                          {product.oldPrice && (
-                            <span className="text-xs text-slate-400 line-through font-mono">
-                              {formatPrice(product.oldPrice)} €*
-                            </span>
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-display text-2xl font-semibold text-[#111216]">{formatPrice(product.price)} €</span>
+                          {product.oldPrice && product.oldPrice > product.price && (
+                            <span className="text-sm text-slate-400 line-through">{formatPrice(product.oldPrice)} €</span>
                           )}
                         </div>
-                        <div className="text-[9px] text-slate-400 mt-0.5">inkl. MwSt. zzgl. Versand</div>
+                        <div className="text-xs text-slate-500 mt-0.5">inkl. MwSt. · {product.shippingStatus || "5–7 Werktage"}</div>
                       </div>
-                      <div className="flex flex-col items-end gap-1.5 shrink-0">
-                        <div className="flex items-center gap-1.5 text-emerald-600 text-[10px] font-bold bg-emerald-50 px-2 py-0.5 rounded-md">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                          <span>{product.shippingStatus || "5-7 Werktage"}</span>
-                        </div>
-                        <button
-                          onClick={() => setSelectedProductForModal(product)}
-                          className="p-1 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
-                          title="Beschreibung & Details ansehen"
-                        >
-                          <Info className="w-4 h-4" />
-                        </button>
-                      </div>
+                      <button
+                        onClick={() => setSelectedProductForModal(product)}
+                        className="w-10 h-10 shrink-0 rounded-full border border-black/10 text-slate-500 hover:text-[#ab0310] hover:border-[#ab0310]/40 flex items-center justify-center transition-colors cursor-pointer"
+                        aria-label={`Kurzinfo zu ${product.name}`}
+                      >
+                        <Info className="w-4 h-4" />
+                      </button>
                     </div>
 
                     <button
                       onClick={() => onAddToCart(product)}
-                      className="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-md shadow-red-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                      className="mt-4 w-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold py-3 px-4 rounded-full shadow-md shadow-[#ab0310]/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
                     >
-                      <ShoppingBag className="w-3.5 h-3.5" />
+                      <ShoppingBag className="w-4 h-4" />
                       <span>In den Warenkorb</span>
                     </button>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         )}
-      </div>
+        <p className="text-sm text-slate-500 mt-8 text-center">Alle Preise inkl. 20 % MwSt., zzgl. Versand. Sie senden eine Anfrage und erhalten ein unverbindliches Angebot per E-Mail.</p>
+       </div>
+      </section>
       )}
 
       {/* Advisory Banner */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="bg-slate-900 text-white rounded-3xl p-8 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="glow-dark text-white rounded-[28px] p-8 sm:p-10 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="text-xl font-extrabold font-display text-white">
               Sonderkonfiguration oder Geschäftskunden-Anfrage?

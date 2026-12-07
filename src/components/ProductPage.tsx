@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Product, getSpecLabels, formatPrice } from "../types";
 import { CATEGORIES } from "../data";
 import { productSlug, categoryIdFromName } from "../lib/slug";
 import CameraSvg from "./CameraSvg";
-import { ArrowLeft, ChevronRight, ShoppingBag, PhoneCall, Check, Truck, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, ShoppingBag, PhoneCall, Check, Truck, ShieldCheck, RotateCcw, MapPin, Minus, Plus } from "lucide-react";
 import ProductDescription, { descriptionToPlain } from "./ProductDescription";
 
 interface ProductPageProps {
@@ -51,6 +51,19 @@ export default function ProductPage({
   onOpenProduct,
   onOpenCallback,
 }: ProductPageProps) {
+  const [qty, setQty] = useState(1);
+  const [showBar, setShowBar] = useState(false);
+  const buyRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setQty(1);
+    const onScroll = () => {
+      const el = buyRef.current;
+      setShowBar(!!el && el.getBoundingClientRect().bottom < 0);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [product?.id]);
   // Solange noch keine ECHTEN Cloud-Daten bestaetigt sind und das Produkt (noch)
   // nicht da ist: Ladeanzeige statt "nicht gefunden" – verhindert faelschliches
   // noindex bei Googlebot, wenn Firestore nicht erreichbar ist.
@@ -129,166 +142,228 @@ export default function ProductPage({
     ],
   };
 
+  const pitch = (product.shortDescription || "").trim() || descriptionToPlain(product.description).split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
+  const features = Array.isArray(product.features) ? product.features.filter(Boolean) : [];
+  const saving = product.oldPrice && product.oldPrice > product.price ? product.oldPrice - product.price : 0;
+  const goCat = (e: React.MouseEvent) => { e.preventDefault(); onSelectCategory(catName); };
+  const anchors = [
+    { id: "ueberblick", label: "Überblick", show: features.length > 0 || !!product.description?.trim() },
+    { id: "daten", label: "Technische Daten", show: specItems.length > 0 },
+    { id: "alternativen", label: "Alternativen", show: related.length > 0 },
+    { id: "beratung", label: "Beratung", show: true },
+  ].filter((a) => a.show);
+  const stage = (cls: string) =>
+    hasRealImage ? (
+      <img src={product.image} alt={product.imageAlt || product.name} className={`${cls} object-contain mix-blend-multiply`} decoding="async" referrerPolicy="no-referrer" />
+    ) : (
+      <div className="w-52 h-52"><CameraSvg type={svgType(product.image || "bullet")} isNightVision={false} className="w-full h-full drop-shadow-xl" /></div>
+    );
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <div className="bg-white">
       {/* Client-seitiges Schema (Prerender liefert es zusätzlich statisch) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      {/* Breadcrumb (echte Links) */}
-      <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-xs text-slate-500 mb-6">
-        <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome(); }} className="hover:text-blue-600 cursor-pointer">Start</a>
-        <ChevronRight className="w-3 h-3 text-slate-300" />
-        <a href={`/kategorie/${catId}/`} onClick={(e) => { e.preventDefault(); onSelectCategory(catName); }} className="hover:text-blue-600 cursor-pointer">{catName}</a>
-        <ChevronRight className="w-3 h-3 text-slate-300" />
-        <span className="text-slate-800 font-semibold line-clamp-1">{product.name}</span>
-      </nav>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        {/* Breadcrumb (echte Links) */}
+        <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-slate-500 mb-6">
+          <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome(); }} className="hover:text-[#ab0310] cursor-pointer">Start</a>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+          <a href={`/kategorie/${catId}/`} onClick={goCat} className="hover:text-[#ab0310] cursor-pointer">{catName}</a>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+          <span className="text-slate-800 font-medium line-clamp-1">{product.name}</span>
+        </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-        {/* Bild */}
-        <div className="lg:col-span-6">
-          <div className="flex items-center justify-center overflow-hidden">
-            {hasRealImage ? (
-              <img
-                src={product.image}
-                alt={product.imageAlt || product.name}
-                className="w-full h-auto object-contain"
-                decoding="async"
-                referrerPolicy="no-referrer"
-              />
-            ) : (
-              <div className="w-52 h-52">
-                <CameraSvg type={svgType(product.image || "bullet")} isNightVision={false} className="w-full h-full drop-shadow-xl" />
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Details */}
-        <div className="lg:col-span-6 flex flex-col">
-          <a
-            href={`/kategorie/${catId}/`}
-            onClick={(e) => { e.preventDefault(); onSelectCategory(catName); }}
-            className="text-[10px] font-bold text-red-600 bg-red-50 px-2.5 py-0.5 rounded uppercase tracking-wider self-start cursor-pointer"
-          >
-            {catName}
-          </a>
-
-          <h1 className="text-2xl sm:text-3xl font-black font-display text-slate-900 mt-3 mb-4 leading-tight">
-            {product.name}
-          </h1>
-
-          {/* Preis */}
-          <div className="flex items-baseline gap-2 mb-5">
-            <span className="text-3xl font-black font-mono text-red-600">{formatPrice(product.price)} €*</span>
-            {product.oldPrice && product.oldPrice > product.price && (
-              <span className="text-base text-slate-400 line-through font-mono">{formatPrice(product.oldPrice)} €*</span>
-            )}
-            <span className="text-[10px] text-slate-400">inkl. MwSt. zzgl. Versand</span>
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Bühne */}
+          <div className="lg:col-span-7 lg:sticky lg:top-28">
+            <div className="relative aspect-[4/3] rounded-[28px] overflow-hidden flex items-center justify-center p-8 sm:p-12 bg-[radial-gradient(70%_70%_at_50%_45%,#ffffff_0%,#f3f4f6_70%,#e9eaee_100%)] border border-black/5">
+              {product.discount && (
+                <span className="absolute top-5 left-5 z-10 bg-[#ab0310] text-white text-sm font-semibold px-3 py-1 rounded-full">{product.discount}</span>
+              )}
+              {stage("max-h-full max-w-full")}
+              <div className="absolute inset-x-[18%] bottom-[7%] h-6 rounded-[50%] bg-black/10 blur-xl pointer-events-none" />
+            </div>
           </div>
 
-          {/* Aktionen */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-6">
-            <button
-              onClick={() => onAddToCart(product)}
-              className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md shadow-red-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
-            >
-              <ShoppingBag className="w-4.5 h-4.5" /> In den Warenkorb ({formatPrice(product.price)}€)
-            </button>
-            <button
-              onClick={() => onOpenCallback(`Produktanfrage: ${product.name}`)}
-              className="flex-1 sm:flex-none bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <PhoneCall className="w-4 h-4" /> Beratung anfordern
-            </button>
-          </div>
+          {/* Kaufbox */}
+          <div className="lg:col-span-5 flex flex-col" ref={buyRef}>
+            <a href={`/kategorie/${catId}/`} onClick={goCat} className="self-start text-sm font-semibold text-[#ab0310] cursor-pointer">
+              {brand} · {catName}
+            </a>
+            <h1 className="font-display font-semibold text-3xl sm:text-4xl text-[#111216] leading-tight mt-2">{product.name}</h1>
+            {pitch && <p className="text-lg text-slate-600 leading-relaxed mt-3">{pitch}</p>}
 
-          {/* Trust-Zeile */}
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500 mb-6">
-            <span className="flex items-center gap-1.5"><Truck className="w-4 h-4 text-emerald-500" /> {product.shippingStatus || "5-7 Werktage"}</span>
-            <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-500" /> {product.inStock ? "Auf Bestellung" : "Auf Anfrage"}</span>
-            <span className="flex items-center gap-1.5"><Check className="w-4 h-4 text-emerald-500" /> Unverbindliches Angebot</span>
-          </div>
-
-          {/* Technische Daten */}
-          {specItems.length > 0 && (
-            <div>
-              <h2 className="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1 mb-3">
-                Technische Spezifikationen
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                {specItems.map((spec, i) => (
-                  <div key={i} className="flex items-start gap-1.5 leading-tight">
-                    <span className="text-red-600 font-bold select-none shrink-0 mt-0.5">&gt;</span>
-                    <span className="text-slate-800"><strong className="font-semibold text-slate-900">{spec.label}:</strong> {spec.val}</span>
-                  </div>
+            {features.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-5">
+                {features.slice(0, 4).map((f, i) => (
+                  <span key={i} className="text-sm text-slate-700 bg-slate-100 border border-black/5 rounded-full px-3 py-1">{f}</span>
                 ))}
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Features */}
-          {Array.isArray(product.features) && product.features.length > 0 && (
-            <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {product.features.map((f, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                  <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> {f}
-                </li>
-              ))}
+            <div className="mt-6 rounded-3xl border border-black/[.07] bg-white shadow-[0_20px_50px_-30px_rgba(17,18,22,.35)] p-5 sm:p-6">
+              <div className="flex items-baseline flex-wrap gap-x-3 gap-y-1">
+                <span className="font-display text-4xl font-semibold text-[#111216]">{formatPrice(product.price)} €</span>
+                {saving > 0 && (
+                  <>
+                    <span className="text-lg text-slate-400 line-through">{formatPrice(product.oldPrice!)} €</span>
+                    <span className="text-sm font-semibold text-[#ab0310] bg-[#ab0310]/[.08] rounded-full px-2.5 py-0.5">Sie sparen {formatPrice(saving)} €</span>
+                  </>
+                )}
+              </div>
+              <p className="text-sm text-slate-500 mt-1">inkl. 20 % MwSt., zzgl. Versand</p>
+              <p className="flex items-center gap-2 text-sm text-slate-700 mt-3">
+                <span className={`w-2 h-2 rounded-full ${product.inStock ? "bg-amber-500" : "bg-slate-400"}`} aria-hidden="true" />
+                {product.inStock ? `Auf Bestellung · ${product.shippingStatus || "5–7 Werktage"}` : "Auf Anfrage"}
+              </p>
+
+              <div className="flex gap-3 mt-5">
+                <div className="flex items-center rounded-full border border-black/10" role="group" aria-label="Menge">
+                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="w-11 h-12 flex items-center justify-center text-slate-600 hover:text-[#ab0310] cursor-pointer" aria-label="Weniger"><Minus className="w-4 h-4" /></button>
+                  <output className="w-6 text-center font-semibold" aria-live="polite">{qty}</output>
+                  <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} className="w-11 h-12 flex items-center justify-center text-slate-600 hover:text-[#ab0310] cursor-pointer" aria-label="Mehr"><Plus className="w-4 h-4" /></button>
+                </div>
+                <button
+                  onClick={() => onAddToCart(product, qty)}
+                  className="flex-1 bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold text-base h-12 px-5 rounded-full shadow-lg shadow-[#ab0310]/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+                >
+                  <ShoppingBag className="w-5 h-5" /> In den Warenkorb
+                </button>
+              </div>
+              <p className="text-sm text-slate-500 mt-3">Sie bezahlen nicht sofort: Sie senden eine Anfrage und erhalten ein unverbindliches Angebot per E-Mail.</p>
+              <button
+                onClick={() => onOpenCallback(`Produktanfrage: ${product.name}`)}
+                className="mt-3 text-sm font-semibold text-[#ab0310] hover:text-[#86020c] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                Frage zum Produkt? Wir beraten Sie gerne <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <ul className="grid grid-cols-2 gap-3 mt-5 text-sm text-slate-600">
+              <li className="flex items-center gap-2"><Truck className="w-4 h-4 text-[#5b3df5]" /> Angebot per E-Mail</li>
+              <li className="flex items-center gap-2"><RotateCcw className="w-4 h-4 text-[#5b3df5]" /> 14 Tage Rückgabe</li>
+              <li className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#5b3df5]" /> Volle Herstellergarantie</li>
+              <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#5b3df5]" /> Beratung aus Reichraming</li>
             </ul>
-          )}
-        </div>
+          </div>
+        </section>
       </div>
 
-      {/* Produktbeschreibung – über die volle Seitenbreite (2 Spalten auf großen Screens) */}
-      {(product.description && product.description.trim()) && (
-        <div className="mt-10 lg:mt-12">
-          <h2 className="text-lg font-extrabold font-display text-slate-900 mb-4 pb-2 border-b border-slate-100">
-            Produktbeschreibung
-          </h2>
-          <ProductDescription text={product.description} className="product-desc-wide text-sm sm:text-base text-slate-700 leading-relaxed" />
-        </div>
-      )}
-
-      {/* Ähnliche Produkte */}
-      {related.length > 0 && (
-        <div className="mt-14">
-          <h2 className="text-lg font-extrabold font-display text-slate-900 mb-5">Weitere Produkte aus {catName}</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {related.map((p) => {
-              const img = !!p.image && (p.image.startsWith("http") || p.image.startsWith("data:"));
-              return (
-                <a
-                  key={p.id}
-                  href={`/produkt/${productSlug(p)}/`}
-                  onClick={(e) => { e.preventDefault(); onOpenProduct(p); }}
-                  className="group bg-white border border-slate-100 rounded-2xl p-3 hover:shadow-lg hover:border-slate-200 transition-all cursor-pointer flex flex-col"
-                >
-                  <div className="h-32 bg-slate-50 rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden">
-                    {img ? (
-                      <img src={p.image} alt={p.imageAlt || p.name} className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-                    ) : (
-                      <div className="w-20 h-20"><CameraSvg type={svgType(p.image || "bullet")} isNightVision={false} className="w-full h-full" /></div>
-                    )}
-                  </div>
-                  <span className="text-xs font-bold text-slate-800 leading-snug line-clamp-2 group-hover:text-red-600 transition-colors">{p.name}</span>
-                  <span className="text-sm font-black font-mono text-red-600 mt-1">{formatPrice(p.price)} €*</span>
-                </a>
-              );
-            })}
+      {/* Sprungmarken */}
+      {anchors.length > 1 && (
+        <nav aria-label="Abschnitte" className="sticky top-16 md:top-[118px] z-30 mt-12 bg-white/90 backdrop-blur-xl border-y border-black/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-2">
+            {anchors.map((a) => (
+              <a key={a.id} href={`#${a.id}`} className="whitespace-nowrap px-4 py-2 rounded-full text-[15px] font-medium text-slate-700 hover:text-[#ab0310] hover:bg-black/[.04]">{a.label}</a>
+            ))}
           </div>
-        </div>
+        </nav>
       )}
 
-      {/* Zurück */}
-      <div className="mt-12">
-        <a
-          href={`/kategorie/${catId}/`}
-          onClick={(e) => { e.preventDefault(); onSelectCategory(catName); }}
-          className="inline-flex items-center gap-2 text-slate-500 hover:text-blue-600 text-sm font-semibold cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" /> Zurück zu {catName}
-        </a>
+      {/* Überblick */}
+      {(features.length > 0 || product.description?.trim()) && (
+        <section id="ueberblick" className="scroll-mt-40 py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#111216] mb-8">Das Wichtigste auf einen Blick</h2>
+            {features.length > 0 && (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                {features.slice(0, 8).map((f, i) => (
+                  <li key={i} className="rounded-3xl border border-black/[.07] bg-slate-50 p-5 flex gap-3 text-[15px] text-slate-700 leading-snug">
+                    <span className="shrink-0 w-8 h-8 rounded-full bg-[#ab0310]/[.08] text-[#ab0310] flex items-center justify-center"><Check className="w-4 h-4" /></span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {product.description?.trim() && (
+              <ProductDescription text={product.description} className="product-desc-wide text-base sm:text-lg text-slate-700 leading-relaxed" />
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Technische Daten */}
+      {specItems.length > 0 && (
+        <section id="daten" className="scroll-mt-40 py-16 sm:py-20 bg-slate-50">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#111216] mb-8">Technische Daten</h2>
+            <dl className="rounded-3xl bg-white border border-black/[.07] divide-y divide-black/[.06] overflow-hidden">
+              {specItems.map((spec, i) => (
+                <div key={i} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-5 sm:px-6 py-4">
+                  <dt className="text-sm font-semibold text-slate-500">{spec.label}</dt>
+                  <dd className="sm:col-span-2 text-[15px] text-[#111216]">{spec.val}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {/* Alternativen */}
+      {related.length > 0 && (
+        <section id="alternativen" className="scroll-mt-40 py-16 sm:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between gap-4 mb-8">
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#111216]">Weitere Produkte aus {catName}</h2>
+              <a href={`/kategorie/${catId}/`} onClick={goCat} className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-[#ab0310] cursor-pointer">Alle ansehen <ArrowRight className="w-4 h-4" /></a>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {related.map((p) => {
+                const img = !!p.image && (p.image.startsWith("http") || p.image.startsWith("data:"));
+                return (
+                  <a
+                    key={p.id}
+                    href={`/produkt/${productSlug(p)}/`}
+                    onClick={(e) => { e.preventDefault(); onOpenProduct(p); }}
+                    className="group rounded-3xl border border-black/[.07] bg-white p-3 hover:shadow-[0_20px_50px_-30px_rgba(17,18,22,.45)] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col"
+                  >
+                    <div className="aspect-square rounded-2xl bg-[radial-gradient(70%_70%_at_50%_45%,#fff_0%,#f1f2f4_100%)] flex items-center justify-center p-4 mb-3 overflow-hidden">
+                      {img ? (
+                        <img src={p.image} alt={p.imageAlt || p.name} className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                      ) : (
+                        <div className="w-20 h-20"><CameraSvg type={svgType(p.image || "bullet")} isNightVision={false} className="w-full h-full" /></div>
+                      )}
+                    </div>
+                    <span className="text-[15px] font-medium text-[#111216] leading-snug line-clamp-2 group-hover:text-[#ab0310] transition-colors px-1">{p.name}</span>
+                    <span className="font-display text-lg font-semibold text-[#111216] mt-1 px-1">{formatPrice(p.price)} €</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Beratung */}
+      <section id="beratung" className="scroll-mt-40 glow-dark text-white py-16 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="font-display text-2xl sm:text-4xl font-semibold">Unsicher, ob {product.name} passt?</h2>
+          <p className="text-white/70 text-lg mt-4 max-w-2xl mx-auto">Wir beraten Sie persönlich aus Reichraming, auf Wunsch mit Montage und Einrichtung vor Ort.</p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
+            <button onClick={() => onOpenCallback(`Beratung zu: ${product.name}`)} className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-[#ab0310]/30 inline-flex items-center justify-center gap-2 cursor-pointer">
+              <PhoneCall className="w-4 h-4" /> Rückruf anfordern
+            </button>
+            <a href="tel:+43725521100" className="glass-chip hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
+              +43 7255 211 00
+            </a>
+          </div>
+          <a href={`/kategorie/${catId}/`} onClick={goCat} className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium mt-10 cursor-pointer">
+            <ArrowLeft className="w-4 h-4" /> Zurück zu {catName}
+          </a>
+        </div>
+      </section>
+
+      {/* Mobile Kaufleiste */}
+      <div className={`lg:hidden fixed inset-x-0 bottom-0 z-[60] bg-white/95 backdrop-blur-xl shadow-[0_-10px_30px_-20px_rgba(0,0,0,.4)] border-t border-black/5 px-4 py-3 flex items-center gap-3 transition-transform duration-300 ${showBar ? "translate-y-0" : "translate-y-full"}`} aria-hidden={!showBar}>
+        <div className="min-w-0 flex-1">
+          <div className="text-sm text-slate-600 truncate">{product.name}</div>
+          <div className="font-display font-semibold text-[#111216]">{formatPrice(product.price)} €</div>
+        </div>
+        <button tabIndex={showBar ? 0 : -1} onClick={() => onAddToCart(product, qty)} className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-5 h-11 rounded-full inline-flex items-center gap-2 cursor-pointer">
+          <ShoppingBag className="w-4 h-4" /> In den Warenkorb
+        </button>
       </div>
     </div>
   );
