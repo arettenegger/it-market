@@ -1186,8 +1186,19 @@ export default function AdminPanel({
     await loadSubscribers();
   };
 
+  // Preis-Datum: wann Preis/UVP zuletzt geändert oder bestätigt wurden
+  const [priceConfirmed, setPriceConfirmed] = useState(false);
+  const priceAge = (iso?: string) => {
+    if (!iso) return { label: "unbekannt", days: Infinity };
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return { label: "unbekannt", days: Infinity };
+    return { label: d.toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" }), days: Math.floor((Date.now() - d.getTime()) / 86400000) };
+  };
+  const priceAgeClass = (days: number) => (days > 180 ? "text-red-400" : days > 90 ? "text-amber-400" : "text-emerald-400");
+
   // Handle Edit click
   const handleStartEdit = (product: Product) => {
+    setPriceConfirmed(false);
     setEditingProduct(product);
     setIsAddingNew(false);
     
@@ -1220,6 +1231,7 @@ export default function AdminPanel({
   const handleStartAdd = () => {
     setEditingProduct(null);
     setIsAddingNew(true);
+    setPriceConfirmed(false);
     
     setFormName("");
     setFormSlug("");
@@ -1333,7 +1345,8 @@ export default function AdminPanel({
           power: specPower || "PoE / Netzteil"
         },
         articleNumber: formArticleNumber.trim() || undefined,
-        updatedAt: new Date().toISOString()
+        updatedAt: new Date().toISOString(),
+        priceUpdatedAt: new Date().toISOString()
       };
 
       const updated = [newProduct, ...products];
@@ -1369,7 +1382,11 @@ export default function AdminPanel({
               power: specPower || p.specs?.power || "PoE / Netzteil"
             },
             articleNumber: formArticleNumber.trim() || undefined,
-            updatedAt: new Date().toISOString()
+            updatedAt: new Date().toISOString(),
+            // Datum nur neu setzen, wenn Preis/UVP geändert oder ausdrücklich bestätigt wurden
+            priceUpdatedAt: priceConfirmed || Number(p.price) !== sanitizedPrice || Number(p.oldPrice || p.price + 50) !== sanitizedOldPrice
+              ? new Date().toISOString()
+              : p.priceUpdatedAt
           };
         }
         return p;
@@ -2734,6 +2751,9 @@ export default function AdminPanel({
                               {prod.oldPrice && (
                                 <span className="text-[10px] text-slate-500 line-through font-mono block">{prod.oldPrice}€</span>
                               )}
+                              {(() => { const age = priceAge(prod.priceUpdatedAt); return (
+                                <span className={`text-[10px] font-mono block ${priceAgeClass(age.days)}`} title="Preis zuletzt aktualisiert">Preis: {age.label}</span>
+                              ); })()}
                             </div>
 
                             <div className="flex gap-1.5">
@@ -2935,6 +2955,28 @@ export default function AdminPanel({
                           />
                         </div>
                       </div>
+
+                      {/* Preis-Datum */}
+                      {(() => {
+                        const age = priceAge(editingProduct?.priceUpdatedAt);
+                        const changed = !!editingProduct && (Number(editingProduct.price) !== Number(formPrice) || Number(editingProduct.oldPrice || editingProduct.price + 50) !== Number(formOldPrice));
+                        return (
+                          <div className="flex flex-wrap items-center justify-between gap-2 -mt-1 text-[11px] bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2">
+                            <span className="text-slate-400">
+                              Preis zuletzt aktualisiert:{" "}
+                              {isAddingNew ? <span className="text-slate-300">wird beim Speichern gesetzt</span>
+                                : <strong className={priceAgeClass(age.days)}>{age.label}{Number.isFinite(age.days) ? ` (vor ${age.days} ${age.days === 1 ? "Tag" : "Tagen"})` : ""}</strong>}
+                              {changed && <span className="text-slate-300"> → wird beim Speichern auf heute gesetzt</span>}
+                            </span>
+                            {!isAddingNew && !changed && (
+                              <label className="flex items-center gap-1.5 text-slate-300 cursor-pointer select-none">
+                                <input type="checkbox" checked={priceConfirmed} onChange={(e) => setPriceConfirmed(e.target.checked)} className="accent-[#C8102E]" />
+                                Preis geprüft – Datum auf heute setzen
+                              </label>
+                            )}
+                          </div>
+                        );
+                      })()}
 
                       {/* Kurzbeschreibung (für die Produktkarte auf der Kategorieseite) */}
                       <div>
