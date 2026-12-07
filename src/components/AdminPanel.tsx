@@ -166,7 +166,7 @@ export default function AdminPanel({
   onRefreshFromCloud,
   onAuthChange
 }: AdminPanelProps) {
-  const [activeTab, setActiveTab] = useState<"products" | "inquiries" | "callbacks" | "newsletter" | "analytics" | "blog" | "reviews" | "categories" | "logo" | "storage" | "seo" | "homeseo">("products");
+  const [activeTab, setActiveTab] = useState<"products" | "configurator" | "inquiries" | "callbacks" | "newsletter" | "analytics" | "blog" | "reviews" | "categories" | "logo" | "storage" | "seo" | "homeseo">("products");
   const [searchQuery, setSearchQuery] = useState("");
   const [homeSeoDraft, setHomeSeoDraft] = useState<{ seoTitle?: string; metaDescription?: string; h1?: string }>(homeSeo);
 
@@ -713,7 +713,7 @@ export default function AdminPanel({
 
   // Configurator management state
   const [localConfig, setLocalConfig] = useState<ConfiguratorData>(configuratorData || DEFAULT_CONFIGURATOR_DATA);
-  const [configSection, setConfigSection] = useState<"networkOptions" | "serviceOptions">("networkOptions");
+  const [configSection, setConfigSection] = useState<"networkOptions" | "serviceOptions">("serviceOptions");
   const [editingOption, setEditingOption] = useState<{ section: string; option: ConfiguratorOption } | null>(null);
   const [isAddingOption, setIsAddingOption] = useState(false);
   const [optName, setOptName] = useState("");
@@ -2239,6 +2239,18 @@ export default function AdminPanel({
           </button>
 
           <button
+            onClick={() => setActiveTab("configurator")}
+            className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
+              activeTab === "configurator" 
+                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
+                : "text-slate-400 hover:text-white hover:bg-slate-900"
+            }`}
+          >
+            <Cpu className="w-4 h-4 shrink-0 text-cyan-400" />
+            PC-Dienstleistungen
+          </button>
+
+          <button
             onClick={() => setActiveTab("inquiries")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "inquiries" 
@@ -2457,6 +2469,7 @@ export default function AdminPanel({
           <div className="md:hidden flex items-center gap-2 overflow-x-auto pb-3 mb-4 border-b border-slate-800 scrollbar-none">
             {[
               { id: "products", label: "Produkte", count: products.length },
+              { id: "configurator", label: "PC-Dienstleistungen" },
               { id: "inquiries", label: "Anfragen", count: inquiries.length },
               { id: "callbacks", label: "Rückrufe", count: openCallbacksCount },
               { id: "newsletter", label: "Newsletter", count: subscribers.length },
@@ -4557,6 +4570,258 @@ export default function AdminPanel({
             </div>
           )}
 
+
+          {/* TAB: PC-DIENSTLEISTUNGEN (Service-Optionen für die PC-Seite) */}
+          {activeTab === "configurator" && (
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+              
+              {/* Header card */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <div className="flex items-center gap-2">
+                  <Cpu className="w-5 h-5 text-cyan-400" />
+                  <h2 className="text-xl font-extrabold text-white">PC-Dienstleistungen verwalten</h2>
+                </div>
+                <p className="text-xs text-slate-400 mt-1">
+                  Diese Leistungen erscheinen auf der PC-Hardware-Seite im Abschnitt „Einrichtung und Service dazubuchen“. Preis 0 wird als „inklusive“ angezeigt. Leere Liste = Abschnitt wird ausgeblendet.
+                </p>
+              </div>
+
+              {/* === ZUSATZOPTIONEN (Netzwerk & Service) === */}
+              <div>
+                <h3 className="text-sm font-extrabold text-white flex items-center gap-2 mb-1">
+                  <Sliders className="w-4 h-4 text-cyan-400" />
+                  Service-Leistungen
+                </h3>
+                <p className="text-[11px] text-slate-400 mb-3">Optionale Leistungen zu jedem Fertig-PC.</p>
+              </div>
+
+              {/* Sub-Category Navigation Tabs */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800 scrollbar-none">
+                {[
+                  { key: "serviceOptions", label: "Service & Montage", count: (localConfig.serviceOptions || []).length, icon: Settings },
+                ].map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = configSection === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      onClick={() => {
+                        setConfigSection(tab.key as any);
+                        setIsAddingOption(false);
+                        setEditingOption(null);
+                      }}
+                      className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                        isActive
+                          ? "bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20"
+                          : "bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{tab.label}</span>
+                      <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${isActive ? "bg-slate-950 text-cyan-400" : "bg-slate-800 text-slate-400"}`}>
+                        {tab.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Options Table & Actions */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-slate-400 uppercase tracking-wider">
+                    {configSection === "networkOptions" && "Verfügbare Netzwerkkarten"}
+                    {configSection === "serviceOptions" && "Verfügbare Service-Pakete"}
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleClearSection(configSection, ({ networkOptions: "Netzwerkkarte", serviceOptions: "Service & Montage" } as Record<string, string>)[configSection] || "Kategorie")}
+                      disabled={((localConfig[configSection] as ConfiguratorOption[]) || []).length === 0}
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-500/10 text-rose-400 border border-rose-500/30 hover:bg-rose-500/20 rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      title="Ganze Kategorie aus dem Konfigurator entfernen (alle Optionen löschen)"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Kategorie entfernen</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setIsAddingOption(true);
+                        setEditingOption(null);
+                        setOptName("");
+                        setOptPrice(0);
+                        setOptSpec("");
+                        setOptRecommended(false);
+                      }}
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/30 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Neue Option hinzufügen</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Hinweis bei leerer (entfernter) Kategorie */}
+                {((localConfig[configSection] as ConfiguratorOption[]) || []).length === 0 && (
+                  <div className="bg-rose-500/5 border border-rose-500/20 rounded-2xl p-4 text-xs text-rose-300 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>Diese Kategorie ist aktuell <strong>ausgeblendet</strong> – sie enthält keine Optionen und erscheint dadurch nicht im PC-Konfigurator. Fügen Sie eine Option hinzu, um sie wieder zu aktivieren.</span>
+                  </div>
+                )}
+
+                {/* Adding / Editing Form */}
+                {(isAddingOption || editingOption) && (
+                  <form onSubmit={handleSaveOption} className="bg-slate-900 border border-cyan-500/40 rounded-2xl p-5 space-y-4 animate-fadeIn">
+                    <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                      <h4 className="text-sm font-extrabold text-white flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-cyan-400" />
+                        {editingOption ? "Komponente bearbeiten" : "Neue Komponente hinzufügen"}
+                      </h4>
+                      <button
+                        type="button"
+                        onClick={() => { setIsAddingOption(false); setEditingOption(null); }}
+                        className="text-slate-500 hover:text-white p-1"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-400 mb-1">Bezeichnung / Name *</label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="z.B. Intel Core i9-14900KS"
+                          value={optName}
+                          onChange={(e) => setOptName(e.target.value)}
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-400 mb-1">Aufpreis in Euro (€) *</label>
+                        <input
+                          type="number"
+                          required
+                          min="0"
+                          placeholder="0"
+                          value={optPrice}
+                          onChange={(e) => setOptPrice(Number(e.target.value))}
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                        />
+                      </div>
+
+                      <div className="sm:col-span-2 lg:col-span-1">
+                        <label className="block text-xs font-bold text-slate-400 mb-1">Spezifikation / Kurz-Info *</label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="z.B. 24 Cores, 6.2 GHz, 36MB Cache"
+                          value={optSpec}
+                          onChange={(e) => setOptSpec(e.target.value)}
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-2">
+                      <label className="flex items-center gap-2 text-xs font-bold text-slate-300 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={optRecommended}
+                          onChange={(e) => setOptRecommended(e.target.checked)}
+                          className="w-4 h-4 rounded text-cyan-500 focus:ring-0 bg-slate-950 border-slate-800"
+                        />
+                        <span>Als "Empfohlen" kennzeichnen (Badge)</span>
+                      </label>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => { setIsAddingOption(false); setEditingOption(null); }}
+                          className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                        >
+                          Abbrechen
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-4 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-xl text-xs font-extrabold transition-all shadow-md shadow-cyan-500/20 cursor-pointer"
+                        >
+                          {editingOption ? "Speichern" : "Hinzufügen"}
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                )}
+
+                {/* Table list of options */}
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                  <table className="w-full text-left text-xs text-slate-300">
+                    <thead className="bg-slate-950 text-slate-400 font-bold uppercase tracking-wider text-[10px] border-b border-slate-800">
+                      <tr>
+                        <th className="py-3 px-4">Komponente</th>
+                        <th className="py-3 px-4">Spezifikation</th>
+                        <th className="py-3 px-4 text-right">Aufpreis (€)</th>
+                        <th className="py-3 px-4 text-center">Status</th>
+                        <th className="py-3 px-4 text-right">Aktionen</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60 font-medium">
+                      {((localConfig[configSection] as ConfiguratorOption[]) || []).map((opt) => (
+                        <tr key={opt.id} className="hover:bg-slate-800/40 transition-colors">
+                          <td className="py-3 px-4 font-bold text-white flex items-center gap-2">
+                            <span>{opt.name}</span>
+                            {opt.recommended && (
+                              <span className="bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-[9px] px-1.5 py-0.2 rounded font-extrabold uppercase">
+                                Empfohlen
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-3 px-4 text-slate-400">{opt.spec}</td>
+                          <td className="py-3 px-4 text-right font-mono font-bold text-cyan-400">
+                            {opt.price === 0 ? "Inklusive" : `+${opt.price} €`}
+                          </td>
+                          <td className="py-3 px-4 text-center">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                              Aktiv
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-right">
+                            <div className="flex items-center justify-end gap-1">
+                              <button
+                                onClick={() => {
+                                  setEditingOption({ section: configSection, option: opt });
+                                  setIsAddingOption(false);
+                                  setOptName(opt.name);
+                                  setOptPrice(opt.price);
+                                  setOptSpec(opt.spec);
+                                  setOptRecommended(!!opt.recommended);
+                                }}
+                                className="p-1.5 text-slate-400 hover:text-cyan-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                                title="Bearbeiten"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => handleDeleteOption(configSection, opt.id)}
+                                className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                                title="Löschen"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+              </div>
+
+            </div>
+          )}
 
           {/* TAB: REVIEWS / TESTIMONIALS */}
           {activeTab === "reviews" && (
