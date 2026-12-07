@@ -84,9 +84,9 @@ export default function CategoryPage({
   const groups = content?.groups || [];
   const inGroup = (p: Product, key: string) => {
     const g = groups.find((x) => x.key === key);
-    return !!g && g.re.test(`${p.name} ${p.shortDescription || ""}`);
+    return !!g && g.re.test(p.name || "");
   };
-  const groupOf = (p: Product) => groups.find((g) => g.re.test(`${p.name} ${p.shortDescription || ""}`));
+  const groupOf = (p: Product) => groups.find((g) => g.re.test(p.name || ""));
   const minPrice = (key: string) => {
     const ps = filteredProducts.filter((p) => inGroup(p, key)).map((p) => p.price).filter((n) => n > 0);
     return ps.length ? Math.min(...ps) : 0;
@@ -483,7 +483,7 @@ export default function CategoryPage({
                   </a>
 
                   <div className="p-[18px] pt-4 flex flex-col flex-1">
-                    <span className="text-sm text-slate-500 mb-1">{[brandOf(product), kind].filter(Boolean).join(" · ")}</span>
+                    <span className="text-sm text-slate-500 mb-1">{[content?.noBrand ? "" : brandOf(product), kind].filter(Boolean).join(" · ")}</span>
                     <a href={href} onClick={open} className="cursor-pointer">
                       <h3 className="font-display font-semibold text-[17px] text-[#111216] leading-snug line-clamp-2 group-hover:text-[#ab0310] transition-colors">
                         {product.name}

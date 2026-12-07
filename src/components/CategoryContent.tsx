@@ -26,6 +26,7 @@ export interface HeroDef {
 export interface GroupDef { key: string; label: string; re: RegExp }
 
 export interface CategoryContentDef {
+  noBrand?: boolean; // Produktnamen beginnen nicht mit der Marke (z. B. PCs)
   hero?: HeroDef;
   groups?: GroupDef[];
   trust?: [React.ElementType, string, string][]; // Vorteile-Streifen unter dem Kopfbereich
@@ -88,10 +89,10 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
     hero: { h1: "Überwachungs\u00adkameras für außen und innen – ohne Abo.", text: "Reolink-Kameras mit 4K und KI-Erkennung. Die Aufnahmen bleiben bei Ihnen – auf microSD, Rekorder oder NAS. Auf Wunsch planen, montieren und richten wir alles in Oberösterreich ein.", cta: "Kameras ansehen", ghost: "Planung anfragen",
       tags: [{ label: "Ohne Kabel", group: "kabellos", pos: "left-[18%]" }, { label: "Außen", group: "aus", pos: "left-1/2" }, { label: "Innen", group: "innen", pos: "left-[82%]" }] },
     groups: [
-      { key: "kabellos", label: "Akku, Solar & 4G", re: /akku|solar|argus|\bgo\b|4g|lte|kabellos/i },
-      { key: "aus", label: "Außenkameras", re: /RLC|duo|trackmix|poe|außen|outdoor|bullet|dome/i },
-      { key: "innen", label: "Innenkameras", re: /\bE1\b|E1 |innen|indoor/i },
-      { key: "zub", label: "Rekorder & Zubehör", re: /NVR|rekorder|recorder|panel|halterung|zubehör|klingel|doorbell/i },
+      { key: "kabellos", label: "Akku, Solar & 4G", re: /argus|\bgo\b|solar floodlight|akku|\b4g\b|lte|kabellos/i },
+      { key: "aus", label: "Außenkameras", re: /RLC-|elite|E1 Outdoor|trackmix|duo|RP-|omvi|bullet|dome|außen/i },
+      { key: "innen", label: "Innenkameras", re: /lumus|E1 Zoom|innen|indoor/i },
+      { key: "zub", label: "Rekorder & Zubehör", re: /rekorder|RLN|NVR|solarpanel|panel|halterung|zubehör/i },
     ],
     trust: [[Ban, "Keine Abo-Kosten", "Aufnahme lokal auf microSD, Rekorder oder NAS – ohne Cloud-Gebühren."], [Wrench, "Planung und Montage", "Wir legen Kamerapositionen fest, verlegen Kabel und richten die App ein."], [BellOff, "Weniger Fehlalarme", "KI unterscheidet Personen, Fahrzeuge und Tiere von Ästen und Regen."]],
     prodTitle: "Reolink-Kameras, Rekorder und Zubehör",
@@ -212,7 +213,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
     hero: { h1: "Smart Home zum Nachrüsten – ohne Umbau.", text: "Strom messen, Licht automatisch schalten, sehen, wer klingelt, und das Wetter im Blick: mit Shelly, Reolink, SwitchBot und Ecowitt. Einfach einstecken oder einschrauben – oder wir richten alles für Sie ein.", cta: "Produkte ansehen", ghost: "Einrichtung anfragen",
       tags: [{ label: "Wetter", group: "wetter", pos: "left-[18%]" }, { label: "Türklingeln", group: "tuer", pos: "left-1/2" }, { label: "Strom messen", group: "strom", pos: "left-[82%]" }] },
     groups: [
-      { key: "strom", label: "Steckdosen", re: /plug|steckdose|strip|power/i },
+      { key: "strom", label: "Steckdosen", re: /plug|steckdose|strip/i },
       { key: "licht", label: "Licht", re: /bulb|lampe|licht|glühbirne/i },
       { key: "tuer", label: "Türklingeln", re: /klingel|doorbell/i },
       { key: "wetter", label: "Wetter", re: /ecowitt|wetter/i },
@@ -249,6 +250,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
   },
 
   "pc-hardware": {
+    noBrand: true,
     hero: { h1: "PCs für Büro und Gaming – fertig gebaut und getestet.", text: "Wir stimmen Prozessor, Mainboard, Arbeitsspeicher und Kühlung aufeinander ab und testen jedes System vor der Übergabe. Für Ihren bestehenden PC gibt es vormontierte Aufrüstkits.", cta: "PCs ansehen", ghost: "Beratung anfragen", dark: true,
       art: [{ img: "/hero/cut-office.webp", pos: "left-[2%] h-[58%] z-[1]" }, { img: "/hero/cut-kit.webp", pos: "right-0 h-[50%] z-[1]" }, { img: "/hero/cut-gaming.webp", pos: "left-1/2 -translate-x-1/2 h-[74%] z-[2]" }],
       tags: [{ label: "Office", group: "office", pos: "left-[16%]" }, { label: "Gaming", group: "gaming", pos: "left-1/2" }, { label: "Aufrüstkit", group: "kit", pos: "left-[84%]" }] },
