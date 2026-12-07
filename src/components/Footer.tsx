@@ -65,7 +65,7 @@ export default function Footer({
     { name: "PC-Hardware", categoryName: "PC-Hardware" },
   ];
   const go = (e: React.MouseEvent, fn: () => void) => { e.preventDefault(); fn(); };
-  const link = "hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left";
+  const link = "inline-block py-1 hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left";
   const social = [
     { href: "https://www.youtube.com/@BewachtVernetzt", label: "YouTube-Kanal bewacht und vernetzt", Icon: Youtube },
     { href: "https://www.facebook.com/bewachtundvernetzt", label: "Facebook-Seite", Icon: Facebook },
@@ -94,7 +94,7 @@ export default function Footer({
 
           <div>
             <h3 className="font-display font-medium text-white text-base mb-3">Produkte</h3>
-            <ul className="grid gap-2">
+            <ul className="grid gap-0.5">
               {products.map((p) => (
                 <li key={p.name}><a href={"/kategorie/" + categoryIdFromName(p.categoryName)} onClick={(e) => go(e, () => handleCategoryClick(p.categoryName))} className={link}>{p.name}</a></li>
               ))}
@@ -103,7 +103,7 @@ export default function Footer({
 
           <div>
             <h3 className="font-display font-medium text-white text-base mb-3">Service</h3>
-            <ul className="grid gap-2">
+            <ul className="grid gap-0.5">
               <li><a href="/#kategorien" onClick={(e) => go(e, () => handleLinkClick("kategorien"))} className={link}>Beratung &amp; Montage</a></li>
               <li><a href="/#konfigurator" onClick={(e) => go(e, () => handleLinkClick("konfigurator"))} className={link}>Kamera-Berater</a></li>
               <li><a href="/blog" onClick={(e) => go(e, () => handleLinkClick("ratgeber"))} className={link}>Ratgeber</a></li>
@@ -114,7 +114,7 @@ export default function Footer({
 
           <div>
             <h3 className="font-display font-medium text-white text-base mb-3">Kontakt</h3>
-            <ul className="grid gap-2">
+            <ul className="grid gap-0.5">
               <li><a href="tel:+43725521100" className={link}>+43 7255 211 00</a></li>
               <li><a href="mailto:support@it-market.at" className={link}>support@it-market.at</a></li>
               <li>Reichraming, OÖ</li>
