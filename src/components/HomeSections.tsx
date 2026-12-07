@@ -67,8 +67,8 @@ export default function HomeSections({
   const [playing, setPlaying] = useState<string | null>(null);
   const vids = videos.map((v) => ({ ...v, id: youtubeId(v.url) })).filter((v) => v.id).slice(0, 3);
   const [answers, setAnswers] = useState<number[]>([]);
-  const [form, setForm] = useState({ name: "", contact: "", topic: TOPICS[0], msg: "" });
-  const [errors, setErrors] = useState<{ name?: string; contact?: string }>({});
+  const [form, setForm] = useState({ name: "", email: "", phone: "", topic: TOPICS[0], msg: "" });
+  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const cats = (categories && categories.length ? categories : CATEGORIES);
@@ -93,10 +93,12 @@ export default function HomeSections({
     e.preventDefault();
     const err: typeof errors = {};
     if (!form.name.trim()) err.name = "Bitte geben Sie Ihren Namen an.";
-    if (!form.contact.trim()) err.contact = "Wie können wir Sie erreichen? Telefon oder E-Mail genügt.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) err.email = form.email.trim() ? "Bitte prüfen Sie die E-Mail-Adresse." : "Bitte geben Sie Ihre E-Mail-Adresse an.";
+    if (form.phone.replace(/[^\d]/g, "").length < 6) err.phone = "Bitte geben Sie Ihre Telefonnummer an.";
     setErrors(err);
-    if (err.name || err.contact) {
-      document.getElementById(err.name ? "f-name" : "f-contact")?.focus();
+    const first = err.name ? "f-name" : err.email ? "f-email" : err.phone ? "f-phone" : "";
+    if (first) {
+      document.getElementById(first)?.focus();
       return;
     }
     setStatus("sending");
@@ -108,14 +110,16 @@ export default function HomeSections({
           _subject: `Erstberatung: ${form.topic} – ${form.name}`,
           Formular: "Startseite – Kostenlose Erstberatung",
           Name: form.name,
-          Kontakt: form.contact,
+          "E-Mail": form.email,
+          _replyto: form.email,
+          Telefon: form.phone,
           Thema: form.topic,
           Nachricht: form.msg || "-",
           Datum: new Date().toLocaleString("de-DE"),
         }),
       });
       setStatus(r.ok ? "sent" : "error");
-      if (r.ok) setForm({ name: "", contact: "", topic: TOPICS[0], msg: "" });
+      if (r.ok) setForm({ name: "", email: "", phone: "", topic: TOPICS[0], msg: "" });
     } catch {
       setStatus("error");
     }
@@ -405,13 +409,17 @@ export default function HomeSections({
               </div>
             ) : (
               <>
-                <label className="grid gap-1.5 font-semibold text-[15px]">Name
-                  <input id="f-name" className={input} autoComplete="name" value={form.name} aria-invalid={!!errors.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                <label className="sm:col-span-2 grid gap-1.5 font-semibold text-[15px]">Name *
+                  <input id="f-name" className={input} autoComplete="name" required value={form.name} aria-invalid={!!errors.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                   {errors.name && <span className="text-sm font-normal text-red-700">{errors.name}</span>}
                 </label>
-                <label className="grid gap-1.5 font-semibold text-[15px]">Telefon oder E-Mail
-                  <input id="f-contact" className={input} autoComplete="email" value={form.contact} aria-invalid={!!errors.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} />
-                  {errors.contact && <span className="text-sm font-normal text-red-700">{errors.contact}</span>}
+                <label className="grid gap-1.5 font-semibold text-[15px]">E-Mail *
+                  <input id="f-email" type="email" className={input} autoComplete="email" required value={form.email} aria-invalid={!!errors.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                  {errors.email && <span className="text-sm font-normal text-red-700">{errors.email}</span>}
+                </label>
+                <label className="grid gap-1.5 font-semibold text-[15px]">Telefon *
+                  <input id="f-phone" type="tel" className={input} autoComplete="tel" required value={form.phone} aria-invalid={!!errors.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                  {errors.phone && <span className="text-sm font-normal text-red-700">{errors.phone}</span>}
                 </label>
                 <label className="sm:col-span-2 grid gap-1.5 font-semibold text-[15px]">Worum geht es?
                   <select className={input} value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}>{TOPICS.map((t) => <option key={t}>{t}</option>)}</select>
@@ -420,7 +428,7 @@ export default function HomeSections({
                   <textarea rows={4} className={input} value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} />
                 </label>
                 <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-sm text-slate-500">Ihre Angaben verwenden wir nur für diese Anfrage.</span>
+                  <span className="text-sm text-slate-500">* Pflichtfelder. Ihre Angaben verwenden wir nur für diese Anfrage.</span>
                   <button type="submit" disabled={status === "sending"} className="bg-[#ab0310] hover:bg-[#86020c] disabled:opacity-60 text-white font-semibold px-7 py-3.5 rounded-full cursor-pointer">
                     {status === "sending" ? "Wird gesendet …" : "Anfrage senden"}
                   </button>
