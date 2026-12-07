@@ -181,7 +181,7 @@ export default function AdminPanel({
     { key: "/impressum", label: "Impressum" },
     { key: "/datenschutz", label: "Datenschutz" },
   ];
-  const [seoSection, setSeoSection] = useState<"pages" | "blog" | "products" | "baseconfigs">("pages");
+  const [seoSection, setSeoSection] = useState<"home" | "categories" | "pages" | "blog" | "products">("home");
   const [seoPageDraft, setSeoPageDraft] = useState<Record<string, PageSeo>>({});
   const [seoBlogDraft, setSeoBlogDraft] = useState<BlogPost[]>([]);
   const [seoProductDraft, setSeoProductDraft] = useState<Product[]>([]);
@@ -213,7 +213,7 @@ export default function AdminPanel({
       setSeoBaseConfigDraft(((configuratorData || DEFAULT_CONFIGURATOR_DATA).baseConfigurations || []).map((c) => ({ ...c })));
       setSeoSavedMsg(null);
     }
-    if (activeTab === "homeseo") {
+    if (activeTab === "seo") {
       setHomeSeoDraft({ ...homeSeo });
     }
   }, [activeTab]);
@@ -576,7 +576,7 @@ export default function AdminPanel({
 
   const handleSaveCategory = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!catName.trim() || !catDesc.trim()) return;
+    if (!catName.trim()) return;
 
     const specLabels: Partial<Category["specLabels"]> = {};
     if (catSpecResolution.trim()) (specLabels as any).resolution = catSpecResolution.trim();
@@ -713,7 +713,7 @@ export default function AdminPanel({
 
   // Configurator management state
   const [localConfig, setLocalConfig] = useState<ConfiguratorData>(configuratorData || DEFAULT_CONFIGURATOR_DATA);
-  const [configSection, setConfigSection] = useState<"networkOptions" | "serviceOptions">("networkOptions");
+  const [configSection, setConfigSection] = useState<"networkOptions" | "serviceOptions">("serviceOptions");
   const [editingOption, setEditingOption] = useState<{ section: string; option: ConfiguratorOption } | null>(null);
   const [isAddingOption, setIsAddingOption] = useState(false);
   const [optName, setOptName] = useState("");
@@ -2247,10 +2247,7 @@ export default function AdminPanel({
             }`}
           >
             <Cpu className="w-4 h-4 shrink-0 text-cyan-400" />
-            PC-Konfigurator
-            <span className="ml-auto bg-cyan-500/20 text-cyan-300 border border-cyan-500/20 text-[10px] px-1.5 py-0.5 rounded-full font-bold">
-              Neu
-            </span>
+            PC-Dienstleistungen
           </button>
 
           <button
@@ -2329,18 +2326,6 @@ export default function AdminPanel({
           </button>
 
           <button
-            onClick={() => setActiveTab("homeseo")}
-            className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
-              activeTab === "homeseo"
-                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold"
-                : "text-slate-400 hover:text-white hover:bg-slate-900"
-            }`}
-          >
-            <Search className="w-4 h-4 shrink-0" />
-            Startseiten/Kategorie SEO
-          </button>
-
-          <button
             onClick={() => setActiveTab("blog")}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
               activeTab === "blog" 
@@ -2367,21 +2352,6 @@ export default function AdminPanel({
             Testimonials & Bewertungen
             <span className="ml-auto bg-slate-800 text-slate-300 text-[10px] px-1.5 py-0.5 rounded-full font-bold">
               {reviews.length}
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("categories")}
-            className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-left cursor-pointer ${
-              activeTab === "categories" 
-                ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/10 font-bold" 
-                : "text-slate-400 hover:text-white hover:bg-slate-900"
-            }`}
-          >
-            <Grid className="w-4 h-4 shrink-0 text-cyan-400" />
-            Startseiten-Kategorien
-            <span className="ml-auto bg-slate-800 text-slate-300 text-[10px] px-1.5 py-0.5 rounded-full font-bold">
-              {categories.length}
             </span>
           </button>
 
@@ -2468,21 +2438,18 @@ export default function AdminPanel({
         {/* Content Panel Area */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 pb-24 md:pb-6 bg-slate-900">
           
-          {/* Mobile Top Horizontal Tab Bar (allows accessing all 13 Admin Tabs) */}
+          {/* Mobile Top Horizontal Tab Bar (alle Admin-Bereiche) */}
           <div className="md:hidden flex items-center gap-2 overflow-x-auto pb-3 mb-4 border-b border-slate-800 scrollbar-none">
             {[
               { id: "products", label: "Produkte", count: products.length },
-              { id: "configurator", label: "Konfigurator", badge: "Neu" },
+              { id: "configurator", label: "PC-Dienstleistungen" },
               { id: "inquiries", label: "Anfragen", count: inquiries.length },
               { id: "callbacks", label: "Rückrufe", count: openCallbacksCount },
-              { id: "hero", label: "Hero Slider" },
-              { id: "shopconfig", label: "Shop-Texte" },
-              { id: "subscribers", label: "Newsletter", count: subscribers.length },
+              { id: "newsletter", label: "Newsletter", count: subscribers.length },
               { id: "analytics", label: "Statistiken" },
               { id: "seo", label: "SEO & Meta" },
               { id: "blog", label: "Blog", count: blogPosts.length },
               { id: "reviews", label: "Bewertungen", count: reviews.length },
-              { id: "categories", label: "Kategorien", count: categories.length },
               { id: "logo", label: "Logo" },
               { id: "storage", label: "Firebase Storage" }
             ].map(tab => (
@@ -2501,11 +2468,6 @@ export default function AdminPanel({
                     activeTab === tab.id ? "bg-white text-[#C8102E]" : "bg-slate-700 text-slate-300"
                   }`}>
                     {tab.count}
-                  </span>
-                )}
-                {tab.badge && (
-                  <span className="text-[9px] px-1 py-0.2 rounded bg-cyan-500 text-slate-950 font-black">
-                    {tab.badge}
                   </span>
                 )}
               </button>
@@ -3576,7 +3538,7 @@ export default function AdminPanel({
                   Titel und Beschreibung bestimmen, wie deine Seiten bei Google erscheinen. Keywords sind ergänzend (Google gewichtet vor allem Titel, Beschreibung &amp; Inhalt).
                 </p>
                 <div className="flex gap-2 flex-wrap">
-                  {([["pages", "Unterseiten"], ["blog", "Blog-Artikel"], ["products", "Produkte"], ["baseconfigs", "Basiskonfigurationen"]] as const).map(([id, label]) => (
+                  {([["home", "Startseite"], ["categories", "Kategorien"], ["pages", "Unterseiten"], ["blog", "Blog-Artikel"], ["products", "Produkte"]] as const).map(([id, label]) => (
                     <button key={id} type="button" onClick={() => setSeoSection(id)} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${seoSection === id ? "bg-[#C8102E] text-white" : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"}`}>{label}</button>
                   ))}
                 </div>
@@ -3664,33 +3626,6 @@ export default function AdminPanel({
                     </div>
                   ))}
                   {seoProductDraft.length > 0 && <button onClick={() => { onUpdateProducts(seoProductDraft); setSeoSavedMsg("Produkt-SEO gespeichert."); }} className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm font-bold cursor-pointer transition-all">Produkt-SEO speichern</button>}
-                </div>
-              )}
-
-              {seoSection === "baseconfigs" && (
-                <div className="space-y-4">
-                  <p className="text-[11px] text-slate-500 leading-relaxed">Basiskonfigurationen (PC-Konfigurator) haben keine eigene Unterseite. Diese Angaben werden als strukturierte Produktdaten (Google: Name, Preis, Beschreibung) auf der PC-Hardware-Seite ausgegeben.</p>
-                  {seoBaseConfigDraft.length === 0 && <p className="text-xs text-slate-500">Keine Basiskonfigurationen vorhanden.</p>}
-                  {seoBaseConfigDraft.map((c, i) => (
-                    <div key={c.id} className="bg-slate-950 p-5 rounded-2xl border border-slate-800">
-                      <span className="text-sm font-bold text-white block mb-3">{c.name}{c.articleNumber ? <span className="ml-2 text-[10px] font-mono text-amber-400/90">Art.-Nr.: {c.articleNumber}</span> : null}</span>
-                      <div className="grid gap-3">
-                        <div>
-                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">SEO-Titel</label>
-                          <input value={c.seoTitle || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, seoTitle: e.target.value } : x)))} placeholder={c.name} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
-                        </div>
-                        <div>
-                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Meta-Beschreibung</label>
-                          <textarea value={c.metaDescription || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, metaDescription: e.target.value } : x)))} rows={2} placeholder={c.description || ""} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1 resize-none" />
-                        </div>
-                        <div>
-                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Keywords (kommagetrennt)</label>
-                          <input value={c.keywords || ""} onChange={(e) => setSeoBaseConfigDraft((d) => d.map((x, xi) => (xi === i ? { ...x, keywords: e.target.value } : x)))} className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#C8102E] mt-1" />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                  {seoBaseConfigDraft.length > 0 && <button onClick={() => { const updated = { ...(configuratorData || DEFAULT_CONFIGURATOR_DATA), baseConfigurations: seoBaseConfigDraft }; setLocalConfig(updated); onUpdateConfiguratorData?.(updated); setSeoSavedMsg("Basiskonfig-SEO gespeichert."); }} className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm font-bold cursor-pointer transition-all">Basiskonfig-SEO speichern</button>}
                 </div>
               )}
 
@@ -4579,7 +4514,8 @@ export default function AdminPanel({
             </div>
           )}
 
-          {/* TAB 6: PC-KONFIGURATOR PFLEGEN */}
+
+          {/* TAB: PC-DIENSTLEISTUNGEN (Service-Optionen für die PC-Seite) */}
           {activeTab === "configurator" && (
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
               
@@ -4587,445 +4523,25 @@ export default function AdminPanel({
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
                 <div className="flex items-center gap-2">
                   <Cpu className="w-5 h-5 text-cyan-400" />
-                  <h2 className="text-xl font-extrabold text-white">PC- & Workstation-Konfigurator verwalten</h2>
+                  <h2 className="text-xl font-extrabold text-white">PC-Dienstleistungen verwalten</h2>
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
-                  Verwalten Sie die vordefinierten Basiskonfigurationen (Komplettsysteme) sowie die optionalen Zusätze (Netzwerkkarte, Service &amp; Montage). Jede Basiskonfiguration ist ein garantiert kompatibles System.
+                  Diese Leistungen erscheinen auf der PC-Hardware-Seite im Abschnitt „Einrichtung und Service dazubuchen“. Preis 0 wird als „inklusive“ angezeigt. Leere Liste = Abschnitt wird ausgeblendet.
                 </p>
-              </div>
-
-              {/* Banner Image Customization Card - Netzwerke */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Globe className="w-4 h-4 text-cyan-400" />
-                    <span>Netzwerke Kategorie-Hero Hintergrundbild verwalten & hochladen</span>
-                  </h3>
-                  <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    Live-Admin & Upload
-                  </span>
-                </div>
-                <p className="text-xs text-slate-400">
-                  Geben Sie eine Bild-URL ein oder laden Sie ein eigenes Bild (PNG, JPG) direkt von Ihrem Gerät hoch. Das Bild wird sofort im Frontend als Hintergrund übernommen.
-                </p>
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={localConfig.netzwerkeBannerImage || ""}
-                      onChange={(e) => handleUpdateNetzwerkeBannerImage(e.target.value)}
-                      placeholder="https://images.unsplash.com/... oder Bild-URL"
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                    />
-                    <label className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border border-slate-700 shadow-sm">
-                      <Upload className="w-4 h-4 text-cyan-400" />
-                      <span>Bild von Gerät hochladen</span>
-                      <input 
-                        type="file" 
-                        accept="image/*" 
-                        onChange={handleUploadNetzwerkeBanner} 
-                        className="hidden" 
-                      />
-                    </label>
-                  </div>
-                  {localConfig.netzwerkeBannerImage && (
-                    <div className="flex items-center justify-between bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 shrink-0">
-                          <img 
-                            src={localConfig.netzwerkeBannerImage} 
-                            alt="Aktives Banner" 
-                            className="w-full h-full object-cover"
-                            referrerPolicy="no-referrer"
-                          />
-                        </div>
-                        <div>
-                          <span className="text-xs font-bold text-white block">Aktives Banner-Hintergrundbild</span>
-                          <span className="text-[10px] text-emerald-400 font-mono">Eingebunden & live im Frontend</span>
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => alert("Hintergrundbild erfolgreich gespeichert und aktualisiert!")}
-                        className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-lg text-xs font-extrabold transition-all cursor-pointer shadow-md"
-                      >
-                        Übernehmen
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Banner Image Customization Card - Hotspot */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Globe className="w-4 h-4 text-cyan-400" />
-                    <span>Hotspot-Lösungen Kategorie-Hero Hintergrundbild</span>
-                  </h3>
-                  <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    Live-Admin & Upload
-                  </span>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={localConfig.hotspotBannerImage || ""}
-                      onChange={(e) => handleUpdateHotspotBannerImage(e.target.value)}
-                      placeholder="Bild-URL eingeben..."
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                    />
-                    <label className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border border-slate-700 shadow-sm">
-                      <Upload className="w-4 h-4 text-cyan-400" />
-                      <span>Hochladen</span>
-                      <input type="file" accept="image/*" onChange={handleUploadHotspotBanner} className="hidden" />
-                    </label>
-                  </div>
-                  {localConfig.hotspotBannerImage && (
-                    <div className="flex items-center justify-between bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 shrink-0">
-                        <img src={localConfig.hotspotBannerImage} alt="Hotspot Banner" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                      </div>
-                      <button onClick={() => alert("Gespeichert!")} className="px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg text-xs font-extrabold">Übernehmen</button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Banner Image Customization Card - NAS */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Server className="w-4 h-4 text-cyan-400" />
-                    <span>NAS-Systeme Kategorie-Hero Hintergrundbild</span>
-                  </h3>
-                  <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    Live-Admin & Upload
-                  </span>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={localConfig.nasBannerImage || ""}
-                      onChange={(e) => handleUpdateNasBannerImage(e.target.value)}
-                      placeholder="Bild-URL eingeben..."
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                    />
-                    <label className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border border-slate-700 shadow-sm">
-                      <Upload className="w-4 h-4 text-cyan-400" />
-                      <span>Hochladen</span>
-                      <input type="file" accept="image/*" onChange={handleUploadNasBanner} className="hidden" />
-                    </label>
-                  </div>
-                  {localConfig.nasBannerImage && (
-                    <div className="flex items-center justify-between bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 shrink-0">
-                        <img src={localConfig.nasBannerImage} alt="NAS Banner" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                      </div>
-                      <button onClick={() => alert("Gespeichert!")} className="px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg text-xs font-extrabold">Übernehmen</button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Banner Image Customization Card - IP-Kameras */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Globe className="w-4 h-4 text-cyan-400" />
-                    <span>IP-Kameras Kategorie-Hero Hintergrundbild</span>
-                  </h3>
-                  <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    Live-Admin & Upload
-                  </span>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={localConfig.camerasBannerImage || ""}
-                      onChange={(e) => handleUpdateCamerasBannerImage(e.target.value)}
-                      placeholder="Bild-URL eingeben..."
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                    />
-                    <label className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border border-slate-700 shadow-sm">
-                      <Upload className="w-4 h-4 text-cyan-400" />
-                      <span>Hochladen</span>
-                      <input type="file" accept="image/*" onChange={handleUploadCamerasBanner} className="hidden" />
-                    </label>
-                  </div>
-                  {localConfig.camerasBannerImage && (
-                    <div className="flex items-center justify-between bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 shrink-0">
-                        <img src={localConfig.camerasBannerImage} alt="Cameras Banner" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                      </div>
-                      <button onClick={() => alert("Gespeichert!")} className="px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg text-xs font-extrabold">Übernehmen</button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Banner Image Customization Card - PC-Hardware */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Cpu className="w-4 h-4 text-cyan-400" />
-                    <span>PC-Hardware Kategorie-Hero Hintergrundbild</span>
-                  </h3>
-                  <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    Live-Admin & Upload
-                  </span>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={localConfig.hardwareBannerImage || ""}
-                      onChange={(e) => handleUpdateHardwareBannerImage(e.target.value)}
-                      placeholder="Bild-URL eingeben..."
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                    />
-                    <label className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border border-slate-700 shadow-sm">
-                      <Upload className="w-4 h-4 text-cyan-400" />
-                      <span>Hochladen</span>
-                      <input type="file" accept="image/*" onChange={handleUploadHardwareBanner} className="hidden" />
-                    </label>
-                  </div>
-                  {localConfig.hardwareBannerImage && (
-                    <div className="flex items-center justify-between bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 shrink-0">
-                        <img src={localConfig.hardwareBannerImage} alt="Hardware Banner" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                      </div>
-                      <button onClick={() => alert("Gespeichert!")} className="px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg text-xs font-extrabold">Übernehmen</button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Banner Image Customization Card - Smart-Home */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-cyan-400" />
-                    <span>Smart-Home Kategorie-Hero Hintergrundbild</span>
-                  </h3>
-                  <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    Live-Admin & Upload
-                  </span>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={localConfig.smartHomeBannerImage || ""}
-                      onChange={(e) => handleUpdateSmartHomeBannerImage(e.target.value)}
-                      placeholder="Bild-URL eingeben..."
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                    />
-                    <label className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border border-slate-700 shadow-sm">
-                      <Upload className="w-4 h-4 text-cyan-400" />
-                      <span>Hochladen</span>
-                      <input type="file" accept="image/*" onChange={handleUploadSmartHomeBanner} className="hidden" />
-                    </label>
-                  </div>
-                  {localConfig.smartHomeBannerImage && (
-                    <div className="flex items-center justify-between bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 shrink-0">
-                        <img src={localConfig.smartHomeBannerImage} alt="Smart Home Banner" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                      </div>
-                      <button onClick={() => alert("Gespeichert!")} className="px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg text-xs font-extrabold">Übernehmen</button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Banner Video Customization Card - Smart-Home MP4 */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Video className="w-4 h-4 text-cyan-400" />
-                    <span>Smart-Home Kategorie-Hero Hintergrundvideo (MP4)</span>
-                  </h3>
-                  <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    YouTube / MP4
-                  </span>
-                </div>
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={localConfig.smartHomeBannerVideo || ""}
-                      onChange={(e) => handleUpdateSmartHomeBannerVideo(e.target.value)}
-                      placeholder="YouTube-URL oder MP4 Video-URL eingeben..."
-                      className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                    />
-                    <label className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border border-slate-700 shadow-sm">
-                      <Upload className="w-4 h-4 text-cyan-400" />
-                      <span>Video Hochladen</span>
-                      <input type="file" accept="video/mp4,video/webm" onChange={handleUploadSmartHomeVideo} className="hidden" />
-                    </label>
-                  </div>
-                  {localConfig.smartHomeBannerVideo && (
-                    <div className="flex items-center justify-between bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                      <div className="w-20 h-12 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 shrink-0 relative">
-                        <VideoBackground src={localConfig.smartHomeBannerVideo} className="w-full h-full object-cover" />
-                      </div>
-                      <button onClick={() => alert("Video erfolgreich übernommen!")} className="px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg text-xs font-extrabold">Übernehmen</button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* === BASISKONFIGURATIONEN (Komplettsysteme) === */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-cyan-400" />
-                      Basiskonfigurationen ({(localConfig.baseConfigurations || []).length})
-                    </h3>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Komplettsysteme, aus denen der Kunde eines auswählt. Jede besteht aus CPU, Mainboard, RAM, SSD, Gehäuse (+ optional GPU).</p>
-                  </div>
-                  <button
-                    onClick={() => { resetBaseConfigForm(); setIsAddingBaseConfig(true); }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/30 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>Neue Basiskonfiguration</span>
-                  </button>
-                </div>
-
-                {(isAddingBaseConfig || editingBaseConfig) && (
-                  <form onSubmit={handleSaveBaseConfig} className="bg-slate-900 border border-cyan-500/40 rounded-2xl p-5 space-y-4 animate-fadeIn">
-                    <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                      <h4 className="text-sm font-extrabold text-white flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-cyan-400" />
-                        {editingBaseConfig ? "Basiskonfiguration bearbeiten" : "Neue Basiskonfiguration"}
-                      </h4>
-                      <button type="button" onClick={resetBaseConfigForm} className="text-slate-500 hover:text-white p-1"><X className="w-4 h-4" /></button>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Name des Systems *</label>
-                        <input type="text" required value={bcName} onChange={(e) => setBcName(e.target.value)} placeholder="z.B. Business Pro Workstation" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Gesamtpreis in Euro (€) *</label>
-                        <input type="number" required min="0" value={bcPrice} onChange={(e) => setBcPrice(Number(e.target.value))} className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Prozessor (CPU) *</label>
-                        <input type="text" required value={bcCpu} onChange={(e) => setBcCpu(e.target.value)} placeholder="z.B. AMD Ryzen 9 7950X" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Mainboard *</label>
-                        <input type="text" required value={bcMainboard} onChange={(e) => setBcMainboard(e.target.value)} placeholder="z.B. AMD X670E ATX" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Arbeitsspeicher (RAM) *</label>
-                        <input type="text" required value={bcRam} onChange={(e) => setBcRam(e.target.value)} placeholder="z.B. 64GB DDR5-5600" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Speicher (SSD) *</label>
-                        <input type="text" required value={bcSsd} onChange={(e) => setBcSsd(e.target.value)} placeholder="z.B. 2TB NVMe PCIe 5.0" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Gehäuse *</label>
-                        <input type="text" required value={bcChassis} onChange={(e) => setBcChassis(e.target.value)} placeholder="z.B. Silent Tower Workstation" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-400 mb-1">Grafikkarte (GPU) — optional</label>
-                        <input type="text" value={bcGpu} onChange={(e) => setBcGpu(e.target.value)} placeholder="z.B. NVIDIA RTX 4070 Super / leer lassen" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-400 mb-1">Kurzbeschreibung — optional</label>
-                      <input type="text" value={bcDescription} onChange={(e) => setBcDescription(e.target.value)} placeholder="z.B. Leistungsstarke Workstation für CAD & Videobearbeitung" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-400 mb-1 flex items-center gap-1.5">
-                        Artikelnummer <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">nur intern</span>
-                      </label>
-                      <input type="text" value={bcArticleNumber} onChange={(e) => setBcArticleNumber(e.target.value)} placeholder="z.B. PC-WS-2024-001 (nicht auf der Website sichtbar)" className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500" />
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-                      <label className="flex items-center gap-2 text-xs font-bold text-slate-300 cursor-pointer">
-                        <input type="checkbox" checked={bcRecommended} onChange={(e) => setBcRecommended(e.target.checked)} className="w-4 h-4 rounded text-cyan-500 focus:ring-0 bg-slate-950 border-slate-800" />
-                        <span>Als &quot;Empfohlen&quot; kennzeichnen (Badge &amp; Vorauswahl)</span>
-                      </label>
-                      <div className="flex items-center gap-2">
-                        <button type="button" onClick={resetBaseConfigForm} className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-all cursor-pointer">Abbrechen</button>
-                        <button type="submit" className="px-4 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 rounded-xl text-xs font-extrabold transition-all shadow-md shadow-cyan-500/20 cursor-pointer">{editingBaseConfig ? "Speichern" : "Hinzufügen"}</button>
-                      </div>
-                    </div>
-                  </form>
-                )}
-
-                {(localConfig.baseConfigurations || []).length === 0 ? (
-                  <div className="bg-rose-500/5 border border-rose-500/20 rounded-2xl p-4 text-xs text-rose-300 flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                    <span>Es sind noch keine Basiskonfigurationen hinterlegt — im Konfigurator erscheint aktuell nur &quot;Angebot anfordern&quot;. Legen Sie oben Ihre Systeme an.</span>
-                  </div>
-                ) : (
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto shadow-xl">
-                    <table className="w-full text-left text-xs text-slate-300 min-w-[720px]">
-                      <thead className="bg-slate-950 text-slate-400 font-bold uppercase tracking-wider text-[10px] border-b border-slate-800">
-                        <tr>
-                          <th className="py-3 px-4">System</th>
-                          <th className="py-3 px-4">CPU / Mainboard</th>
-                          <th className="py-3 px-4">RAM / SSD</th>
-                          <th className="py-3 px-4">Gehäuse / GPU</th>
-                          <th className="py-3 px-4 text-right">Preis (€)</th>
-                          <th className="py-3 px-4 text-right">Aktionen</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-800/60 font-medium">
-                        {(localConfig.baseConfigurations || []).map((cfg) => (
-                          <tr key={cfg.id} className="hover:bg-slate-800/40 transition-colors align-top">
-                            <td className="py-3 px-4 font-bold text-white">
-                              <div className="flex items-center gap-2">
-                                <span>{cfg.name}</span>
-                                {cfg.recommended && (<span className="bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-[9px] px-1.5 py-0.2 rounded font-extrabold uppercase">Empfohlen</span>)}
-                              </div>
-                              {cfg.articleNumber && <div className="text-[10px] font-mono text-amber-400/90 font-normal mt-0.5">Art.-Nr.: {cfg.articleNumber}</div>}
-                              {cfg.description && <div className="text-[10px] text-slate-500 font-normal mt-0.5 max-w-[220px]">{cfg.description}</div>}
-                            </td>
-                            <td className="py-3 px-4 text-slate-400">{cfg.cpu}<br /><span className="text-slate-500">{cfg.mainboard}</span></td>
-                            <td className="py-3 px-4 text-slate-400">{cfg.ram}<br /><span className="text-slate-500">{cfg.ssd}</span></td>
-                            <td className="py-3 px-4 text-slate-400">{cfg.chassis}<br /><span className="text-slate-500">{cfg.gpu || "—"}</span></td>
-                            <td className="py-3 px-4 text-right font-mono font-bold text-cyan-400">{cfg.price.toLocaleString("de-DE")} €</td>
-                            <td className="py-3 px-4 text-right">
-                              <div className="flex items-center justify-end gap-1">
-                                <button onClick={() => startEditBaseConfig(cfg)} className="p-1.5 text-slate-400 hover:text-cyan-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer" title="Bearbeiten"><Edit2 className="w-3.5 h-3.5" /></button>
-                                <button onClick={() => handleDeleteBaseConfig(cfg.id)} className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer" title="Löschen"><Trash2 className="w-3.5 h-3.5" /></button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
               </div>
 
               {/* === ZUSATZOPTIONEN (Netzwerk & Service) === */}
               <div>
                 <h3 className="text-sm font-extrabold text-white flex items-center gap-2 mb-1">
                   <Sliders className="w-4 h-4 text-cyan-400" />
-                  Zusatzoptionen
+                  Service-Leistungen
                 </h3>
-                <p className="text-[11px] text-slate-400 mb-3">Optionale Extras, die der Kunde zusätzlich zur Basiskonfiguration wählen kann. Leere Kategorie = wird im Konfigurator ausgeblendet.</p>
+                <p className="text-[11px] text-slate-400 mb-3">Optionale Leistungen zu jedem Fertig-PC.</p>
               </div>
 
               {/* Sub-Category Navigation Tabs */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800 scrollbar-none">
                 {[
-                  { key: "networkOptions", label: "Netzwerkkarte", count: (localConfig.networkOptions || []).length, icon: Globe },
                   { key: "serviceOptions", label: "Service & Montage", count: (localConfig.serviceOptions || []).length, icon: Settings },
                 ].map((tab) => {
                   const Icon = tab.icon;
@@ -5445,12 +4961,11 @@ export default function AdminPanel({
           )}
 
           {/* TAB: STARTSEITE (SEO) */}
-          {activeTab === "homeseo" && (
+          {activeTab === "seo" && seoSection === "home" && (
             <div className="space-y-6 animate-fadeIn pb-12 max-w-2xl">
               <div>
-                <h3 className="text-lg font-black text-white">Startseiten/Kategorie SEO</h3>
-                <p className="text-xs text-slate-400 mt-1">Hier: Titel, Meta-Beschreibung und die (für Besucher unsichtbare) SEO-Überschrift der <strong className="text-slate-200">Startseite</strong>. Diese Werte haben Vorrang vor dem SEO-Manager.</p>
-                <p className="text-xs text-amber-400/90 mt-2">➜ Kategorie-SEO (Titel, Meta, H1, Untertitel, Kachel-Texte) bearbeitest du pro Kategorie im Tab „Kategorien" → Kategorie bearbeiten → Block „SEO & Seiteninhalt der Kategorieseite".</p>
+                <h3 className="text-lg font-black text-white">Startseite</h3>
+                <p className="text-xs text-slate-400 mt-1">Titel und Meta-Beschreibung der Startseite für Google. Die Überschrift (H1) erscheint groß im Kopfbereich der Startseite – leer lassen für den Standardtext „Kameras, WLAN und Smart Home – geplant, montiert und betreut aus Reichraming.“</p>
               </div>
               <div>
                 <label className="block text-xs font-bold text-slate-300 mb-1">SEO-Titel</label>
@@ -5498,7 +5013,7 @@ export default function AdminPanel({
           )}
 
           {/* TAB: CATEGORIES */}
-          {activeTab === "categories" && (
+          {activeTab === "seo" && seoSection === "categories" && (
             <div className="space-y-6 animate-fadeIn pb-12">
               
               {/* Header Toolbar */}
@@ -5507,11 +5022,11 @@ export default function AdminPanel({
                   <div className="flex items-center gap-2">
                     <Grid className="w-5 h-5 text-cyan-400" />
                     <h3 className="text-lg font-extrabold text-white font-display">
-                      Startseiten-Kategorien verwalten
+                      Kategorien: SEO &amp; technische Daten
                     </h3>
                   </div>
                   <p className="text-xs text-slate-400 mt-1">
-                    Bearbeiten Sie die Titel, Untertitel, Beschreibungen und Vorschaubilder der Startseiten-Kategorien.
+                    SEO-Titel, Meta-Beschreibung und Keywords je Kategorieseite sowie die Bezeichnungen der technischen Daten auf den Produktseiten.
                   </p>
                 </div>
 
@@ -5552,66 +5067,11 @@ export default function AdminPanel({
                           className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">Kachel: Tagline / Badge</label>
-                        <input
-                          type="text"
-                          value={catTagline}
-                          onChange={(e) => setCatTagline(e.target.value)}
-                          placeholder="z.B. Performance & Server-Hardware"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">Icon-Typ</label>
-                        <select
-                          value={catIconName}
-                          onChange={(e) => setCatIconName(e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
-                        >
-                          <option value="Shield">Schild (Shield)</option>
-                          <option value="Eye">Auge (Eye)</option>
-                          <option value="RotateCw">Drehung (RotateCw)</option>
-                          <option value="Cpu">Prozessor (Cpu)</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">Vorschaubild (Bild-URL oder Upload)</label>
-                        <div className="flex gap-2">
-                          <input
-                            type="text"
-                            value={catImage}
-                            onChange={(e) => setCatImage(e.target.value)}
-                            placeholder="https://..."
-                            className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E] font-mono"
-                          />
-                          <label className="px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1 shrink-0">
-                            <Upload className="w-3.5 h-3.5 text-cyan-400" />
-                            <span>Bild</span>
-                            <input type="file" accept="image/*" onChange={handleUploadCategoryImg} className="hidden" />
-                          </label>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Kachel: Kurzbeschreibung *</label>
-                      <textarea
-                        required
-                        rows={2}
-                        value={catDesc}
-                        onChange={(e) => setCatDesc(e.target.value)}
-                        placeholder="Kurzer Text auf der Kategorie-Kachel (Startseite)…"
-                        className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
-                      />
                     </div>
 
                     {/* SEO & Seiteninhalt der Kategorieseite */}
                     <div className="border-t border-slate-800 pt-4 mt-1 space-y-4">
-                      <p className="text-[11px] font-bold text-[#C8102E] uppercase tracking-wider">SEO & Seiteninhalt der Kategorieseite</p>
+                      <p className="text-[11px] font-bold text-[#C8102E] uppercase tracking-wider">SEO der Kategorieseite (Google & Browser-Tab)</p>
                       <div>
                         <label className="block text-xs font-bold text-slate-300 mb-1">SEO-Titel</label>
                         <input
@@ -5641,26 +5101,6 @@ export default function AdminPanel({
                           value={catKeywords}
                           onChange={(e) => setCatKeywords(e.target.value)}
                           placeholder="z.B. ip kamera, überwachungskamera, videoüberwachung"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">Überschrift (H1)</label>
-                        <input
-                          type="text"
-                          value={catH1}
-                          onChange={(e) => setCatH1(e.target.value)}
-                          placeholder="Sichtbare Hauptüberschrift auf der Kategorieseite"
-                          className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">Untertitel unter der H1</label>
-                        <textarea
-                          rows={2}
-                          value={catSubtitle}
-                          onChange={(e) => setCatSubtitle(e.target.value)}
-                          placeholder="Einleitender Text direkt unter der Überschrift"
                           className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8102E]"
                         />
                       </div>
@@ -5710,9 +5150,9 @@ export default function AdminPanel({
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="border-b border-slate-800 text-[11px] font-mono text-slate-400 uppercase bg-slate-900/50">
-                        <th className="py-3.5 px-6">Bild & Name</th>
-                        <th className="py-3.5 px-6">Tagline / Badge</th>
-                        <th className="py-3.5 px-6">Beschreibung</th>
+                        <th className="py-3.5 px-6">Kategorie</th>
+                        <th className="py-3.5 px-6">SEO-Titel</th>
+                        <th className="py-3.5 px-6">Meta-Beschreibung</th>
                         <th className="py-3.5 px-6 text-right">Aktionen</th>
                       </tr>
                     </thead>
@@ -5720,21 +5160,16 @@ export default function AdminPanel({
                       {categories.map((c) => (
                         <tr key={c.id} className="hover:bg-slate-900/40 transition-colors">
                           <td className="py-4 px-6 flex items-center gap-3">
-                            <div className="w-12 h-10 rounded-lg overflow-hidden bg-slate-900 border border-slate-800 shrink-0">
-                              <img src={c.image} alt={c.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                            </div>
                             <div>
                               <span className="font-bold text-white block">{c.name}</span>
                               <span className="text-[10px] text-slate-500 font-mono">ID: {c.id}</span>
                             </div>
                           </td>
                           <td className="py-4 px-6">
-                            <span className="bg-blue-950 text-blue-400 border border-blue-950 px-2.5 py-1 rounded-full text-[10px] font-bold font-mono">
-                              {c.tagline}
-                            </span>
+                            <span className={c.seoTitle ? "text-slate-200" : "text-amber-400"}>{c.seoTitle || "– fehlt –"}</span>
                           </td>
                           <td className="py-4 px-6 text-slate-400 max-w-xs truncate">
-                            {c.description}
+                            {c.metaDescription || <span className="text-amber-400">– fehlt –</span>}
                           </td>
                           <td className="py-4 px-6 text-right">
                             <div className="flex items-center justify-end gap-2">
