@@ -13,15 +13,15 @@ initializeApp();
 const SMTP_PASSWORD = defineSecret("SMTP_PASSWORD");
 const MAIL_FROM = defineString("MAIL_FROM", { default: "support@it-market.at" });
 const MAIL_TO = defineString("MAIL_TO", { default: "support@it-market.at" });
-const SMTP_HOST = defineString("SMTP_HOST", { default: "smtp-relay.brevo.com" });
-const SMTP_PORT = defineString("SMTP_PORT", { default: "587" });
-// Anmeldename beim Mailserver (Brevo: SMTP-Login wie „xxxx@smtp-brevo.com“). Leer = MAIL_FROM.
+const SMTP_HOST = defineString("SMTP_HOST", { default: "smtp.exg7.exghost.com" });
+const SMTP_PORT = defineString("SMTP_PORT", { default: "465" });
+// Anmeldename beim Mailserver, falls abweichend vom Absender (z. B. Brevo-SMTP-Login). Leer = MAIL_FROM.
 const SMTP_USER = defineString("SMTP_USER", { default: "" });
 
 // Die Datenbank heißt bei diesem Projekt "default" (ohne Klammern).
 const DATABASE = "default";
 // Muss zum Standort der Firestore-Datenbank passen (functions/.env).
-const REGION = process.env.FUNCTION_REGION || "europe-west3";
+const REGION = process.env.APP_REGION || "europe-west3"; // FUNCTION_REGION ist von Firebase reserviert
 const OPTS = { database: DATABASE, region: REGION, secrets: [SMTP_PASSWORD], retry: false, memory: "256MiB", maxInstances: 3 };
 
 const fmtDate = (iso) => {
