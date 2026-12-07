@@ -1,12 +1,12 @@
 // Firebase Cloud Functions für it-market.at
 // Schickt bei jeder neuen Anfrage (Warenkorb, Rückruf, Kontaktformular, Erstberatung)
 // eine gestaltete Benachrichtigungs-E-Mail über das eigene Postfach.
-import { onDocumentCreated } from "firebase-functions/v2/firestore";
+import { onDocumentCreated, onDocumentUpdated } from "firebase-functions/v2/firestore";
 import { defineSecret, defineString } from "firebase-functions/params";
 import { logger } from "firebase-functions";
 import { initializeApp } from "firebase-admin/app";
 import nodemailer from "nodemailer";
-import { renderMail, renderText, euro, customerConfirmation } from "./mailTemplate.js";
+import { renderMail, renderText, euro, customerConfirmation, newsletterDoiMail, newsletterWelcomeMail, newsletterOwnerMail } from "./mailTemplate.js";
 
 initializeApp();
 
@@ -78,18 +78,24 @@ export function callbackMail(d) {
     subject: `[IT-MARKET] Rückruf – ${base.name}${base.phone ? " · " + base.phone : ""}` };
 }
 
-async function send(mail, ref) {
+const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || ""));
+function transporter() {
   const port = Number(SMTP_PORT.value()) || 587;
-  const transport = nodemailer.createTransport({
+  return nodemailer.createTransport({
     host: SMTP_HOST.value(), port,
     secure: port === 465, // 465 = SSL, 587 = STARTTLS
     requireTLS: port !== 465,
     auth: { user: SMTP_USER.value() || MAIL_FROM.value(), pass: SMTP_PASSWORD.value() },
   });
-  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.email || "");
+}
+const ownerTo = () => MAIL_TO.value().split(",").map((s) => s.trim()).filter(Boolean);
+
+async function send(mail, ref) {
+  const transport = transporter();
+  const valid = isEmail(mail.email);
   await transport.sendMail({
     from: { name: "IT-MARKET Website", address: MAIL_FROM.value() },
-    to: MAIL_TO.value().split(",").map((s) => s.trim()).filter(Boolean),
+    to: ownerTo(),
     ...(valid ? { replyTo: { name: mail.name || mail.email, address: mail.email } } : {}),
     subject: mail.subject,
     html: renderMail(mail),
@@ -126,4 +132,46 @@ export const mailOnInquiry = onDocumentCreated({ ...OPTS, document: "inquiries/{
 export const mailOnCallback = onDocumentCreated({ ...OPTS, document: "callbacks/{id}" }, async (event) => {
   if (!event.data) return;
   await send(callbackMail(event.data.data()), event.data.ref);
+});
+
+// ---------------- Newsletter (Double-Opt-In) ----------------
+
+/** Neue Anmeldung: Bestätigungslink an den Interessenten. */
+export const mailOnNewsletterSignup = onDocumentCreated({ ...OPTS, document: "newsletter_subscribers/{id}" }, async (event) => {
+  if (!event.data) return;
+  const d = event.data.data();
+  if (d.status !== "pending" || !isEmail(d.email) || !d.token) return;
+  const m = newsletterDoiMail({ email: clip(d.email, 200), token: clip(d.token, 100), date: fmtDate(d.createdAt) });
+  await transporter().sendMail({
+    from: { name: "IT-MARKET · IT-Service Rettenegger", address: MAIL_FROM.value() },
+    to: m.email,
+    replyTo: ownerTo()[0],
+    subject: m.subject, html: renderMail(m), text: renderText(m),
+  });
+  await event.data.ref.update({ doiSentAt: new Date().toISOString() }).catch(() => {});
+  logger.info("Newsletter-Bestätigungslink gesendet");
+});
+
+/** Bestätigt: Info an den Betrieb und Willkommens-E-Mail an den Abonnenten. */
+export const mailOnNewsletterConfirm = onDocumentUpdated({ ...OPTS, document: "newsletter_subscribers/{id}" }, async (event) => {
+  const before = event.data?.before?.data() || {};
+  const after = event.data?.after?.data() || {};
+  if (before.status === "confirmed" || after.status !== "confirmed" || !isEmail(after.email)) return;
+  const date = fmtDate(after.confirmedAt);
+  const transport = transporter();
+  const owner = newsletterOwnerMail({ email: clip(after.email, 200), source: clip(after.source, 100), createdAt: after.createdAt ? fmtDate(after.createdAt) : "", date });
+  await transport.sendMail({
+    from: { name: "IT-MARKET Website", address: MAIL_FROM.value() }, to: ownerTo(),
+    subject: owner.subject, html: renderMail(owner), text: renderText(owner),
+  });
+  try {
+    const w = newsletterWelcomeMail({ email: clip(after.email, 200), date });
+    await transport.sendMail({
+      from: { name: "IT-MARKET · IT-Service Rettenegger", address: MAIL_FROM.value() }, to: w.email, replyTo: ownerTo()[0],
+      subject: w.subject, html: renderMail(w), text: renderText(w),
+    });
+  } catch (e) {
+    logger.error("Willkommens-E-Mail fehlgeschlagen", { error: String(e) });
+  }
+  logger.info("Newsletter-Bestätigung verarbeitet");
 });

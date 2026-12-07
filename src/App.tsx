@@ -195,7 +195,7 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
     smarthome: "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/store-aisle-detection.mp4"
   });
 
-  const [doiConfirmedInfo, setDoiConfirmedInfo] = useState<{ email: string; message: string } | null>(null);
+  const [doiConfirmedInfo, setDoiConfirmedInfo] = useState<{ email: string; message: string; success: boolean } | null>(null);
   // true, sobald die Shop-Daten erstmals aus der Cloud geladen sind (verhindert kurzes Aufblitzen der Standard-/Unsplash-Bilder)
   const [cloudLoaded, setCloudLoaded] = useState(false);
   // true erst, wenn ECHTE Firestore-Daten geladen wurden (nicht aus leerem Offline-Cache).
@@ -216,7 +216,8 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
         .then((res) => {
           setDoiConfirmedInfo({
             email: res.email,
-            message: res.message
+            message: res.message,
+            success: res.success
           });
           const cleanUrl = window.location.pathname + window.location.hash;
           window.history.replaceState({}, document.title, cleanUrl);
@@ -1050,34 +1051,24 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
 
       {/* Double Opt-In Confirmation Modal */}
       {doiConfirmedInfo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-          <div className="bg-slate-900 border border-emerald-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-4">
-            <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-8 h-8 text-emerald-400 animate-bounce" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 animate-fadeIn" role="dialog" aria-modal="true" aria-labelledby="doi-title">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-4">
+            <div className={`w-14 h-14 rounded-full flex items-center justify-center mx-auto ${doiConfirmedInfo.success ? "bg-emerald-50 text-emerald-600" : "bg-red-50 text-[#ab0310]"}`}>
+              <CheckCircle2 className="w-7 h-7" />
             </div>
-            
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold rounded-full">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Double Opt-In Erfolgreich</span>
-            </div>
-
-            <h3 className="text-xl sm:text-2xl font-black text-white font-display">
-              E-Mail-Adresse verifiziert!
+            <h3 id="doi-title" className="font-display text-2xl font-semibold text-[#111216]">
+              {doiConfirmedInfo.success ? "Anmeldung bestätigt" : "Link ungültig"}
             </h3>
-
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Ihre E-Mail-Adresse <strong className="text-white font-mono bg-slate-950 px-2 py-0.5 rounded border border-slate-800">{doiConfirmedInfo.email}</strong> wurde im DSGVO-konformen Double-Opt-In-Verfahren verifiziert.
+            <p className="text-[15px] text-slate-600 leading-relaxed">
+              {doiConfirmedInfo.success ? (
+                <>Danke! <strong className="text-[#111216]">{doiConfirmedInfo.email}</strong> ist jetzt für unseren Newsletter eingetragen. Eine Willkommens-E-Mail ist unterwegs.</>
+              ) : doiConfirmedInfo.message}
             </p>
-
-            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-[11px] text-slate-400">
-              Ihre Anmeldung wurde ordnungsgemäß in unserer Firestore-Datenbank aktiviert. Ab sofort erhalten Sie exklusive Angebote und Sicherheits-Tipps.
-            </div>
-
             <button
               onClick={() => setDoiConfirmedInfo(null)}
-              className="w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 cursor-pointer"
+              className="w-full py-3 bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold rounded-[10px] transition-colors cursor-pointer"
             >
-              Verstanden & schließen
+              Schließen
             </button>
           </div>
         </div>

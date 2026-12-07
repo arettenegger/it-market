@@ -2,7 +2,7 @@
 import { writeFileSync } from "node:fs";
 import { renderMail } from "./mailTemplate.js";
 import { inquiryMail, callbackMail } from "./index.js";
-import { customerConfirmation } from "./mailTemplate.js";
+import { customerConfirmation, newsletterDoiMail, newsletterWelcomeMail, newsletterOwnerMail } from "./mailTemplate.js";
 const now = new Date().toISOString();
 const samples = {
   angebot: inquiryMail({ name: "Max Mustermann", email: "max@beispiel.at", phone: "+43 664 1234567", clientType: "privat", notes: "Bitte mit Montage im Raum Steyr.\nAm besten vormittags.", total: 538, createdAt: now,
@@ -13,4 +13,7 @@ const samples = {
 };
 samples["kunde-angebot"] = customerConfirmation(samples.angebot);
 samples["kunde-kontakt"] = customerConfirmation(samples.kontakt);
+samples["newsletter-doi"] = newsletterDoiMail({ email: "max@beispiel.at", token: "doi_1765141234_abc1234", date: "07.12.2026, 22:00 Uhr" });
+samples["newsletter-willkommen"] = newsletterWelcomeMail({ email: "max@beispiel.at", date: "07.12.2026, 22:01 Uhr" });
+samples["newsletter-info"] = newsletterOwnerMail({ email: "max@beispiel.at", source: "Blog Ratgeber Sidebar", createdAt: "07.12.2026, 22:00 Uhr", date: "07.12.2026, 22:01 Uhr" });
 for (const [k, m] of Object.entries(samples)) { writeFileSync(`preview-${k}.html`, renderMail(m)); console.log(k, "→", m.subject); }

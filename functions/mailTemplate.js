@@ -47,7 +47,7 @@ const socialRow = () =>
  * @param {string} m.date
  */
 export function renderMail(m) {
-  const contactRows = [
+  const contactRows = Array.isArray(m.rows) ? m.rows.map(([k, v]) => [esc(k), nl2br(v)]) : [
     ["Name", esc(m.name || "–")],
     ["E-Mail", m.email ? `<a href="mailto:${esc(m.email)}" style="color:${RED_DARK};text-decoration:none">${esc(m.email)}</a>` : "–"],
     ["Telefon", m.phone ? `<a href="${telHref(m.phone)}" style="color:${RED_DARK};text-decoration:none">${esc(m.phone)}</a>` : "–"],
@@ -95,7 +95,7 @@ export function renderMail(m) {
 
   const btn = (href, label, primary) =>
     `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:10px;font:700 14px Arial,Helvetica,sans-serif;text-decoration:none;${primary ? `background:${RED_DARK};color:#ffffff` : `background:#ffffff;color:${INK};border:1px solid #d5d6dc`}">${label}</a>`;
-  const buttons = m.customer ? [
+  const buttons = Array.isArray(m.cta) ? m.cta.map((c) => btn(esc(c.href), esc(c.label), c.primary)).join("") : m.customer ? [
     btn("tel:+43725521100", "Anrufen: +43 7255 211 00", true),
     btn(SITE, "it-market.at", false),
   ].join("") : [
@@ -113,7 +113,7 @@ export function renderMail(m) {
 <title>${esc(m.title)}</title>
 </head>
 <body style="margin:0;padding:0;background:#f1f2f4">
-  <div style="display:none;max-height:0;overflow:hidden">${m.customer ? esc(m.intro) : `${esc(m.title)} von ${esc(m.name)}${m.phone ? " · " + esc(m.phone) : ""}`}</div>
+  <div style="display:none;max-height:0;overflow:hidden">${m.customer || m.subscriber ? esc(m.intro) : `${esc(m.title)} von ${esc(m.name)}${m.phone ? " · " + esc(m.phone) : ""}`}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f2f4">
     <tr><td align="center" style="padding:24px 12px">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border-collapse:separate">
@@ -129,15 +129,16 @@ export function renderMail(m) {
           <h1 style="margin:14px 0 6px;font:700 24px/1.25 Arial,Helvetica,sans-serif;color:${INK}">${esc(m.title)}</h1>
           <p style="margin:0;font:15px/1.5 Arial,Helvetica,sans-serif;color:${MUTED}">${esc(m.intro)}</p>
         </td></tr>
-        <tr><td style="padding:16px 32px 0">${m.customer ? `
+        ${Array.isArray(m.rows) && !m.rows.length ? "" : `<tr><td style="padding:16px 32px 0">${m.customer ? `
           <div style="font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${MUTED};padding:8px 0 4px">Ihre Angaben</div>` : ""}
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${contactRows.map(row).join("")}
           </table>
-        </td></tr>${items}${message}
-        <tr><td style="padding:24px 32px 28px">${buttons}</td></tr>
+        </td></tr>`}${items}${message}
+        <tr><td style="padding:24px 32px ${m.note ? "8px" : "28px"}">${buttons}</td></tr>${m.note ? `
+        <tr><td style="padding:0 32px 28px;font:13px/1.6 Arial,Helvetica,sans-serif;color:${MUTED}">${nl2br(m.note)}</td></tr>` : ""}
         <tr><td style="background:#f6f6f8;padding:20px 32px 6px">${socialRow()}</td></tr>
         <tr><td style="background:#f6f6f8;padding:8px 32px 18px;font:12px/1.6 Arial,Helvetica,sans-serif;color:${MUTED}">
-          ${m.customer ? "Sie erhalten diese E-Mail, weil Sie auf" : "Automatische Benachrichtigung von"} <a href="${SITE}" style="color:${MUTED}">it-market.at</a>${m.customer ? " eine Anfrage gesendet haben. Bei Fragen einfach auf diese E-Mail antworten." : ""}<br>IT-Service Rettenegger · Sulzbachstraße 2 · 4462 Reichraming · +43 7255 211 00 · support@it-market.at
+          ${m.subscriber ? "Sie erhalten diese E-Mail, weil diese Adresse auf" : m.customer ? "Sie erhalten diese E-Mail, weil Sie auf" : "Automatische Benachrichtigung von"} <a href="${SITE}" style="color:${MUTED}">it-market.at</a>${m.subscriber ? " für den Newsletter eingetragen wurde." : m.customer ? " eine Anfrage gesendet haben. Bei Fragen einfach auf diese E-Mail antworten." : ""}<br>IT-Service Rettenegger · Sulzbachstraße 2 · 4462 Reichraming · +43 7255 211 00 · support@it-market.at
         </td></tr>
       </table>
     </td></tr>
@@ -150,10 +151,14 @@ export function renderMail(m) {
 export function renderText(m) {
   const lines = [
     m.title, "".padEnd(m.title.length, "="), m.intro, "",
-    `Name:    ${m.name || "–"}`,
-    `E-Mail:  ${m.email || "–"}`,
-    `Telefon: ${m.phone || "–"}`,
-    ...(m.fields || []).filter(([, v]) => v && String(v).trim()).map(([k, v]) => `${k}: ${v}`),
+    ...(Array.isArray(m.rows) ? m.rows.map(([k, v]) => `${k}: ${v}`) : [
+      `Name:    ${m.name || "–"}`,
+      `E-Mail:  ${m.email || "–"}`,
+      `Telefon: ${m.phone || "–"}`,
+      ...(m.fields || []).filter(([, v]) => v && String(v).trim()).map(([k, v]) => `${k}: ${v}`),
+    ]),
+    ...(Array.isArray(m.cta) ? ["", ...m.cta.map((c) => `${c.label}: ${c.href}`)] : []),
+    ...(m.note ? ["", m.note] : []),
   ];
   if (Array.isArray(m.items) && m.items.length) {
     lines.push("", "Gewünschte Produkte:");
@@ -161,7 +166,7 @@ export function renderText(m) {
     lines.push(`  Gesamt (inkl. MwSt.): ${euro(m.total)}`);
   }
   if (m.message && String(m.message).trim()) lines.push("", "Nachricht:", m.message);
-  lines.push("", m.customer ? "IT-Service Rettenegger · +43 7255 211 00 · support@it-market.at · it-market.at" : `Admin: ${SITE}/?admin=1`, `Eingegangen: ${m.date}`);
+  lines.push("", m.customer || m.subscriber ? "IT-Service Rettenegger · +43 7255 211 00 · support@it-market.at · it-market.at" : `Admin: ${SITE}/?admin=1`, `Eingegangen: ${m.date}`);
   return lines.join("\n");
 }
 
@@ -175,5 +180,51 @@ export function customerConfirmation(m) {
     title: first ? `Vielen Dank, ${first}!` : "Vielen Dank für Ihre Anfrage!",
     intro: "Ihre Anfrage ist bei uns angekommen. Wir melden uns so rasch wie möglich persönlich bei Ihnen – telefonisch oder per E-Mail.",
     subject: "Ihre Anfrage bei IT-MARKET – Eingangsbestätigung",
+  };
+}
+
+/** Newsletter: Bestätigungslink (Double-Opt-In) an den Interessenten. */
+export function newsletterDoiMail({ email, token, date }) {
+  const url = `${SITE}/?confirm_newsletter=${encodeURIComponent(token)}&email=${encodeURIComponent(email)}`;
+  return {
+    subscriber: true,
+    badge: "Newsletter",
+    title: "Bitte bestätigen Sie Ihre Anmeldung",
+    intro: "Danke für Ihr Interesse am IT-MARKET-Newsletter mit Praxistipps zu Videoüberwachung, WLAN, NAS und Smart Home. Bitte bestätigen Sie mit einem Klick, dass Sie ihn erhalten möchten.",
+    rows: [],
+    cta: [{ href: url, label: "Anmeldung bestätigen", primary: true }],
+    note: `Falls der Button nicht funktioniert, öffnen Sie diesen Link:\n${url}\n\nSie haben sich nicht angemeldet? Dann ignorieren Sie diese E-Mail einfach – ohne Bestätigung erhalten Sie keinen Newsletter.`,
+    email, date,
+    subject: "Bitte bestätigen Sie Ihre Newsletter-Anmeldung – IT-MARKET",
+  };
+}
+
+/** Newsletter: Willkommen nach erfolgreicher Bestätigung. */
+export function newsletterWelcomeMail({ email, date }) {
+  return {
+    subscriber: true,
+    badge: "Newsletter",
+    title: "Anmeldung bestätigt – willkommen!",
+    intro: "Ab jetzt bekommen Sie unsere Praxistipps und Neuigkeiten aus Reichraming. Abmelden können Sie sich jederzeit mit einer kurzen Antwort auf eine unserer E-Mails.",
+    rows: [],
+    cta: [
+      { href: `${SITE}/blog/`, label: "Zum Ratgeber", primary: true },
+      { href: "https://www.youtube.com/@BewachtVernetzt", label: "YouTube-Kanal", primary: false },
+    ],
+    email, date,
+    subject: "Willkommen beim IT-MARKET-Newsletter",
+  };
+}
+
+/** Newsletter: Info an den Betrieb, wenn jemand bestätigt hat. */
+export function newsletterOwnerMail({ email, source, createdAt, date }) {
+  return {
+    badge: "Newsletter",
+    title: "Neue Newsletter-Anmeldung",
+    intro: "Die Adresse wurde per Double-Opt-In bestätigt.",
+    rows: [["E-Mail", email], ["Quelle", source || "Website"], ["Angemeldet", createdAt || "–"], ["Bestätigt", date]],
+    cta: [{ href: `${SITE}/?admin=1`, label: "Im Admin öffnen", primary: false }],
+    email, date,
+    subject: `[IT-MARKET] Newsletter bestätigt – ${email}`,
   };
 }

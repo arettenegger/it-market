@@ -11,11 +11,9 @@ export interface NewsletterSubscriber {
   source?: string;
 }
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/mpqvkzkr";
-
 // Step 1: Request Double Opt-In
-// Legt einen "pending"-Abonnenten in Firestore an und stößt die
-// Bestätigungs-E-Mail (via Formspree) an. Kein localStorage.
+// Legt einen "pending"-Abonnenten in Firestore an; die Firebase-Funktion
+// mailOnNewsletterSignup schickt daraufhin den Bestätigungslink. Kein localStorage.
 export async function requestDoubleOptIn(
   email: string,
   source: string = "Website Newsletter"
@@ -35,34 +33,16 @@ export async function requestDoubleOptIn(
     source
   };
 
-  // In Firestore speichern
+  // In Firestore speichern (löst die Bestätigungs-E-Mail aus)
   try {
     await setDoc(doc(db, "newsletter_subscribers", token), subscriber);
   } catch (err) {
     console.warn("Firestore save pending subscriber warning:", err);
+    return { success: false, token, confirmUrl };
   }
 
-  // Formspree-Benachrichtigung (Double-Opt-In-Trigger)
-  try {
-    await fetch(FORMSPREE_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        _subject: `Double Opt-In Anmeldung: ${cleanEmail}`,
-        Formular: "Newsletter Double Opt-In (Schritt 1 - Anforderung)",
-        Email: cleanEmail,
-        Status: "Ausstehend (Pending Double Opt-In)",
-        Bestaetigungs_Link: confirmUrl,
-        Token: token,
-        Hinweis: "Der Kunde hat den Newsletter angefordert. Bitte senden Sie die Bestätigungs-E-Mail oder nutzen Sie die automatische Bestätigung."
-      })
-    });
-  } catch (err) {
-    console.error("Formspree DOI notification error:", err);
-  }
+  // Die Bestätigungs-E-Mail mit dem Link verschickt die Firebase-Funktion
+  // mailOnNewsletterSignup, sobald der Eintrag angelegt ist.
 
   return { success: true, token, confirmUrl };
 }
@@ -85,6 +65,14 @@ export async function confirmDoubleOptIn(
     console.warn("Firestore fetch token error:", err);
   }
 
+  // Nur bekannte Anmeldungen bestätigen (sonst könnte jeder per Link fremde Adressen eintragen)
+  if (!subscriber) {
+    return { success: false, email: providedEmail || "", message: "Dieser Bestätigungslink ist ungültig oder abgelaufen. Bitte melden Sie sich erneut an." };
+  }
+  if (subscriber.status === "confirmed") {
+    return { success: true, email: subscriber.email, message: "Ihre Newsletter-Anmeldung war bereits bestätigt." };
+  }
+
   const confirmedEmail = subscriber?.email || providedEmail || "Abonnent";
   const now = new Date().toISOString();
 
@@ -105,26 +93,7 @@ export async function confirmDoubleOptIn(
     console.warn("Firestore update confirmed subscriber warning:", err);
   }
 
-  // Formspree über erfolgreiche Bestätigung informieren
-  try {
-    await fetch(FORMSPREE_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        _subject: `Double Opt-In ERFOLGREICH BESTÄTIGT: ${confirmedEmail}`,
-        Formular: "Newsletter Double Opt-In (Schritt 2 - Verifiziert)",
-        Email: confirmedEmail,
-        Status: "BESTÄTIGT (Confirmed)",
-        Bestaetigungszeitpunkt: now,
-        Token: token
-      })
-    });
-  } catch (err) {
-    console.error("Formspree confirmation notification error:", err);
-  }
+  // Info an den Betrieb + Willkommens-E-Mail verschickt die Firebase-Funktion mailOnNewsletterConfirm.
 
   return {
     success: true,
