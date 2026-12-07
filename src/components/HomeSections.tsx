@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import {
-  ArrowRight, Camera, Wifi, HardDrive, Home, Radio, Monitor, Plus, Phone, Mail, MapPin, ShoppingBag, CheckCircle2,
+  ArrowRight, Play, Youtube, Camera, Wifi, HardDrive, Home, Radio, Monitor, Plus, Phone, Mail, MapPin, ShoppingBag, CheckCircle2,
 } from "lucide-react";
-import { BlogPost, Category, Product, formatPrice, isBlogPostLive } from "../types";
+import { BlogPost, Category, Product, HomeVideo, formatPrice, isBlogPostLive, youtubeId } from "../types";
 import { CATEGORIES } from "../data";
 import { productSlug, blogSlug } from "../lib/slug";
 
@@ -58,11 +58,14 @@ interface HomeSectionsProps {
   onAddToCart: (product: Product, qty?: number) => void;
   onOpenBlogPage: () => void;
   onOpenArticle?: (post: BlogPost) => void;
+  videos?: HomeVideo[];
 }
 
 export default function HomeSections({
-  categories, products, blogPosts, onSelectCategory, onOpenProduct, onAddToCart, onOpenBlogPage, onOpenArticle,
+  categories, products, blogPosts, onSelectCategory, onOpenProduct, onAddToCart, onOpenBlogPage, onOpenArticle, videos = [],
 }: HomeSectionsProps) {
+  const [playing, setPlaying] = useState<string | null>(null);
+  const vids = videos.map((v) => ({ ...v, id: youtubeId(v.url) })).filter((v) => v.id).slice(0, 3);
   const [answers, setAnswers] = useState<number[]>([]);
   const [form, setForm] = useState({ name: "", contact: "", topic: TOPICS[0], msg: "" });
   const [errors, setErrors] = useState<{ name?: string; contact?: string }>({});
@@ -286,9 +289,59 @@ export default function HomeSections({
         </div>
       </section>
 
+      {/* YouTube: Videos laden erst nach Klick (youtube-nocookie), vorher keine Verbindung zu YouTube */}
+      {vids.length > 0 && (
+        <section id="videos" aria-labelledby="vid-h" className="py-16 sm:py-24 bg-slate-50">
+          <div className={WRAP}>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 id="vid-h" className={H2}>So machen wir das – auf YouTube</h2>
+                <p className={LEAD}>Auf unserem Kanal „bewacht und vernetzt“ zeigen wir, wie wir Kameras, WLAN und NAS einrichten.</p>
+              </div>
+              <a href="https://www.youtube.com/@BewachtVernetzt" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border border-black/15 hover:border-[#5b3df5] rounded-full px-5 py-2.5 font-medium text-[#111216] no-underline">
+                <Youtube className="w-5 h-5 text-[#c8102e]" /> Zum Kanal
+              </a>
+            </div>
+            <div className={`grid grid-cols-1 ${vids.length > 1 ? "md:grid-cols-2" : ""} ${vids.length > 2 ? "lg:grid-cols-3" : ""} gap-5 mt-10`}>
+              {vids.map((v) => (
+                <figure key={v.id} className="bg-white border border-black/[.08] rounded-[20px] overflow-hidden">
+                  <div className="relative aspect-video bg-[#0c0d10]">
+                    {playing === v.id ? (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`}
+                        title={v.title || "YouTube-Video"}
+                        className="absolute inset-0 w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <button type="button" onClick={() => setPlaying(v.id)} className="group absolute inset-0 w-full h-full cursor-pointer" aria-label={`Video abspielen: ${v.title || "YouTube-Video"}`}>
+                        {v.thumb ? (
+                          <img src={v.thumb} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
+                        ) : (
+                          <span className="absolute inset-0" style={{ background: "radial-gradient(45% 60% at 85% 15%, rgba(200,16,46,.55), transparent 70%), radial-gradient(50% 70% at 10% 95%, rgba(91,61,245,.5), transparent 70%), #0c0d10" }} aria-hidden="true" />
+                        )}
+                        <span className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" aria-hidden="true" />
+                        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-16 h-16 rounded-full bg-[#ab0310] group-hover:bg-[#86020c] text-white shadow-lg transition-colors">
+                          <Play className="w-7 h-7 translate-x-0.5" fill="currentColor" />
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                  <figcaption className="p-5">
+                    <h3 className="font-display font-semibold text-lg text-[#111216] leading-snug">{v.title}</h3>
+                    {playing !== v.id && <p className="text-sm text-slate-500 mt-1.5">Mit Klick wird das Video von YouTube geladen. <a href="/datenschutz" className="underline hover:text-[#ab0310]">Datenschutz</a></p>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Ratgeber */}
       {posts.length > 0 && (
-        <section id="ratgeber" aria-labelledby="rat-h" className="py-16 sm:py-24 bg-slate-50">
+        <section id="ratgeber" aria-labelledby="rat-h" className={`py-16 sm:py-24 ${vids.length ? "" : "bg-slate-50"}`}>
           <div className={WRAP}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -316,7 +369,7 @@ export default function HomeSections({
       )}
 
       {/* Häufige Fragen */}
-      <section id="faq" aria-labelledby="faq-h" className="py-16 sm:py-24">
+      <section id="faq" aria-labelledby="faq-h" className={`py-16 sm:py-24 ${vids.length ? "bg-slate-50" : ""}`}>
         <div className={WRAP}>
           <h2 id="faq-h" className={`${H2} text-center`}>Häufige Fragen</h2>
           <div className="max-w-[860px] mx-auto mt-10">
