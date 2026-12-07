@@ -117,12 +117,12 @@ function parsePath(pathname: string): { page: PageKey; categoryId?: string; prod
   }
   return { page: "home" };
 }
-const initialRoute = parsePath(typeof window !== "undefined" ? window.location.pathname : "/");
+const INITIAL_ROUTE = parsePath(typeof window !== "undefined" ? window.location.pathname : "/");
 
 // Seed-Daten aus dem vorgerenderten HTML (<script id="__APP_DATA__">). Damit kann die App
 // Produkte/Kategorien/SEO sofort rendern – auch bevor/ohne dass Firestore lädt (Soft-404-Fix).
 type HomeSeo = { seoTitle?: string; metaDescription?: string; h1?: string };
-const APP_SEED: { products?: Product[]; blogPosts?: BlogPost[]; categories?: Category[]; pageSeo?: Record<string, PageSeo>; heroImages?: Record<string, string>; homeSeo?: HomeSeo } = (() => {
+const CLIENT_SEED: { products?: Product[]; blogPosts?: BlogPost[]; categories?: Category[]; pageSeo?: Record<string, PageSeo>; heroImages?: Record<string, string>; homeSeo?: HomeSeo } = (() => {
   try {
     if (typeof document === "undefined") return {};
     const el = document.getElementById("__APP_DATA__");
@@ -132,7 +132,11 @@ const APP_SEED: { products?: Product[]; blogPosts?: BlogPost[]; categories?: Cat
   }
 })();
 
-export default function App() {
+type AppSeed = typeof CLIENT_SEED;
+// ssrPath/ssrSeed: nur beim Vorrendern im Build (scripts/prerender.mjs) gesetzt.
+export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: AppSeed } = {}) {
+  const initialRoute = ssrPath !== undefined ? parsePath(ssrPath) : INITIAL_ROUTE;
+  const APP_SEED: AppSeed = ssrSeed || CLIENT_SEED;
   const [currentPage, setCurrentPage] = useState<PageKey>(initialRoute.page);
   const [activeCategoryId, setActiveCategoryId] = useState<string>(initialRoute.categoryId || "pc-hardware");
   const [activeProductSlug, setActiveProductSlug] = useState<string>(initialRoute.productSlug || "");

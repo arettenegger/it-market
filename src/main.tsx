@@ -1,5 +1,5 @@
 import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
+import {createRoot, hydrateRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import { registerWebMcpTools, setWebMcpProducts } from './lib/webmcp';
@@ -12,8 +12,16 @@ try {
 } catch { /* kein Seed */ }
 registerWebMcpTools();
 
-createRoot(document.getElementById('root')!).render(
+const rootEl = document.getElementById('root')!;
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+// Vom Build vorgerendertes React-Markup (data-ssr) übernehmen statt neu aufzubauen:
+// kein Flackern, Inhalt bleibt sichtbar, während Seitenteile nachladen.
+if (rootEl.hasAttribute('data-ssr') && rootEl.firstElementChild) {
+  hydrateRoot(rootEl, app, { onRecoverableError: (e) => console.debug('Hydration:', (e as Error)?.message) });
+} else {
+  createRoot(rootEl).render(app);
+}

@@ -101,8 +101,8 @@ export function aggregateDays(
 
 export async function recordPageView(routeKey: string): Promise<void> {
   try {
+    await idleGate; // erst nach dem Seitenaufbau (IP-Abfrage + Firebase)
     if (await shouldSkipTracking()) return; // eigene/Büro-Besuche nicht zählen
-    await idleGate; // Firebase erst laden, wenn die Seite steht
     const [{ db }, { doc, setDoc, increment }] = await Promise.all([
       import("./firebase"),
       import("firebase/firestore"),
