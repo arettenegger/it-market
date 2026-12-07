@@ -131,7 +131,8 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
                   <span>support@it-market.at</span>
                   <button 
                     onClick={handleCopyEmail}
-                    className="p-1.5 hover:bg-slate-100 rounded-lg text-slate-500 hover:text-[#ab0310] transition-colors cursor-pointer"
+                    className="p-2.5 hover:bg-slate-100 rounded-lg text-slate-500 hover:text-[#ab0310] transition-colors cursor-pointer"
+                    aria-label="E-Mail-Adresse kopieren"
                     title="E-Mail kopieren"
                   >
                     {copiedEmail ? <Check className="w-4 h-4 text-[#5b3df5]" /> : <Copy className="w-4 h-4" />}

@@ -11,6 +11,7 @@ interface CallbackModalProps {
 export default function CallbackModal({ isOpen, onClose, initialTopic }: CallbackModalProps) {
   const [formData, setFormData] = useState({
     name: "",
+    email: "",
     phone: "",
     time: "sofort",
     sector: "privat",
@@ -28,7 +29,7 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.name && formData.phone) {
+    if (formData.name.trim() && formData.phone.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       setIsSubmitting(true);
 
       // Send to Formspree
@@ -43,6 +44,8 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
             _subject: `Rückruf / Kontakt-Anfrage: ${formData.name}`,
             Formular: "Rückruf- / Fachberatungs-Formular",
             Name: formData.name,
+            "E-Mail": formData.email,
+            _replyto: formData.email,
             Telefon: formData.phone,
             Bereich: formData.sector === "privat" ? "Privatgrundstück" : "Unternehmen / Gewerbe",
             Rückrufzeit: formData.time === "sofort" ? "Schnellstmöglich" : formData.time === "abend" ? "Heute Abend (17 - 20 Uhr)" : "Morgen Vormittag",
@@ -68,8 +71,9 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
       const newCallback = {
         date: dateStr,
         name: formData.name,
+        email: formData.email,
         phone: formData.phone,
-        topic: `Fachberatung (${formData.sector === "privat" ? "Privat" : "Gewerbe"}, Erreichbarkeit: ${formData.time === "sofort" ? "Sofort" : "Später"})${formData.note ? ` - ${formData.note}` : ""}`,
+        topic: `E-Mail: ${formData.email} · Fachberatung (${formData.sector === "privat" ? "Privat" : "Gewerbe"}, Erreichbarkeit: ${formData.time === "sofort" ? "Sofort" : "Später"})${formData.note ? ` - ${formData.note}` : ""}`,
         status: "Offen"
       };
 
@@ -149,10 +153,11 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 mb-1">Ihr Name</label>
+                <label className="block text-xs font-semibold text-slate-500 mb-1">Ihr Name *</label>
                 <input
                   type="text"
                   required
+                  autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="z.B. Max Mustermann"
@@ -161,13 +166,27 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 mb-1">Telefonnummer (für Rückruf)</label>
+                <label className="block text-xs font-semibold text-slate-500 mb-1">E-Mail-Adresse *</label>
+                <input
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="z.B. max@beispiel.at"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:border-blue-500 focus:bg-white outline-none transition-all"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 mb-1">Telefonnummer *</label>
                 <input
                   type="tel"
                   required
+                  autoComplete="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="z.B. +49 170 1234567"
+                  placeholder="z.B. +43 664 1234567"
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:border-blue-500 focus:bg-white outline-none transition-all"
                 />
               </div>

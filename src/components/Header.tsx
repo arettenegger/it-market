@@ -283,8 +283,8 @@ export default function Header({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-0 md:h-9 flex flex-col md:flex-row md:items-center justify-between gap-1.5 md:gap-4">
             <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Persönlich vor Ort im Bezirk Steyr-Land</span>
             <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
-              <a href="tel:+43725521100" className="flex items-center gap-1.5 hover:text-white"><Phone className="w-3.5 h-3.5" /> +43 7255 211 00</a>
-              <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 hover:text-white"><Mail className="w-3.5 h-3.5" /> support@it-market.at</a>
+              <a href="tel:+43725521100" className="flex items-center gap-1.5 py-1.5 md:py-0 hover:text-white"><Phone className="w-3.5 h-3.5" /> +43 7255 211 00</a>
+              <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 py-1.5 md:py-0 hover:text-white"><Mail className="w-3.5 h-3.5" /> support@it-market.at</a>
               <button onClick={() => setIsAccountOpen(true)} className="hidden md:flex items-center gap-1.5 hover:text-white cursor-pointer"><User className="w-3.5 h-3.5" /> {isLoggedIn ? userName : "Konto"}</button>
               <button onClick={onOpenAdmin} className="hidden md:flex items-center gap-1.5 text-white/50 hover:text-white cursor-pointer" title="Admin-Bereich öffnen"><Settings className="w-3.5 h-3.5" /> Admin</button>
             </span>
@@ -345,7 +345,7 @@ export default function Header({
               {/* Telefon – kleines Icon nur auf Handys (Nummer steht oben im Info-Band) */}
               <a
                 href="tel:+43725521100"
-                className="md:hidden flex items-center text-blue-600 hover:text-blue-700 transition-colors"
+                className="md:hidden w-10 h-10 grid place-items-center rounded-full text-[#ab0310] hover:bg-black/[.04] transition-colors"
                 aria-label="Anrufen: +43 7255 211 00"
                 title="Jetzt anrufen"
               >
