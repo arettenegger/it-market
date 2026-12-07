@@ -28,6 +28,7 @@ const ContactPage = lazy(() => import("./components/ContactPage"));
 const ProductPage = lazy(() => import("./components/ProductPage"));
 import { Product, CartItem, BlogPost, ConfiguratorData, Review, Category, PageSeo, HomeVideo, DEFAULT_HOME_VIDEOS, formatPrice, registerCategorySpecLabels } from "./types";
 import { productSlug, resolveProduct, categoryIdFromName, blogSlug, resolveBlogPost } from "./lib/slug";
+import { setWebMcpProducts } from "./lib/webmcp";
 import { DEFAULT_CONFIGURATOR_DATA, REVIEWS, CATEGORIES } from "./data";
 import { initAnalytics, trackPageView } from "./lib/analytics";
 import { descriptionToPlain } from "./components/ProductDescription";
@@ -166,6 +167,7 @@ export default function App() {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>(() => (APP_SEED.blogPosts && APP_SEED.blogPosts.length ? APP_SEED.blogPosts : []));
   const [reviews, setReviews] = useState<Review[]>(REVIEWS);
   const [categories, setCategories] = useState<Category[]>(() => (APP_SEED.categories && APP_SEED.categories.length ? APP_SEED.categories : CATEGORIES));
+  useEffect(() => { setWebMcpProducts(products); }, [products]);
   // Frei benennbare Spec-Feld-Bezeichnungen je Kategorie registrieren (für getSpecLabels).
   useEffect(() => { registerCategorySpecLabels(categories); }, [categories]);
   const [configuratorData, setConfiguratorData] = useState<ConfiguratorData>(DEFAULT_CONFIGURATOR_DATA);

@@ -195,6 +195,11 @@ async function fetchMainConfig() {
         category: fval(f.category) || "",
         inStock: fval(f.inStock) !== false,
         updatedAt: fval(f.updatedAt) || "",
+        // Fuer die Markdown-Fassungen (KI-Agenten)
+        brand: fval(f.brand) || "",
+        shortDescription: fval(f.shortDescription) || "",
+        isBestseller: fval(f.isBestseller) === true,
+        features: (f.features?.arrayValue?.values || []).map((x) => x.stringValue).filter(Boolean),
       };
     }).filter((p) => p.name);
 
@@ -316,7 +321,7 @@ function blogBreadcrumbLdJson(post) {
   };
 }
 
-function renderHtml(base, { title, description, canonical, keywords, jsonLd, bodyHtml, image, seedJson }) {
+function renderHtml(base, { title, description, canonical, keywords, jsonLd, bodyHtml, image, seedJson, mdUrl }) {
   const t = esc(title), d = esc(description);
   let html = base;
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${t}</title>`);
@@ -337,6 +342,9 @@ function renderHtml(base, { title, description, canonical, keywords, jsonLd, bod
     html = html.replace(/<meta\s+name="keywords"[\s\S]*?>/i, "");
     html = html.replace(/<\/head>/i, `  <meta name="keywords" content="${esc(keywords)}" />\n</head>`);
   }
+  if (mdUrl) {
+    html = html.replace(/<\/head>/i, `  <link rel="alternate" type="text/markdown" href="${mdUrl}" />\n</head>`);
+  }
   if (jsonLd && jsonLd.length) {
     const blocks = jsonLd.map((o) => `  <script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n");
     html = html.replace(/<\/head>/i, `${blocks}\n</head>`);
@@ -354,8 +362,19 @@ function renderHtml(base, { title, description, canonical, keywords, jsonLd, bod
 }
 
 // ---- Body-Prerender-Helfer (SEO-Inhalt für #root, browser-frei) ----
-const WRAP_OPEN = `<div style="max-width:64rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,Arial,sans-serif;line-height:1.6">`;
-const WRAP_CLOSE = `</div>`;
+// Kopf- und Fußzeile im vorgerenderten HTML: Agenten und Crawler ohne JavaScript finden so
+// Über uns, Kontakt, Impressum und Datenschutz auf jeder Seite.
+const BIZ = {
+  name: "IT-MARKET · IT-Service Rettenegger",
+  street: "Sulzbachstraße 2", city: "4462 Reichraming", country: "Österreich",
+  phone: "+43 7255 211 00", phoneHref: "+43725521100", email: "support@it-market.at",
+  hours: "Mo – Fr 08:00 – 18:00 Uhr",
+};
+const SITE_NAV = `<header><nav aria-label="Hauptnavigation"><a href="/"><strong>IT-MARKET</strong></a> · ${Object.keys({
+  kameras: 1, netzwerke: 1, nas: 1, hotspot: 1, smarthome: 1, "pc-hardware": 1 }).map((id) => `<a href="/kategorie/${id}/">${esc(CATEGORY_NAMES[id] || id)}</a>`).join(" · ")} · <a href="/blog/">Ratgeber</a> · <a href="/ueber-uns/">Über uns</a> · <a href="/kontakt/">Kontakt</a></nav></header>`;
+const SITE_FOOTER = `<footer><p><strong>${BIZ.name}</strong><br>${BIZ.street}, ${BIZ.city}, ${BIZ.country}<br>Telefon: <a href="tel:${BIZ.phoneHref}">${BIZ.phone}</a> · E-Mail: <a href="mailto:${BIZ.email}">${BIZ.email}</a><br>${BIZ.hours}</p><nav aria-label="Rechtliches"><a href="/ueber-uns/">Über uns</a> · <a href="/kontakt/">Kontakt</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></nav></footer>`;
+const WRAP_OPEN = `<div style="max-width:64rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,Arial,sans-serif;line-height:1.6">${SITE_NAV}<main>`;
+const WRAP_CLOSE = `</main>${SITE_FOOTER}</div>`;
 
 // Inline-Markdown: **fett** und [Text](url|/relativ)
 function inlineMd(s) {
@@ -445,6 +464,23 @@ function productBody(p) {
   ${WRAP_CLOSE}`;
 }
 
+function staticBody(path, title, description) {
+  const h1 = esc(title.replace(/\s*\|.*$/, ""));
+  const contact = `<p>${BIZ.street}<br>${BIZ.city}, ${BIZ.country}<br>Telefon: <a href="tel:${BIZ.phoneHref}">${BIZ.phone}</a><br>E-Mail: <a href="mailto:${BIZ.email}">${BIZ.email}</a><br>${BIZ.hours}</p>`;
+  const extra = {
+    "/kontakt": `${contact}<p>Kostenlose Erstberatung: telefonisch, per E-Mail oder über das Formular auf dieser Seite.</p>`,
+    "/ueber-uns": `<p>IT-Service Rettenegger aus Reichraming (Bezirk Steyr-Land) betreut Privatkunden und kleine Betriebe: Videoüberwachung, WLAN &amp; Netzwerk, NAS, Smart Home, Hotspot-Lösungen und PC-Service – persönlich und vor Ort.</p>${contact}`,
+    "/impressum": `<p>Anbieter: IT-Service Rettenegger (IT-MARKET)</p>${contact}`,
+    "/datenschutz": `<p>Verantwortlich für die Datenverarbeitung: IT-Service Rettenegger, ${BIZ.street}, ${BIZ.city}. Kontakt: <a href="mailto:${BIZ.email}">${BIZ.email}</a>.</p>`,
+  }[path] || "";
+  return `${WRAP_OPEN}
+    <nav><a href="/">Startseite</a> / <span>${h1}</span></nav>
+    <h1>${h1}</h1>
+    <p>${esc(description)}</p>
+    ${extra}
+  ${WRAP_CLOSE}`;
+}
+
 function blogIndexBody(blogPosts) {
   const list = (blogPosts || []).filter((b) => isBlogLive(b)).map((b) => `<li><a href="/blog/${blogSlug(b)}/">${esc(b.title)}</a></li>`).join("");
   return `${WRAP_OPEN}
@@ -464,6 +500,36 @@ function blogPostBody(post) {
     </article>
   ${WRAP_CLOSE}`;
 }
+
+// ---- Markdown-Fassungen fuer KI-Agenten (index.md neben index.html, plus /llms.txt) ----
+const decodeEnt = (t) => String(t || "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+function htmlToMd(html) {
+  if (!html) return "";
+  let h = String(html).replace(/\r\n/g, "\n");
+  if (!/<[a-z][\s\S]*>/i.test(h)) return h.trim(); // ist schon Text/Markdown
+  h = h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "");
+  h = h.replace(/<table[\s\S]*?<\/table>/gi, (tbl) => {
+    const rows = [...tbl.matchAll(/<tr[\s\S]*?<\/tr>/gi)].map((r) => [...r[0].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((c) => decodeEnt(c[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim()));
+    if (!rows.length) return "";
+    const head = rows[0], body = rows.slice(1);
+    return "\n\n| " + head.join(" | ") + " |\n|" + head.map(() => " --- ").join("|") + "|\n" + body.map((r) => "| " + r.join(" | ") + " |").join("\n") + "\n\n";
+  });
+  h = h.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_, l, t) => `\n\n${"#".repeat(Math.max(2, Number(l)))} ${t.replace(/<[^>]+>/g, "").trim()}\n\n`);
+  h = h.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, u, t) => `[${t.replace(/<[^>]+>/g, "").trim()}](${u.startsWith("/") ? SITE + u : u})`);
+  h = h.replace(/<(strong|b)>([\s\S]*?)<\/\1>/gi, "**$2**");
+  h = h.replace(/<li[^>]*>/gi, "\n- ").replace(/<\/li>/gi, "");
+  h = h.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|ul|ol|section)>/gi, "\n\n");
+  h = decodeEnt(h.replace(/<[^>]+>/g, ""));
+  return h.split("\n").map((l) => l.replace(/[ \t]+/g, " ").trimEnd()).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+const mdPrice = (p) => (p.price != null && Number(p.price) > 0 ? `${Number(p.price).toFixed(2).replace(".", ",")} € inkl. MwSt.` : "Preis auf Anfrage");
+const MD_CONTACT = `## Kontakt\n\n${BIZ.name}\n${BIZ.street}, ${BIZ.city}, ${BIZ.country}\nTelefon: ${BIZ.phone}\nE-Mail: ${BIZ.email}\nÖffnungszeiten: ${BIZ.hours}\n\nBestellung: Produkte in den Warenkorb legen und ein unverbindliches Angebot per E-Mail anfordern. Die Erstberatung ist kostenlos.`;
+function writeMd(dir, title, url, parts) {
+  const md = `# ${title}\n\nURL: ${url}\n\n${parts.filter(Boolean).join("\n\n")}\n\n${MD_CONTACT}\n`;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.md"), md, "utf8");
+}
+const mdUrlFor = (canonical) => canonical + "index.md";
 
 try {
   const base = readFileSync(join(DIST, "index.html"), "utf8");
@@ -503,6 +569,7 @@ try {
     if (r.home) bodyHtml = homeBody(products, blogPosts, homeSeo.h1);
     else if (r.path === "/blog") bodyHtml = blogIndexBody(blogPosts);
     else if (catId) bodyHtml = categoryBody(catId, description, products, liveCat && liveCat.h1, liveCat && liveCat.subtitle);
+    else bodyHtml = staticBody(r.path, title, description);
     let pageSeed;
     if (r.home) { const bs = seedProducts.filter((p) => p.isBestseller); pageSeed = bs.length ? bs : seedProducts.slice(0, 8); }
     else if (r.path.startsWith("/kategorie/")) pageSeed = seedByCat(r.path.slice("/kategorie/".length));
@@ -514,7 +581,27 @@ try {
       keywords: (liveCat && liveCat.keywords && liveCat.keywords.trim()) || override.keywords || "",
       bodyHtml,
       seedJson: makeSeedJson(pageSeed, pageBlog),
+      mdUrl: mdUrlFor(canonical),
     });
+    {
+      const dir = r.home ? DIST : join(DIST, r.path);
+      const h1 = r.home ? ((homeSeo.h1 && homeSeo.h1.trim()) || "IT-MARKET – Videoüberwachung, WLAN, NAS & Smart Home aus Reichraming") : title.replace(/\s*\|.*$/, "");
+      const parts = [description];
+      if (r.home) {
+        parts.push("## Produktkategorien\n\n" + Object.keys(CATEGORY_NAMES).map((id) => `- [${CATEGORY_NAMES[id]}](${SITE}/kategorie/${id}/)`).join("\n"));
+        const bs = products.filter((p) => p.isBestseller).slice(0, 10);
+        if (bs.length) parts.push("## Häufig gewählt\n\n" + bs.map((p) => `- [${p.name}](${SITE}/produkt/${productSlug(p)}/) – ${mdPrice(p)}`).join("\n"));
+        const posts = (blogPosts || []).filter((b) => isBlogLive(b)).slice(0, 8);
+        if (posts.length) parts.push("## Ratgeber\n\n" + posts.map((b) => `- [${b.title}](${SITE}/blog/${blogSlug(b)}/)`).join("\n"));
+      } else if (catId) {
+        const list = productsInCategory(products, catId);
+        parts.push(list.length ? "## Produkte\n\n" + list.map((p) => `- [${p.name}](${SITE}/produkt/${productSlug(p)}/) – ${mdPrice(p)}`).join("\n") : "Produkte auf Anfrage.");
+      } else if (r.path === "/blog") {
+        const posts = (blogPosts || []).filter((b) => isBlogLive(b));
+        if (posts.length) parts.push(posts.map((b) => `- [${b.title}](${SITE}/blog/${blogSlug(b)}/)${b.excerpt ? ` – ${b.excerpt}` : ""}`).join("\n"));
+      }
+      writeMd(dir, h1, canonical, parts);
+    }
     if (r.home) {
       writeFileSync(join(DIST, "index.html"), html, "utf8");
     } else {
@@ -542,7 +629,18 @@ try {
       bodyHtml: productBody(p),
       image: p.image,
       seedJson: makeSeedJson(seedByCat(categoryIdFromName(p.category)), []),
+      mdUrl: mdUrlFor(canonical),
     });
+    {
+      const catId = categoryIdFromName(p.category);
+      const feats = Array.isArray(p.features) && p.features.length ? "## Merkmale\n\n" + p.features.map((f) => `- ${f}`).join("\n") : "";
+      writeMd(join(DIST, path), p.name, canonical, [
+        `**Preis:** ${mdPrice(p)}${p.brand ? `  \n**Marke:** ${p.brand}` : ""}  \n**Kategorie:** [${CATEGORY_NAMES[catId] || p.category}](${SITE}/kategorie/${catId}/)`,
+        htmlToMd(p.shortDescription || ""),
+        feats,
+        "## Beschreibung\n\n" + htmlToMd(p.description || p.metaDescription || ""),
+      ]);
+    }
     const outDir = join(DIST, path);
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, "index.html"), html, "utf8");
@@ -570,7 +668,9 @@ try {
       bodyHtml: blogPostBody(post),
       image: post.image,
       seedJson: makeSeedJson([], blogSeedFor(slug)),
+      mdUrl: mdUrlFor(canonical),
     });
+    writeMd(join(DIST, path), post.title, canonical, [post.excerpt || "", htmlToMd(post.content || "")]);
     const outDir = join(DIST, path);
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, "index.html"), html, "utf8");
@@ -602,6 +702,42 @@ try {
     sitemapUrls.map((u) => `  <url><loc>${xmlEsc(u.loc)}</loc><lastmod>${u.lastmod || TODAY}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join("\n") +
     `\n</urlset>\n`;
   writeFileSync(join(DIST, "sitemap.xml"), sitemap, "utf8");
+
+  // llms.txt: Kurzueberblick fuer KI-Agenten (https://llmstxt.org), Links auf die Markdown-Fassungen.
+  const liveBlog = (blogPosts || []).filter((b) => isBlogLive(b));
+  const llms = [
+    "# IT-MARKET · IT-Service Rettenegger",
+    "",
+    "> Regionaler IT-Fachbetrieb aus Reichraming (Bezirk Steyr-Land, Oberösterreich). Videoüberwachung, WLAN & Netzwerk, NAS, Smart Home, Hotspot-Lösungen und PC-Hardware für Privatkunden und kleine Betriebe – mit Beratung, Montage und Einrichtung vor Ort. Der Shop ist ein Angebots-Shop: Produkte in den Warenkorb legen und ein unverbindliches Angebot per E-Mail anfordern; bezahlt wird erst nach Zusage.",
+    "",
+    `Kontakt: ${BIZ.street}, ${BIZ.city}, ${BIZ.country} · Telefon ${BIZ.phone} · E-Mail ${BIZ.email} · ${BIZ.hours}. Erstberatung kostenlos. Jede Seite gibt es auch als Markdown (index.md an die URL anhängen oder Header "Accept: text/markdown" senden).`,
+    "",
+    "## Kategorien",
+    "",
+    ...Object.keys(CATEGORY_NAMES).map((id) => `- [${CATEGORY_NAMES[id]}](${SITE}/kategorie/${id}/index.md): ${productsInCategory(products, id).length} Produkte`),
+    "",
+    "## Produkte",
+    "",
+    ...products.map((p) => `- [${p.name}](${SITE}/produkt/${productSlug(p)}/index.md): ${mdPrice(p)}`),
+    "",
+    "## Ratgeber",
+    "",
+    ...liveBlog.map((b) => `- [${b.title}](${SITE}/blog/${blogSlug(b)}/index.md)${b.excerpt ? `: ${String(b.excerpt).replace(/\s+/g, " ").slice(0, 160)}` : ""}`),
+    "",
+    "## Unternehmen",
+    "",
+    `- [Über uns](${SITE}/ueber-uns/index.md)`,
+    `- [Kontakt](${SITE}/kontakt/index.md)`,
+    `- [Impressum](${SITE}/impressum/)`,
+    `- [Datenschutz](${SITE}/datenschutz/)`,
+    "",
+    "## Optional",
+    "",
+    `- [Sitemap](${SITE}/sitemap.xml)`,
+    `- [YouTube-Kanal](https://www.youtube.com/@BewachtVernetzt)`,
+    "",
+  ].join("\n");
+  writeFileSync(join(DIST, "llms.txt"), llms, "utf8");
 
   const blogCount = blogUrls.length;
   console.log(`Prerender: ${count} Seiten erzeugt (${products.length} Produkte, ${blogCount} Blog-Artikel), sitemap.xml mit ${sitemapUrls.length} URLs.`);

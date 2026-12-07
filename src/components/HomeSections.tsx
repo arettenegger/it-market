@@ -401,7 +401,7 @@ export default function HomeSections({
               <li className="flex items-center gap-3"><MapPin className="w-5 h-5 text-[#ff8a95]" />Reichraming, Bezirk Steyr-Land, Oberösterreich</li>
             </ul>
           </div>
-          <form onSubmit={submit} noValidate className="bg-white/90 backdrop-blur-xl border border-white/60 text-[#111216] rounded-[18px] p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form onSubmit={submit} noValidate {...({ toolname: "erstberatung_anfragen", tooldescription: "Füllt die Anfrage für eine kostenlose Erstberatung bei IT-MARKET (Reichraming) aus. Name, E-Mail und Telefon sind Pflicht. Abgeschickt wird erst, wenn die Person selbst auf Anfrage senden klickt." } as Record<string, string>)} className="bg-white/90 backdrop-blur-xl border border-white/60 text-[#111216] rounded-[18px] p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {status === "sent" ? (
               <div className="sm:col-span-2 flex gap-3 items-start bg-emerald-50 border border-emerald-400 rounded-xl p-4" role="status">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -410,22 +410,22 @@ export default function HomeSections({
             ) : (
               <>
                 <label className="sm:col-span-2 grid gap-1.5 font-semibold text-[15px]">Name *
-                  <input id="f-name" className={input} autoComplete="name" required value={form.name} aria-invalid={!!errors.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                  <input id="f-name" name="name" {...({ toolparamdescription: "Vor- und Nachname" } as Record<string, string>)} className={input} autoComplete="name" required value={form.name} aria-invalid={!!errors.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                   {errors.name && <span className="text-sm font-normal text-red-700">{errors.name}</span>}
                 </label>
                 <label className="grid gap-1.5 font-semibold text-[15px]">E-Mail *
-                  <input id="f-email" type="email" className={input} autoComplete="email" required value={form.email} aria-invalid={!!errors.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                  <input id="f-email" name="email" type="email" {...({ toolparamdescription: "E-Mail-Adresse für die Antwort" } as Record<string, string>)} className={input} autoComplete="email" required value={form.email} aria-invalid={!!errors.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                   {errors.email && <span className="text-sm font-normal text-red-700">{errors.email}</span>}
                 </label>
                 <label className="grid gap-1.5 font-semibold text-[15px]">Telefon *
-                  <input id="f-phone" type="tel" className={input} autoComplete="tel" required value={form.phone} aria-invalid={!!errors.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                  <input id="f-phone" name="telefon" type="tel" {...({ toolparamdescription: "Telefonnummer für den Rückruf" } as Record<string, string>)} className={input} autoComplete="tel" required value={form.phone} aria-invalid={!!errors.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
                   {errors.phone && <span className="text-sm font-normal text-red-700">{errors.phone}</span>}
                 </label>
                 <label className="sm:col-span-2 grid gap-1.5 font-semibold text-[15px]">Worum geht es?
-                  <select className={input} value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}>{TOPICS.map((t) => <option key={t}>{t}</option>)}</select>
+                  <select name="thema" {...({ toolparamdescription: "Thema der Anfrage" } as Record<string, string>)} className={input} value={form.topic} onChange={(e) => setForm({ ...form, topic: e.target.value })}>{TOPICS.map((t) => <option key={t}>{t}</option>)}</select>
                 </label>
                 <label className="sm:col-span-2 grid gap-1.5 font-semibold text-[15px]">Ihre Nachricht <span className="font-normal text-sm text-slate-500">z. B. Haus, Garage, zwei Einfahrten</span>
-                  <textarea rows={4} className={input} value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} />
+                  <textarea name="nachricht" {...({ toolparamdescription: "Worum geht es genau? Optional." } as Record<string, string>)} rows={4} className={input} value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} />
                 </label>
                 <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm text-slate-500">* Pflichtfelder. Ihre Angaben verwenden wir nur für diese Anfrage.</span>

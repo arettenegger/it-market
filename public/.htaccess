@@ -84,6 +84,14 @@ RewriteRule ^docker-die-technik-die-ihr-netzwerk-verbessert/?$ /kategorie/nas/ [
 RewriteRule ^sitemap_index\.xml$ - [G]
 RewriteRule ^[a-z0-9_-]+-sitemap[0-9]*\.xml$ - [G]
 
+# --- Markdown fuer KI-Agenten (Accept: text/markdown) ----
+# Jede vorgerenderte Seite hat neben index.html eine index.md. Fragt ein Agent mit
+# "Accept: text/markdown" an (Browser senden das nie), bekommt er die Markdown-Fassung.
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteCond %{REQUEST_URI} /$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}index.md -f
+RewriteRule ^(.*)$ /$1index.md [L]
+
 # --- SPA-Fallback NUR fuer dynamische Inhaltspfade --------
 # Neu im Admin angelegte Produkte/Blogartikel/Kategorien haben noch keine
 # vorgerenderte Datei (die entsteht erst beim naechsten Build). Fehlt die Datei,
@@ -123,9 +131,19 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
 </IfModule>
 
+# --- Markdown/llms.txt als Text ausliefern -----------------
+AddType text/markdown .md
+AddCharset utf-8 .md .txt
+
 # --- Sicherheits-Header ------------------------------------
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Hinweis fuer KI-Agenten (RFC 8288): llms.txt und Sitemap.
+  # "always", damit der Header auch auf der Startseite (index.html) sicher ankommt.
+  <FilesMatch "\.(html|md)$">
+    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+    Header always append Vary "Accept"
+  </FilesMatch>
 </IfModule>

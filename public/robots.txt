@@ -1,4 +1,9 @@
+# Content Signals (https://contentsignals.org):
+# search   = in Suchergebnissen anzeigen
+# ai-input = als Quelle für KI-Antworten nutzen (mit Verweis auf die Seite)
+# ai-train = zum Training von KI-Modellen verwenden
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://it-market.at/sitemap.xml
