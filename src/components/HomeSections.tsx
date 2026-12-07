@@ -103,30 +103,10 @@ export default function HomeSections({
       return;
     }
     setStatus("sending");
-    const stored = storeLead({ source: "erstberatung", name: form.name, email: form.email, phone: form.phone, subject: form.topic, message: form.msg });
-    try {
-      const r = await fetch("https://formspree.io/f/mpqvkzkr", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `Erstberatung: ${form.topic} – ${form.name}`,
-          Formular: "Startseite – Kostenlose Erstberatung",
-          Name: form.name,
-          "E-Mail": form.email,
-          _replyto: form.email,
-          Telefon: form.phone,
-          Thema: form.topic,
-          Nachricht: form.msg || "-",
-          Datum: new Date().toLocaleString("de-DE"),
-        }),
-      });
-      const ok = r.ok || (await stored);
-      setStatus(ok ? "sent" : "error");
-      if (ok) setForm({ name: "", email: "", phone: "", topic: TOPICS[0], msg: "" });
-    } catch {
-      if (await stored) { setStatus("sent"); setForm({ name: "", email: "", phone: "", topic: TOPICS[0], msg: "" }); return; }
-      setStatus("error");
-    }
+    // Speichern in Firestore löst die Benachrichtigungs-E-Mail aus (Firebase-Funktion mailOnCallback)
+    const ok = await storeLead({ source: "erstberatung", name: form.name, email: form.email, phone: form.phone, subject: form.topic, message: form.msg });
+    setStatus(ok ? "sent" : "error");
+    if (ok) setForm({ name: "", email: "", phone: "", topic: TOPICS[0], msg: "" });
   };
 
   const k = answers.length;

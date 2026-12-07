@@ -95,7 +95,10 @@ export function renderMail(m) {
 
   const btn = (href, label, primary) =>
     `<a href="${href}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:10px;font:700 14px Arial,Helvetica,sans-serif;text-decoration:none;${primary ? `background:${RED_DARK};color:#ffffff` : `background:#ffffff;color:${INK};border:1px solid #d5d6dc`}">${label}</a>`;
-  const buttons = [
+  const buttons = m.customer ? [
+    btn("tel:+43725521100", "Anrufen: +43 7255 211 00", true),
+    btn(SITE, "it-market.at", false),
+  ].join("") : [
     m.email ? btn(`mailto:${esc(m.email)}?subject=${encodeURIComponent("Ihre Anfrage bei IT-MARKET")}`, "Antworten", true) : "",
     m.phone ? btn(telHref(m.phone), "Anrufen", !m.email) : "",
     btn(`${SITE}/?admin=1`, "Im Admin öffnen", false),
@@ -110,7 +113,7 @@ export function renderMail(m) {
 <title>${esc(m.title)}</title>
 </head>
 <body style="margin:0;padding:0;background:#f1f2f4">
-  <div style="display:none;max-height:0;overflow:hidden">${esc(m.title)} von ${esc(m.name)}${m.phone ? " · " + esc(m.phone) : ""}</div>
+  <div style="display:none;max-height:0;overflow:hidden">${m.customer ? esc(m.intro) : `${esc(m.title)} von ${esc(m.name)}${m.phone ? " · " + esc(m.phone) : ""}`}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f2f4">
     <tr><td align="center" style="padding:24px 12px">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border-collapse:separate">
@@ -126,14 +129,15 @@ export function renderMail(m) {
           <h1 style="margin:14px 0 6px;font:700 24px/1.25 Arial,Helvetica,sans-serif;color:${INK}">${esc(m.title)}</h1>
           <p style="margin:0;font:15px/1.5 Arial,Helvetica,sans-serif;color:${MUTED}">${esc(m.intro)}</p>
         </td></tr>
-        <tr><td style="padding:16px 32px 0">
+        <tr><td style="padding:16px 32px 0">${m.customer ? `
+          <div style="font:700 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${MUTED};padding:8px 0 4px">Ihre Angaben</div>` : ""}
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${contactRows.map(row).join("")}
           </table>
         </td></tr>${items}${message}
         <tr><td style="padding:24px 32px 28px">${buttons}</td></tr>
         <tr><td style="background:#f6f6f8;padding:20px 32px 6px">${socialRow()}</td></tr>
         <tr><td style="background:#f6f6f8;padding:8px 32px 18px;font:12px/1.6 Arial,Helvetica,sans-serif;color:${MUTED}">
-          Automatische Benachrichtigung von <a href="${SITE}" style="color:${MUTED}">it-market.at</a> · IT-Service Rettenegger, Sulzbachstraße 2, 4462 Reichraming
+          ${m.customer ? "Sie erhalten diese E-Mail, weil Sie auf" : "Automatische Benachrichtigung von"} <a href="${SITE}" style="color:${MUTED}">it-market.at</a>${m.customer ? " eine Anfrage gesendet haben. Bei Fragen einfach auf diese E-Mail antworten." : ""}<br>IT-Service Rettenegger · Sulzbachstraße 2 · 4462 Reichraming · +43 7255 211 00 · support@it-market.at
         </td></tr>
       </table>
     </td></tr>
@@ -157,6 +161,19 @@ export function renderText(m) {
     lines.push(`  Gesamt (inkl. MwSt.): ${euro(m.total)}`);
   }
   if (m.message && String(m.message).trim()) lines.push("", "Nachricht:", m.message);
-  lines.push("", `Admin: ${SITE}/?admin=1`, `Eingegangen: ${m.date}`);
+  lines.push("", m.customer ? "IT-Service Rettenegger · +43 7255 211 00 · support@it-market.at · it-market.at" : `Admin: ${SITE}/?admin=1`, `Eingegangen: ${m.date}`);
   return lines.join("\n");
+}
+
+/** Eingangsbestätigung für den Kunden aus den Daten der internen Benachrichtigung. */
+export function customerConfirmation(m) {
+  const first = String(m.name || "").trim().split(/\s+/)[0];
+  return {
+    ...m,
+    customer: true,
+    badge: "Eingangsbestätigung",
+    title: first ? `Vielen Dank, ${first}!` : "Vielen Dank für Ihre Anfrage!",
+    intro: "Ihre Anfrage ist bei uns angekommen. Wir melden uns so rasch wie möglich persönlich bei Ihnen – telefonisch oder per E-Mail.",
+    subject: "Ihre Anfrage bei IT-MARKET – Eingangsbestätigung",
+  };
 }

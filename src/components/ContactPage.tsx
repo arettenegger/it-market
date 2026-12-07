@@ -52,39 +52,15 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
     setIsSubmitting(true);
     setErrorMessage("");
 
-    const stored = storeLead({ source: "kontakt", name: formData.name, email: formData.email, phone: formData.phone, subject: formData.subject, message: formData.message });
+    // Speichern in Firestore löst die Benachrichtigungs-E-Mail aus (Firebase-Funktion mailOnCallback)
     try {
-      const response = await fetch("https://formspree.io/f/mpqvkzkr", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `Kontaktformular Anfrage: ${formData.subject} - ${formData.name}`,
-          Name: formData.name,
-          Email: formData.email,
-          Telefon: formData.phone || "Keine Angabe",
-          Betreff: formData.subject,
-          Nachricht: formData.message,
-          Datum: new Date().toLocaleString("de-DE")
-        })
-      });
-
-      if (response.ok || (await stored)) {
+      const ok = await storeLead({ source: "kontakt", name: formData.name, email: formData.email, phone: formData.phone, subject: formData.subject, message: formData.message });
+      if (ok) {
         setSubmitted(true);
         setFormData({ name: "", email: "", phone: "", subject: "Allgemeine Anfrage", message: "" });
       } else {
         setErrorMessage("Fehler beim Senden der Nachricht. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt per E-Mail.");
       }
-    } catch (err) {
-      console.error("Kontaktformular Fehler:", err);
-      if (await stored) {
-        setSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", subject: "Allgemeine Anfrage", message: "" });
-        return;
-      }
-      setErrorMessage("Verbindungsfehler. Bitte versuchen Sie es erneut.");
     } finally {
       setIsSubmitting(false);
     }

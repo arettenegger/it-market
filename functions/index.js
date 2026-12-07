@@ -6,7 +6,7 @@ import { defineSecret, defineString } from "firebase-functions/params";
 import { logger } from "firebase-functions";
 import { initializeApp } from "firebase-admin/app";
 import nodemailer from "nodemailer";
-import { renderMail, renderText, euro } from "./mailTemplate.js";
+import { renderMail, renderText, euro, customerConfirmation } from "./mailTemplate.js";
 
 initializeApp();
 
@@ -17,6 +17,8 @@ const SMTP_HOST = defineString("SMTP_HOST", { default: "smtp.ch.exg7.exghost.com
 const SMTP_PORT = defineString("SMTP_PORT", { default: "587" });
 // Anmeldename beim Mailserver, falls abweichend vom Absender (z. B. Brevo-SMTP-Login). Leer = MAIL_FROM.
 const SMTP_USER = defineString("SMTP_USER", { default: "" });
+// Eingangsbestätigung an den Kunden senden ("true"/"false")
+const SEND_CONFIRMATION = defineString("SEND_CONFIRMATION", { default: "true" });
 
 // Die Datenbank heißt bei diesem Projekt "default" (ohne Klammern).
 const DATABASE = "default";
@@ -69,8 +71,8 @@ export function callbackMail(d) {
   const structured = d.sector || d.time || d.note;
   return { ...base, badge: "Rückruf", title: "Neuer Rückrufwunsch", intro: "Bitte zurückrufen – angefragt über it-market.at.",
     fields: structured
-      ? [["Bereich", d.sector === "gewerbe" ? "Gewerbe" : d.sector === "privat" ? "Privat" : clip(d.sector, 60)],
-         ["Erreichbarkeit", d.time === "sofort" ? "Sofort" : d.time === "spaeter" ? "Später" : clip(d.time, 60)]]
+      ? [["Bereich", { privat: "Privat", gewerbe: "Unternehmen / Gewerbe", gewerblich: "Unternehmen / Gewerbe" }[d.sector] || clip(d.sector, 60)],
+         ["Rückruf", { sofort: "Schnellstmöglich", abend: "Heute Abend (17–20 Uhr)", morgen: "Morgen Vormittag" }[d.time] || clip(d.time, 60)]]
       : [["Thema", clip(d.topic, 500)]],
     message: clip(d.note),
     subject: `[IT-MARKET] Rückruf – ${base.name}${base.phone ? " · " + base.phone : ""}` };
@@ -95,6 +97,25 @@ async function send(mail, ref) {
   });
   await ref.update({ mailSentAt: new Date().toISOString() }).catch(() => {});
   logger.info("Benachrichtigung gesendet", { subject: mail.subject });
+
+  // Eingangsbestätigung an den Kunden (Antworten gehen an MAIL_TO)
+  if (valid && SEND_CONFIRMATION.value() !== "false") {
+    try {
+      const c = customerConfirmation(mail);
+      await transport.sendMail({
+        from: { name: "IT-MARKET · IT-Service Rettenegger", address: MAIL_FROM.value() },
+        to: { name: mail.name || mail.email, address: mail.email },
+        replyTo: MAIL_TO.value().split(",")[0].trim(),
+        subject: c.subject,
+        html: renderMail(c),
+        text: renderText(c),
+      });
+      await ref.update({ confirmationSentAt: new Date().toISOString() }).catch(() => {});
+      logger.info("Eingangsbestätigung gesendet");
+    } catch (e) {
+      logger.error("Eingangsbestätigung fehlgeschlagen", { error: String(e) });
+    }
+  }
 }
 
 export const mailOnInquiry = onDocumentCreated({ ...OPTS, document: "inquiries/{id}" }, async (event) => {
