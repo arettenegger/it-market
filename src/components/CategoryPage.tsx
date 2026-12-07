@@ -507,8 +507,8 @@ export default function CategoryPage({
                       <div>
                         <div className="flex items-baseline gap-2">
                           <span className="font-display text-[22px] font-bold text-[#111216] whitespace-nowrap">{formatPrice(product.price)} €</span>
-                          {product.oldPrice && product.oldPrice > product.price && (
-                            <span className="text-sm text-slate-400 line-through">{formatPrice(product.oldPrice)} €</span>
+                          {pct >= 3 && (
+                            <span className="text-sm text-slate-400 line-through">{formatPrice(product.oldPrice!)} €</span>
                           )}
                         </div>
                         <div className="text-xs text-slate-500 mt-0.5">inkl. MwSt. · {product.shippingStatus || "5–7 Werktage"}</div>

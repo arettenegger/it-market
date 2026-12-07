@@ -132,9 +132,20 @@ export default function ProductPage({
     ],
   };
 
-  const pitch = (product.shortDescription || "").trim() || descriptionToPlain(product.description).split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
+  // Kurzer Einleitungssatz unter dem Namen: höchstens zwei Sätze bzw. rund 200 Zeichen.
+  const pitch = (() => {
+    const src = descriptionToPlain((product.shortDescription || "").trim() || product.description || "").replace(/\s+/g, " ").trim();
+    let out = "";
+    for (const sentence of src.split(/(?<=[.!?])\s+/)) {
+      if (out && (out + " " + sentence).length > 200) break;
+      out = out ? out + " " + sentence : sentence;
+      if (out.length > 120) break;
+    }
+    return out.length > 240 ? out.slice(0, 237).replace(/\s+\S*$/, "") + " …" : out;
+  })();
   const features = Array.isArray(product.features) ? product.features.filter(Boolean) : [];
-  const saving = product.oldPrice && product.oldPrice > product.price ? product.oldPrice - product.price : 0;
+  // Streichpreis nur zeigen, wenn die Ersparnis spürbar ist (ab 3 %), sonst wirkt es unseriös (z. B. 0,01 €).
+  const saving = product.oldPrice && product.oldPrice > product.price && (product.oldPrice - product.price) / product.oldPrice >= 0.03 ? product.oldPrice - product.price : 0;
   const goCat = (e: React.MouseEvent) => { e.preventDefault(); onSelectCategory(catName); };
   const anchors = [
     { id: "ueberblick", label: "Überblick", show: features.length > 0 || !!product.description?.trim() },
