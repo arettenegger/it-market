@@ -10,7 +10,7 @@ import {
   Info, Check, ArrowRight, PhoneCall, Layers, Zap, Wifi, ChevronRight, X
 } from "lucide-react";
 import CameraSvg from "./CameraSvg";
-import { CATEGORY_CONTENT, ContentBlock, CategoryFaq, CategoryAdvice } from "./CategoryContent";
+import { CATEGORY_CONTENT, ContentBlock, CategoryFaq, CategoryAdvice, TrustStrip } from "./CategoryContent";
 
 interface CategoryPageProps {
   categoryId: string; // e.g. "pc-hardware", "netzwerke", "hotspot", "nas", "kameras", "smarthome"
@@ -80,22 +80,57 @@ export default function CategoryPage({
     return pCatNorm.includes(categoryName.toLowerCase().replace(/[\s_-]+/g, ""));
   });
 
-  // Bis zu drei Produkte mit echtem Foto für die Bühne im Kopfbereich (Bestseller zuerst).
-  const heroProducts = [...filteredProducts]
-    .filter((p) => !!p.image && (p.image.startsWith("http") || p.image.startsWith("data:")))
-    .sort((a, b) => Number(!!b.isBestseller) - Number(!!a.isBestseller))
-    .slice(0, 3);
+  const hasImg = (p: Product) => !!p.image && (p.image.startsWith("http") || p.image.startsWith("data:"));
+  const groups = content?.groups || [];
+  const inGroup = (p: Product, key: string) => {
+    const g = groups.find((x) => x.key === key);
+    return !!g && g.re.test(`${p.name} ${p.shortDescription || ""}`);
+  };
+  const groupOf = (p: Product) => groups.find((g) => g.re.test(`${p.name} ${p.shortDescription || ""}`));
+  const minPrice = (key: string) => {
+    const ps = filteredProducts.filter((p) => inGroup(p, key)).map((p) => p.price).filter((n) => n > 0);
+    return ps.length ? Math.min(...ps) : 0;
+  };
+
+  // Bühne im hellen Kopfbereich: pro Schild-Gruppe das erste Produkt mit Foto, sonst Bestseller.
+  const heroProducts = (() => {
+    const picked: Product[] = [];
+    (content?.hero?.tags || []).forEach((t) => {
+      if (!t.group) return;
+      const p = filteredProducts.find((x) => hasImg(x) && inGroup(x, t.group!) && !picked.includes(x));
+      if (p) picked.push(p);
+    });
+    if (picked.length >= 2) return picked.slice(0, 3);
+    return [...filteredProducts].filter(hasImg).sort((a, b) => Number(!!b.isBestseller) - Number(!!a.isBestseller)).slice(0, 3);
+  })();
+
   const brandOf = (p: Product) => (p.name || "").trim().split(/\s+/)[0] || "";
-  const brands = useMemo(() => {
-    const set = Array.from(new Set(filteredProducts.map(brandOf).filter(Boolean)));
-    return ["Alle", ...set.sort((a, b) => a.localeCompare(b, "de"))];
-  }, [filteredProducts]);
+  // Filter: nach Gerätetyp (Prototyp), wenn für die Kategorie definiert – sonst nach Marke.
+  const filterTabs = useMemo(() => {
+    if (groups.length) {
+      return [{ key: "Alle", label: "Alle", n: filteredProducts.length }, ...groups.map((g) => ({ key: g.key, label: g.label, n: filteredProducts.filter((p) => inGroup(p, g.key)).length })).filter((t) => t.n > 0)];
+    }
+    const set = Array.from(new Set(filteredProducts.map(brandOf).filter(Boolean))).sort((a, b) => a.localeCompare(b, "de"));
+    return [{ key: "Alle", label: "Alle", n: filteredProducts.length }, ...set.map((b) => ({ key: b, label: b, n: filteredProducts.filter((p) => brandOf(p) === b).length }))];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredProducts, categoryId]);
   const shownProducts = useMemo(() => {
-    const list = brandFilter === "Alle" ? filteredProducts : filteredProducts.filter((p) => brandOf(p) === brandFilter);
+    const list = brandFilter === "Alle" ? filteredProducts : filteredProducts.filter((p) => (groups.length ? inGroup(p, brandFilter) : brandOf(p) === brandFilter));
     if (sortBy === "preis-auf") return [...list].sort((a, b) => a.price - b.price);
     if (sortBy === "preis-ab") return [...list].sort((a, b) => b.price - a.price);
     return list;
-  }, [filteredProducts, brandFilter, sortBy]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredProducts, brandFilter, sortBy, categoryId]);
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const off = (document.getElementById("main-header")?.offsetHeight || 80) + 12;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
+  };
+  const pickGroup = (key?: string, href?: string) => {
+    if (key) { setBrandFilter(key); scrollTo("kategorie-produkte"); }
+    else if (href) scrollTo(href);
+  };
 
   const getSvgType = (imageName: string): "bullet" | "dome" | "ptz" | "set" | "smarthome" | "nas" | "netzwerk" => {
     if (!imageName) return "bullet";
@@ -275,77 +310,81 @@ export default function CategoryPage({
   return (
     <div className="min-h-screen bg-white pb-16">
       
-      {/* Kategorie-Kopfbereich nach Redesign-Prototyp: helle Studio-Bühne mit bis zu
-          drei Produkten aus dieser Kategorie und Preis-Schildern. */}
-      <section className="relative isolate overflow-hidden mx-4 sm:mx-6 lg:mx-8 mt-4 rounded-[28px] bg-[radial-gradient(70%_90%_at_70%_40%,#ffffff_0%,#f1f2f5_45%,#e2e5ea_100%)] text-[#111216] p-7 sm:p-10 lg:p-14">
-        <div className="absolute -z-10 left-[30%] -right-[10%] -bottom-[40%] h-[70%] bg-[radial-gradient(closest-side,rgba(200,16,46,.16),transparent)] blur-[10px]" aria-hidden="true" />
-        <div className={`max-w-7xl mx-auto grid grid-cols-1 ${heroProducts.length ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]" : ""} gap-8 lg:gap-12 items-center`}>
-          <div>
-            <span className="text-sm font-semibold text-[#ab0310]">{categoryName}</span>
-            <h1 className="font-display font-semibold text-[32px] sm:text-[42px] lg:text-[50px] leading-[1.08] mt-2">
-              {categoryInfo.h1 || (categoryId === "netzwerke" ? "Schnell. Sicher. Lückenlos." : services.title)}
-            </h1>
-            <p className="text-lg text-[#45474f] leading-relaxed max-w-[50ch] mt-4 mb-7">
-              {categoryInfo.subtitle || (categoryId === "netzwerke" ? "Professionelle PoE-Switches, Mesh Access Points und Router für ein ausfallsicheres Netzwerk zu Hause und im Betrieb." : services.subtitle)}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => document.getElementById(categoryId === "hotspot" && !filteredProducts.length ? "loesungen" : "kategorie-produkte")?.scrollIntoView({ behavior: "smooth" })}
-                className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-[#ab0310]/25 transition-colors flex items-center gap-2 cursor-pointer"
-              >
-                {categoryId === "hotspot" && !filteredProducts.length ? "Unsere Lösungen ansehen" : "Produkte ansehen"} <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => onOpenCallback(`Anfrage bezüglich Kategorie: ${categoryName}`)}
-                className="text-[#111216] hover:bg-black/[.06] border border-black/15 font-semibold px-7 py-3.5 rounded-full transition-colors flex items-center gap-2 cursor-pointer"
-              >
-                <PhoneCall className="w-4 h-4" /> Beratung anfragen
-              </button>
-            </div>
-          </div>
+      {/* Kategorie-Kopfbereich nach Redesign-Prototyp: dunkel mit freigestellten Geräten (NAS, PC)
+          oder helle Studio-Bühne mit Produkten aus dieser Kategorie. */}
+      {(() => {
+        const h = content?.hero;
+        const dark = !!h?.dark;
+        const title = h?.h1 || categoryInfo.h1 || services.title;
+        const text = h?.text || categoryInfo.subtitle || services.subtitle;
+        const ctaTarget = h?.ctaTarget && document.getElementById(h.ctaTarget) ? h.ctaTarget : "kategorie-produkte";
+        const tags = h?.tags || [];
+        const tagCls = dark
+          ? "bg-white/10 border border-white/20 text-white hover:bg-white/20"
+          : "bg-white/60 border border-white/90 text-[#111216] shadow-[0_6px_18px_rgba(17,18,22,.08)] hover:bg-white/90";
+        return (
+          <section className={`relative isolate overflow-hidden mx-4 sm:mx-6 lg:mx-8 mt-4 rounded-[28px] p-7 sm:p-10 lg:p-14 ${dark ? "glow-dark text-white" : "bg-[radial-gradient(70%_90%_at_70%_40%,#ffffff_0%,#f1f2f5_45%,#e2e5ea_100%)] text-[#111216]"}`}>
+            {!dark && <div className="absolute -z-10 left-[30%] -right-[10%] -bottom-[40%] h-[70%] bg-[radial-gradient(closest-side,rgba(200,16,46,.16),transparent)] blur-[10px]" aria-hidden="true" />}
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-8 lg:gap-12 items-center">
+              <div>
+                <h1 className="font-display font-bold tracking-[-0.02em] text-[32px] sm:text-[42px] lg:text-[50px] leading-[1.08]">{title}</h1>
+                <p className={`text-lg leading-relaxed max-w-[50ch] mt-[18px] mb-[26px] ${dark ? "text-[#d4d5dc]" : "text-[#45474f]"}`}>{text}</p>
+                <div className="flex flex-wrap gap-3">
+                  <button onClick={() => scrollTo(ctaTarget)} className="inline-flex items-center min-h-12 px-[22px] rounded-[10px] bg-[#ab0310] hover:bg-[#86020c] text-white font-display font-semibold text-base border-2 border-transparent transition-colors cursor-pointer">
+                    {h?.cta || "Produkte ansehen"}
+                  </button>
+                  <button onClick={() => onOpenCallback(`Anfrage: ${categoryName}`)} className={`inline-flex items-center min-h-12 px-[22px] rounded-[10px] font-display font-semibold text-base border-2 border-current bg-transparent transition-colors cursor-pointer ${dark ? "text-white hover:bg-white/10" : "text-[#111216] hover:bg-black/[.06]"}`}>
+                    {h?.ghost || "Beratung anfragen"}
+                  </button>
+                </div>
+              </div>
 
-          {heroProducts.length > 0 && (
-            <div className="relative w-full aspect-[16/11]" role="group" aria-label={`Auswahl aus ${categoryName}`}>
-              <div className="absolute left-[6%] right-[6%] bottom-[14%] h-[12%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(17,18,22,.16),transparent)]" aria-hidden="true" />
-              {heroProducts.map((p, idx) => {
-                const pos = HERO_POS[heroProducts.length - 1][idx];
-                return (
-                  <a
-                    key={p.id}
-                    href={`/produkt/${productSlug(p)}/`}
-                    onClick={(e) => { e.preventDefault(); onOpenProduct(p); }}
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    className={`absolute block mix-blend-multiply transition-transform duration-300 hover:-translate-y-1.5 ${pos.img}`}
-                  >
-                    <img
-                      src={p.image}
-                      alt=""
-                      className="block w-full h-auto [mask-image:radial-gradient(75%_75%_at_50%_50%,#000_70%,transparent_100%)] [-webkit-mask-image:radial-gradient(75%_75%_at_50%_50%,#000_70%,transparent_100%)]"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                    />
-                  </a>
-                );
-              })}
-              {heroProducts.map((p, idx) => {
-                const pos = HERO_POS[heroProducts.length - 1][idx];
-                return (
-                  <a
-                    key={p.id + "-tag"}
-                    href={`/produkt/${productSlug(p)}/`}
-                    onClick={(e) => { e.preventDefault(); onOpenProduct(p); }}
-                    className={`absolute bottom-[3%] -translate-x-1/2 inline-flex items-center gap-1.5 min-h-8 sm:min-h-9 px-2.5 sm:px-3.5 rounded-full text-xs sm:text-sm font-medium font-display whitespace-nowrap max-w-[29%] sm:max-w-[44%] bg-white/60 border border-white/90 shadow-[0_6px_18px_rgba(17,18,22,.08)] backdrop-blur-md hover:bg-white/90 transition-colors ${pos.tag}`}
-                  >
-                    <span className="truncate">{shortName(p.name)}</span>
-                    <b className="hidden sm:inline shrink-0 font-semibold text-[#ab0310]">{formatPrice(p.price)} €</b>
-                  </a>
-                );
-              })}
+              {(dark ? (h?.art?.length || 0) > 0 : heroProducts.length > 0) && (
+                <div className="relative w-full aspect-[16/11] isolate" role="group" aria-label={`Auswahl aus ${categoryName}`}>
+                  {dark ? (
+                    <>
+                      <div className="absolute inset-[4%_10%_18%] -z-[2] blur-[8px] bg-[radial-gradient(closest-side,rgba(255,255,255,.16),rgba(200,16,46,.18)_55%,transparent)]" aria-hidden="true" />
+                      <div className="absolute left-[2%] right-[2%] bottom-[13%] h-[16%] -z-[1] rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,255,255,.14),rgba(255,255,255,.04)_60%,transparent)]" aria-hidden="true" />
+                      {h!.art!.map((a, i) => (
+                        <button key={a.img} type="button" tabIndex={-1} aria-hidden="true" onClick={() => pickGroup(tags[i]?.group)}
+                          className={`absolute bottom-[21%] block transition-transform duration-300 hover:-translate-y-2 cursor-pointer ${a.pos}`}>
+                          <img src={a.img} alt="" className="block h-full w-auto mx-auto [filter:drop-shadow(0_18px_24px_rgba(0,0,0,.55))]" decoding="async" />
+                        </button>
+                      ))}
+                    </>
+                  ) : (
+                    <>
+                      <div className="absolute left-[6%] right-[6%] bottom-[14%] h-[12%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(17,18,22,.16),transparent)]" aria-hidden="true" />
+                      {heroProducts.map((p, idx) => {
+                        const pos = HERO_POS[heroProducts.length - 1][idx];
+                        return (
+                          <a key={p.id} href={`/produkt/${productSlug(p)}/`} onClick={(e) => { e.preventDefault(); onOpenProduct(p); }} tabIndex={-1} aria-hidden="true"
+                            className={`absolute block mix-blend-multiply transition-transform duration-300 hover:-translate-y-1.5 ${pos.img}`}>
+                            <img src={p.image} alt="" className="block w-full h-auto [mask-image:radial-gradient(75%_75%_at_50%_50%,#000_70%,transparent_100%)] [-webkit-mask-image:radial-gradient(75%_75%_at_50%_50%,#000_70%,transparent_100%)]" decoding="async" referrerPolicy="no-referrer" />
+                          </a>
+                        );
+                      })}
+                    </>
+                  )}
+                  {tags.map((t) => {
+                    const price = t.group ? minPrice(t.group) : 0;
+                    if (t.group && !filteredProducts.some((p) => inGroup(p, t.group!))) return null;
+                    return (
+                      <button key={t.label} type="button" onClick={() => pickGroup(t.group, t.href)}
+                        className={`absolute bottom-[3%] -translate-x-1/2 inline-flex items-center gap-1.5 min-h-9 px-2.5 sm:px-3.5 rounded-full font-display font-medium text-[13px] sm:text-sm whitespace-nowrap backdrop-blur-md transition-colors cursor-pointer ${tagCls} ${t.pos}`}>
+                        {t.label}
+                        {price > 0 && <b className={`hidden sm:inline font-semibold ${dark ? "text-[#ff8a95]" : "text-[#ab0310]"}`}>ab {formatPrice(price)} €</b>}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </section>
+          </section>
+        );
+      })()}
+
+      <TrustStrip items={content?.trust} />
 
       {/* Erklär-Abschnitte vor den Produkten (Hotspot, Smart Home) */}
       {content?.before?.map((blk) => <React.Fragment key={blk.id}><ContentBlock b={blk} serviceOptions={configuratorData?.serviceOptions} /></React.Fragment>)}
@@ -353,48 +392,37 @@ export default function CategoryPage({
       {/* SECTION 3: Produkte – helle Bühne, Filter nach Marke, Sortierung.
           Bei reinen Dienstleistungs-Kategorien (Hotspot) nur, wenn Produkte vorhanden sind. */}
       {(categoryId !== "hotspot" || filteredProducts.length > 0) && (
-      <section id="kategorie-produkte" className="scroll-mt-32 bg-slate-50 border-y border-black/[.04] py-16 sm:py-20">
+      <section id="kategorie-produkte" className="scroll-mt-32 py-14 sm:py-20">
        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
-          <div>
-            <span className="text-sm font-semibold text-[#ab0310]">Geprüfte Hardware</span>
-            <h2 className="text-3xl sm:text-4xl font-semibold font-display text-[#111216] mt-2">
-              {categoryName} <span className="text-slate-400 font-normal">({shownProducts.length})</span>
-            </h2>
-          </div>
-          {filteredProducts.length > 1 && (
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              {brands.length > 2 && (
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Nach Marke filtern">
-                  {brands.map((b) => (
-                    <button
-                      key={b}
-                      onClick={() => setBrandFilter(b)}
-                      aria-pressed={brandFilter === b}
-                      className={`px-4 py-2 rounded-full text-[15px] font-medium border transition-all cursor-pointer ${
-                        brandFilter === b ? "bg-[#111216] text-white border-[#111216]" : "bg-white text-slate-700 border-black/10 hover:border-black/25"
-                      }`}
-                    >
-                      {b}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <label className="flex items-center gap-2 text-sm text-slate-500">
-                <span className="sr-only sm:not-sr-only">Sortieren</span>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                  className="bg-white border border-black/10 rounded-full px-4 py-2 text-[15px] text-slate-800 cursor-pointer"
+        <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#111216] leading-tight">{content?.prodTitle || categoryName}</h2>
+        {content?.prodLead && <p className="text-lg text-slate-600 leading-relaxed max-w-[62ch] mt-3">{content.prodLead}</p>}
+        {filteredProducts.length > 1 && (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-8 mb-6">
+            <div className="flex flex-wrap gap-2" role="group" aria-label={groups.length ? "Nach Gerätetyp filtern" : "Nach Marke filtern"}>
+              {filterTabs.length > 2 && filterTabs.map((t) => (
+                <button
+                  key={t.key}
+                  onClick={() => setBrandFilter(t.key)}
+                  aria-pressed={brandFilter === t.key}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[15px] font-medium border transition-colors cursor-pointer ${
+                    brandFilter === t.key ? "bg-[#111216] text-white border-[#111216]" : "bg-white text-slate-700 border-black/10 hover:border-black/25"
+                  }`}
                 >
-                  <option value="empfohlen">Empfohlen</option>
-                  <option value="preis-auf">Preis aufsteigend</option>
-                  <option value="preis-ab">Preis absteigend</option>
-                </select>
-              </label>
+                  {t.label}<b className={`text-xs font-semibold ${brandFilter === t.key ? "text-white/70" : "text-slate-400"}`}>{t.n}</b>
+                </button>
+              ))}
             </div>
-          )}
-        </div>
+            <label className="flex items-center gap-2 text-sm text-slate-500 shrink-0">
+              Sortieren
+              <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="bg-white border border-black/10 rounded-[10px] px-3 py-2 text-[15px] text-slate-800 cursor-pointer">
+                <option value="empfohlen">Empfehlung</option>
+                <option value="preis-auf">Preis aufsteigend</option>
+                <option value="preis-ab">Preis absteigend</option>
+              </select>
+            </label>
+          </div>
+        )}
+        {filteredProducts.length <= 1 && <div className="mt-8" />}
 
         {filteredProducts.length === 0 ? (
           <div className="bg-white p-12 text-center rounded-3xl border border-black/[.07]">
@@ -411,23 +439,27 @@ export default function CategoryPage({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {shownProducts.map(product => {
               const isWishlisted = wishlist.includes(product.id);
               const href = `/produkt/${productSlug(product)}/`;
               const open = (e: React.MouseEvent) => { e.preventDefault(); onOpenProduct(product); };
-              const hasDiscount = !!product.discount && !/^-?0\s*%?$/.test(product.discount.trim());
+              const pct = product.oldPrice && product.oldPrice > product.price ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
+              const kind = groupOf(product)?.label;
               return (
                 <article
                   key={product.id}
-                  className="group relative bg-white rounded-[28px] border border-black/[.07] p-3 flex flex-col hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(17,18,22,.5)] transition-all duration-300"
+                  className="group relative bg-white rounded-[18px] border border-black/[.08] overflow-hidden flex flex-col hover:shadow-[0_24px_50px_-30px_rgba(17,18,22,.45)] transition-shadow duration-300"
                 >
-                  {hasDiscount && (
-                    <span className="absolute top-6 left-6 z-20 bg-[#ab0310] text-white text-sm font-semibold px-3 py-0.5 rounded-full">{product.discount}</span>
+                  {product.isBestseller && (
+                    <span className="absolute top-3 left-3 z-20 bg-white/90 border border-black/5 text-[#111216] text-[13px] font-medium px-2.5 py-0.5 rounded-full">Beliebt</span>
+                  )}
+                  {pct >= 3 && (
+                    <span className="absolute top-3 right-14 z-20 bg-[#ab0310] text-white text-[13px] font-semibold px-2.5 py-0.5 rounded-full">−{pct} %</span>
                   )}
                   <button
                     onClick={() => onToggleWishlist(product.id)}
-                    className={`absolute top-6 right-6 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                    className={`absolute top-2.5 right-3 z-20 w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                       isWishlisted ? "bg-[#ab0310] text-white" : "bg-white/80 text-slate-500 hover:text-[#ab0310] border border-black/5"
                     }`}
                     aria-label={isWishlisted ? "Von der Merkliste entfernen" : "Merken"}
@@ -437,7 +469,7 @@ export default function CategoryPage({
                   </button>
 
                   <a href={href} onClick={open} aria-label={product.name}
-                    className="relative aspect-[4/3] rounded-[22px] bg-[radial-gradient(70%_70%_at_50%_45%,#ffffff_0%,#f3f4f6_70%,#eaebef_100%)] flex items-center justify-center p-8 overflow-hidden cursor-pointer">
+                    className="relative aspect-[4/3] bg-[radial-gradient(70%_70%_at_50%_45%,#ffffff_0%,#f3f4f6_70%,#eaebef_100%)] border-b border-black/[.06] flex items-center justify-center p-6 overflow-hidden cursor-pointer">
                     {product.image && (product.image.startsWith("http") || product.image.startsWith("data:")) ? (
                       <img src={product.image} alt={product.imageAlt || product.name}
                         className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
@@ -450,9 +482,10 @@ export default function CategoryPage({
                     <span className="absolute inset-x-[22%] bottom-[8%] h-4 rounded-[50%] bg-black/10 blur-lg pointer-events-none" />
                   </a>
 
-                  <div className="px-3 pt-4 pb-2 flex flex-col flex-1">
+                  <div className="p-[18px] pt-4 flex flex-col flex-1">
+                    <span className="text-sm text-slate-500 mb-1">{[brandOf(product), kind].filter(Boolean).join(" · ")}</span>
                     <a href={href} onClick={open} className="cursor-pointer">
-                      <h3 className="font-display font-semibold text-lg text-[#111216] leading-snug line-clamp-2 group-hover:text-[#ab0310] transition-colors">
+                      <h3 className="font-display font-semibold text-[17px] text-[#111216] leading-snug line-clamp-2 group-hover:text-[#ab0310] transition-colors">
                         {product.name}
                       </h3>
                     </a>
@@ -473,7 +506,7 @@ export default function CategoryPage({
                     <div className="mt-auto pt-5 flex items-end justify-between gap-3">
                       <div>
                         <div className="flex items-baseline gap-2">
-                          <span className="font-display text-2xl font-semibold text-[#111216]">{formatPrice(product.price)} €</span>
+                          <span className="font-display text-[22px] font-bold text-[#111216] whitespace-nowrap">{formatPrice(product.price)} €</span>
                           {product.oldPrice && product.oldPrice > product.price && (
                             <span className="text-sm text-slate-400 line-through">{formatPrice(product.oldPrice)} €</span>
                           )}
@@ -492,14 +525,13 @@ export default function CategoryPage({
                     <div className="mt-4 grid grid-cols-1 gap-2">
                     <button
                       onClick={() => onAddToCart(product)}
-                      className="w-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold py-3 px-4 rounded-full shadow-md shadow-[#ab0310]/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+                      className="w-full min-h-[46px] bg-[#ab0310] hover:bg-[#86020c] text-white font-display font-semibold text-[15px] px-3 rounded-[10px] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      <ShoppingBag className="w-4 h-4" />
                       <span>In den Warenkorb</span>
                     </button>
                     <button
                       onClick={() => onOpenCallback(`Angebot mit Einrichtung: ${product.name}`)}
-                      className="w-full border border-black/15 hover:border-[#5b3df5] text-[#111216] font-semibold py-3 px-4 rounded-full transition-colors cursor-pointer"
+                      className="w-full min-h-[46px] border-2 border-black/10 hover:border-[#111216] text-[#111216] font-display font-semibold text-[15px] px-3 rounded-[10px] transition-colors cursor-pointer"
                     >
                       Mit Einrichtung
                     </button>

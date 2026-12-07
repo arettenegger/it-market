@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, Phone, Mail, Plus, ArrowRight, HardDrive, Image as ImageIcon, Camera, Users, Plug, Lightbulb, BellRing, CloudSun } from "lucide-react";
+import { Check, Phone, Mail, Plus, ArrowRight, MapPin, Layers, ShieldCheck, Ban, Wrench, BellOff, Download, Lock, Cpu, Gauge, HardDrive, Image as ImageIcon, Camera, Users, Plug, Lightbulb, BellRing, CloudSun } from "lucide-react";
 import { ConfiguratorOption, formatPrice } from "../types";
 
 // Inhalte der Kategorieseiten nach dem Redesign-Prototyp.
@@ -13,7 +13,24 @@ type Block =
   | { kind: "local"; id: string; soft?: boolean; title: string; lead: string; bullets: string[]; pairs: [string, string][] }
   | { kind: "services"; id: string; soft?: boolean; title: string; lead: string };
 
+export interface HeroDef {
+  h1: string;
+  text: string;
+  cta: string;
+  ctaTarget?: string; // Abschnitts-ID, Standard: Produkte
+  ghost: string;
+  dark?: boolean;
+  art?: { img: string; pos: string }[]; // freigestellte Bilder für den dunklen Kopfbereich
+  tags: { label: string; group?: string; href?: string; pos: string }[];
+}
+export interface GroupDef { key: string; label: string; re: RegExp }
+
 export interface CategoryContentDef {
+  hero?: HeroDef;
+  groups?: GroupDef[];
+  trust?: [React.ElementType, string, string][]; // Vorteile-Streifen unter dem Kopfbereich
+  prodTitle?: string;
+  prodLead?: string;
   before?: Block[]; // vor der Produktliste
   after: Block[]; // nach der Produktliste
   faqTitle: string;
@@ -23,6 +40,16 @@ export interface CategoryContentDef {
 
 export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
   netzwerke: {
+    hero: { h1: "WLAN, das bis in den letzten Winkel reicht.", text: "UniFi von Ubiquiti: WiFi-7-Access-Points, PoE-Switches und Gateways, die zusammen ein Netzwerk bilden – für Haus, Büro und Betrieb. Wir planen, verkabeln und richten es ein.", cta: "Produkte ansehen", ghost: "WLAN-Planung anfragen",
+      tags: [{ label: "WLAN", group: "ap", pos: "left-[18%]" }, { label: "Gateways", group: "gw", pos: "left-1/2" }, { label: "Switches", group: "sw", pos: "left-[82%]" }] },
+    groups: [
+      { key: "ap", label: "WLAN Access Points", re: /\bU[67]\b|U[67] |access ?point|\bAP\b|mesh|outdoor/i },
+      { key: "sw", label: "Switches", re: /switch|USW/i },
+      { key: "gw", label: "Gateways & Router", re: /gateway|router|UDR|UCG|dream/i },
+    ],
+    trust: [[MapPin, "WLAN-Planung vor Ort", "Wir messen nach und setzen Access Points dorthin, wo sie gebraucht werden."], [Layers, "Ein System statt Bastelei", "Gateway, Switches und WLAN in einer App – mit Gäste-WLAN und Kinderschutz."], [ShieldCheck, "Sicher getrennt", "Kameras, Smart Home und Gäste in eigenen Netzen (VLANs), mit Bedrohungserkennung."]],
+    prodTitle: "UniFi Access Points, Switches und Gateways",
+    prodLead: "Alle Geräte arbeiten in der UniFi-Network-App zusammen. Nicht sicher, was Sie brauchen? Der Aufbau unten erklärt es in drei Schritten.",
     after: [
       {
         kind: "steps", id: "aufbau", soft: true, title: "So baut sich ein UniFi-Netzwerk auf",
@@ -58,6 +85,17 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
   },
 
   kameras: {
+    hero: { h1: "Überwachungs\u00adkameras für außen und innen – ohne Abo.", text: "Reolink-Kameras mit 4K und KI-Erkennung. Die Aufnahmen bleiben bei Ihnen – auf microSD, Rekorder oder NAS. Auf Wunsch planen, montieren und richten wir alles in Oberösterreich ein.", cta: "Kameras ansehen", ghost: "Planung anfragen",
+      tags: [{ label: "Ohne Kabel", group: "kabellos", pos: "left-[18%]" }, { label: "Außen", group: "aus", pos: "left-1/2" }, { label: "Innen", group: "innen", pos: "left-[82%]" }] },
+    groups: [
+      { key: "kabellos", label: "Akku, Solar & 4G", re: /akku|solar|argus|\bgo\b|4g|lte|kabellos/i },
+      { key: "aus", label: "Außenkameras", re: /RLC|duo|trackmix|poe|außen|outdoor|bullet|dome/i },
+      { key: "innen", label: "Innenkameras", re: /\bE1\b|E1 |innen|indoor/i },
+      { key: "zub", label: "Rekorder & Zubehör", re: /NVR|rekorder|recorder|panel|halterung|zubehör|klingel|doorbell/i },
+    ],
+    trust: [[Ban, "Keine Abo-Kosten", "Aufnahme lokal auf microSD, Rekorder oder NAS – ohne Cloud-Gebühren."], [Wrench, "Planung und Montage", "Wir legen Kamerapositionen fest, verlegen Kabel und richten die App ein."], [BellOff, "Weniger Fehlalarme", "KI unterscheidet Personen, Fahrzeuge und Tiere von Ästen und Regen."]],
+    prodTitle: "Reolink-Kameras, Rekorder und Zubehör",
+    prodLead: "Für Haus, Hof, Hütte und Betrieb. Sie sind unsicher, welche passt? Der Vergleich weiter unten hilft – oder Sie fragen uns direkt.",
     after: [
       {
         kind: "table", id: "strom", soft: true, title: "Welche Stromversorgung passt zu Ihrem Montageort?", lead: "Die wichtigste Frage vor dem Kauf. Wir sehen uns den Ort gerne vorher an.",
@@ -82,6 +120,16 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
   },
 
   nas: {
+    hero: { h1: "Ihre eigene Cloud – zuhause oder im Büro.", text: "Ein NAS sichert PCs und Handys automatisch, hält Fotos und Dateien fürs ganze Team bereit und speichert Kamera-Aufnahmen. Ohne monatliche Abo-Kosten, und die Daten bleiben bei Ihnen.", cta: "NAS-Systeme ansehen", ghost: "Einrichtung anfragen", dark: true,
+      art: [{ img: "/hero/cut-dxp2800.webp", pos: "left-0 h-[46%] z-[1]" }, { img: "/hero/cut-dxp4800-plus.webp", pos: "right-0 h-[44%] z-[1]" }, { img: "/hero/cut-f4-425.webp", pos: "left-1/2 -translate-x-1/2 h-[52%] z-[2]" }],
+      tags: [{ label: "2 Schächte", group: "b2", pos: "left-[15%]" }, { label: "4 Schächte", group: "b4", pos: "left-1/2" }, { label: "Vergleich", href: "vergleich", pos: "left-[85%]" }] },
+    groups: [
+      { key: "b2", label: "2 Schächte", re: /DXP2800|DS2\d\d|2-?Bay|2 Schächte|F2-/i },
+      { key: "b4", label: "4 Schächte", re: /DXP4800|DS4\d\d|DS9\d\d|4-?Bay|4 Schächte|F4-/i },
+    ],
+    trust: [[Download, "Automatische Backups", "PCs, Mac und Handys sichern sich selbst – ohne dass jemand daran denken muss."], [Lock, "Daten bleiben im Haus", "Keine fremden Server, keine monatlichen Cloud-Gebühren."], [Wrench, "Fertig eingerichtet", "Wir bauen Festplatten ein, richten Backups und Zugriff vom Handy ein."]],
+    prodTitle: "NAS von UGREEN, Synology und TerraMaster",
+    prodLead: "Preise für das Gerät. Festplatten stellen wir passend zu Ihrer Datenmenge zusammen – fragen Sie uns nach der richtigen Größe.",
     after: [
       {
         kind: "cards", id: "einsatz", soft: true, title: "Was ein NAS für Sie erledigt",
@@ -117,6 +165,14 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
   },
 
   hotspot: {
+    hero: { h1: "Gäste-WLAN und Richtfunk – ohne Kabel zu graben.", text: "WLAN für Gäste mit Zugangscodes, Outdoor-WLAN für Gastgarten und Hof, und Funkstrecken, die das Netzwerk ins Nebengebäude bringen. Mit UniFi und MikroTik – von uns geplant und ausgerichtet.", cta: "Lösungen ansehen", ctaTarget: "loesungen", ghost: "Beratung anfragen",
+      tags: [{ label: "Access Points", group: "ap", pos: "left-[18%]" }, { label: "Richtfunk", group: "rf", pos: "left-1/2" }, { label: "Gäste-WLAN", href: "loesungen", pos: "left-[82%]" }] },
+    groups: [
+      { key: "ap", label: "Access Points", re: /\bU[67]|access ?point|wifi|wi-fi 7|wand-ap/i },
+      { key: "rf", label: "Richtfunk", re: /wire ?cube|sxt|bridge|richtfunk|60 ?ghz|antenne/i },
+    ],
+    prodTitle: "Access Points und Richtfunk",
+    prodLead: "Von UniFi und MikroTik. Beim Richtfunk sagen wir Ihnen gerne vorab, welches Gerät für Ihre Strecke passt.",
     before: [
       {
         kind: "cards", id: "loesungen", title: "Vier Lösungen, ein Ansprechpartner", lead: "Wir stimmen die Hardware auf Ihren Ort ab, montieren und richten alles ein.",
@@ -153,6 +209,16 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
   },
 
   smarthome: {
+    hero: { h1: "Smart Home zum Nachrüsten – ohne Umbau.", text: "Strom messen, Licht automatisch schalten, sehen, wer klingelt, und das Wetter im Blick: mit Shelly, Reolink, SwitchBot und Ecowitt. Einfach einstecken oder einschrauben – oder wir richten alles für Sie ein.", cta: "Produkte ansehen", ghost: "Einrichtung anfragen",
+      tags: [{ label: "Wetter", group: "wetter", pos: "left-[18%]" }, { label: "Türklingeln", group: "tuer", pos: "left-1/2" }, { label: "Strom messen", group: "strom", pos: "left-[82%]" }] },
+    groups: [
+      { key: "strom", label: "Steckdosen", re: /plug|steckdose|strip|power/i },
+      { key: "licht", label: "Licht", re: /bulb|lampe|licht|glühbirne/i },
+      { key: "tuer", label: "Türklingeln", re: /klingel|doorbell/i },
+      { key: "wetter", label: "Wetter", re: /ecowitt|wetter/i },
+    ],
+    prodTitle: "Smart-Home-Produkte",
+    prodLead: "Alles lässt sich ohne Elektriker nachrüsten. Auf Wunsch richten wir die Apps und Automationen für Sie ein.",
     before: [
       {
         kind: "cards", id: "einsatz", title: "Was Smart Home für Sie erledigt",
@@ -183,6 +249,17 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
   },
 
   "pc-hardware": {
+    hero: { h1: "PCs für Büro und Gaming – fertig gebaut und getestet.", text: "Wir stimmen Prozessor, Mainboard, Arbeitsspeicher und Kühlung aufeinander ab und testen jedes System vor der Übergabe. Für Ihren bestehenden PC gibt es vormontierte Aufrüstkits.", cta: "PCs ansehen", ghost: "Beratung anfragen", dark: true,
+      art: [{ img: "/hero/cut-office.webp", pos: "left-[2%] h-[58%] z-[1]" }, { img: "/hero/cut-kit.webp", pos: "right-0 h-[50%] z-[1]" }, { img: "/hero/cut-gaming.webp", pos: "left-1/2 -translate-x-1/2 h-[74%] z-[2]" }],
+      tags: [{ label: "Office", group: "office", pos: "left-[16%]" }, { label: "Gaming", group: "gaming", pos: "left-1/2" }, { label: "Aufrüstkit", group: "kit", pos: "left-[84%]" }] },
+    groups: [
+      { key: "office", label: "Office-PCs", re: /office|büro/i },
+      { key: "gaming", label: "Gaming-PCs", re: /gaming|gamer|rtx|radeon rx/i },
+      { key: "kit", label: "Aufrüstkits", re: /aufrüst/i },
+    ],
+    trust: [[Cpu, "Komponenten abgestimmt", "Mainboard, CPU, RAM und Kühlung passen zusammen – keine Kompatibilitätsrecherche für Sie."], [Gauge, "Belastungstest vor Auslieferung", "Prozessor und Speicher laufen vor der Übergabe unter Volllast."], [MapPin, "Ansprechpartner in der Region", "Einrichtung, Datenübernahme und Hilfe direkt aus Reichraming."]],
+    prodTitle: "Fertig-PCs und Aufrüstkits",
+    prodLead: "Fertig-PCs werden montiert und getestet ausgeliefert. Aufrüstkits kommen vormontiert mit aktuellem BIOS – Sie setzen sie nur noch in Ihr Gehäuse ein.",
     after: [
       {
         kind: "table", id: "vergleich", title: "Welcher PC passt zu Ihnen?", lead: "Kurz eingeordnet – im Zweifel fragen Sie uns, wir empfehlen ehrlich auch die günstigere Lösung.",
@@ -347,6 +424,23 @@ export function CategoryAdvice({ title, text, button, onRequest }: { title: stri
           </button>
         </div>
       </div>
+    </section>
+  );
+}
+
+export function TrustStrip({ items }: { items?: [React.ElementType, string, string][] }) {
+  if (!items || !items.length) return null;
+  return (
+    <section aria-label="Vorteile" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      {items.map(([Icon, t, d]) => (
+        <div key={t} className="flex gap-4 items-start">
+          <span className="grid place-items-center w-11 h-11 rounded-xl bg-[#ab0310]/[.08] text-[#ab0310] shrink-0"><Icon className="w-5 h-5" /></span>
+          <div>
+            <h3 className="font-display font-medium text-[17px] text-[#111216]">{t}</h3>
+            <p className="text-slate-600 mt-1">{d}</p>
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
