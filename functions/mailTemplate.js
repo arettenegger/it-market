@@ -103,10 +103,10 @@ export function renderMail(m) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f2f4">
     <tr><td align="center" style="padding:24px 12px">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border-collapse:separate">
-        <tr><td style="background:#0c0d10;padding:22px 32px">
+        <tr><td style="background:#ffffff;padding:22px 32px;border-bottom:1px solid ${LINE}">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-            <td><a href="${SITE}"><img src="${SITE}/email/logo-weiss.png" width="119" height="48" alt="IT-MARKET" style="display:block;border:0"></a></td>
-            <td align="right" style="font:13px Arial,Helvetica,sans-serif;color:#b9bac2">${esc(m.date)}</td>
+            <td><a href="${SITE}"><img src="${SITE}/email/logo.png" width="119" height="48" alt="IT-MARKET" style="display:block;border:0"></a></td>
+            <td align="right" style="font:13px Arial,Helvetica,sans-serif;color:${MUTED}">${esc(m.date)}</td>
           </tr></table>
         </td></tr>
         <tr><td style="height:4px;background:${RED};line-height:4px;font-size:0">&nbsp;</td></tr>
