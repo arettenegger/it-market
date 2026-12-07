@@ -9,10 +9,8 @@ import {
   Sparkles, Wrench, Headphones, Award, ShoppingBag, Heart,
   Info, Check, ArrowRight, PhoneCall, Layers, Zap, Wifi, ChevronRight, X
 } from "lucide-react";
-import PcConfigurator from "./PcConfigurator";
-import NetworkSections from "./NetworkSections";
-import WirelessSections from "./WirelessSections";
 import CameraSvg from "./CameraSvg";
+import { CATEGORY_CONTENT, ContentBlock, CategoryFaq, CategoryAdvice } from "./CategoryContent";
 
 interface CategoryPageProps {
   categoryId: string; // e.g. "pc-hardware", "netzwerke", "hotspot", "nas", "kameras", "smarthome"
@@ -66,6 +64,7 @@ export default function CategoryPage({
   // Live-Kategorie (Admin) hat Vorrang, sonst statische Fallback-Daten.
   const categoryInfo = category || CATEGORIES.find(c => c.id === categoryId) || CATEGORIES[0];
   const categoryName = categoryInfo.name;
+  const content = CATEGORY_CONTENT[categoryId];
 
   // Filter products for this category
   const filteredProducts = products.filter(p => {
@@ -291,7 +290,7 @@ export default function CategoryPage({
             </p>
             <div className="flex flex-wrap gap-3">
               <button
-                onClick={() => document.getElementById(categoryId === "hotspot" && !filteredProducts.length ? "kategorie-loesungen" : "kategorie-produkte")?.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => document.getElementById(categoryId === "hotspot" && !filteredProducts.length ? "loesungen" : "kategorie-produkte")?.scrollIntoView({ behavior: "smooth" })}
                 className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-[#ab0310]/25 transition-colors flex items-center gap-2 cursor-pointer"
               >
                 {categoryId === "hotspot" && !filteredProducts.length ? "Unsere Lösungen ansehen" : "Produkte ansehen"} <ArrowRight className="w-4 h-4" />
@@ -348,65 +347,8 @@ export default function CategoryPage({
         </div>
       </section>
 
-      {/* SECTION 1: Service & Dienstleistungen Explanation — für Hotspot in WirelessSections verschoben */}
-      {categoryId !== "hotspot" && (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-sm font-semibold text-[#ab0310]">
-            Dienstleistung & Service
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-semibold font-display text-[#111216] mt-2">
-            Warum IT-MARKET für {categoryName}?
-          </h2>
-          <p className="text-slate-600 text-lg mt-3">
-            Wir liefern nicht nur einzelne Kartons, sondern durchdachte Gesamtlösungen inklusive Vorinstallation und technischem Support.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {services.features.map((feat, idx) => {
-            const IconComp = feat.icon;
-            return (
-              <div 
-                key={idx}
-                className="bg-slate-50 p-7 rounded-3xl border border-black/[.06] hover:bg-white hover:shadow-[0_20px_50px_-30px_rgba(17,18,22,.45)] transition-all group"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-[#ab0310]/[.08] flex items-center justify-center text-[#ab0310] mb-5">
-                  <IconComp className="w-6 h-6" />
-                </div>
-                <h3 className="font-semibold font-display text-[#111216] text-xl mb-2">
-                  {feat.title}
-                </h3>
-                <p className="text-slate-600 text-[15px] leading-relaxed">
-                  {feat.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-      )}
-
-      {/* SECTION 2: PC-Konfigurator (Specifically embedded on PC-Hardware) */}
-      {categoryId === "pc-hardware" && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <PcConfigurator onAddToCart={onAddToCart} onOpenCallback={onOpenCallback} configData={configuratorData} />
-        </div>
-      )}
-
-      {/* SECTION 2B: Network Infrastructure Sections (IT-Market Standard for Netzwerke) */}
-      {categoryId === "netzwerke" && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <NetworkSections onOpenCallback={onOpenCallback} />
-        </div>
-      )}
-
-      {/* SECTION 2C: Wireless & Hotspot Service Landing (Dienstleistung, keine Produkte) */}
-      {categoryId === "hotspot" && (
-        <div id="kategorie-loesungen" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <WirelessSections onOpenCallback={onOpenCallback} />
-        </div>
-      )}
+      {/* Erklär-Abschnitte vor den Produkten (Hotspot, Smart Home) */}
+      {content?.before?.map((blk) => <React.Fragment key={blk.id}><ContentBlock b={blk} serviceOptions={configuratorData?.serviceOptions} /></React.Fragment>)}
 
       {/* SECTION 3: Produkte – helle Bühne, Filter nach Marke, Sortierung.
           Bei reinen Dienstleistungs-Kategorien (Hotspot) nur, wenn Produkte vorhanden sind. */}
@@ -514,7 +456,13 @@ export default function CategoryPage({
                         {product.name}
                       </h3>
                     </a>
-                    {(product.shortDescription && product.shortDescription.trim())
+                    {Array.isArray(product.features) && product.features.filter(Boolean).length > 0 ? (
+                      <ul className="mt-3 grid gap-1.5">
+                        {product.features.filter(Boolean).slice(0, 3).map((f, i) => (
+                          <li key={i} className="flex gap-2 text-[15px] text-slate-600 leading-snug"><Check className="w-4 h-4 text-[#c8102e] shrink-0 mt-0.5" />{f}</li>
+                        ))}
+                      </ul>
+                    ) : (product.shortDescription && product.shortDescription.trim())
                       ? (descriptionHasHtml(product.shortDescription)
                           ? <div className="card-desc-fade mt-2 text-[15px] text-slate-600 leading-snug max-h-[110px] overflow-hidden">
                               <ProductDescription text={product.shortDescription} className="text-[15px] text-slate-600 leading-snug" />
@@ -541,13 +489,21 @@ export default function CategoryPage({
                       </button>
                     </div>
 
+                    <div className="mt-4 grid grid-cols-1 gap-2">
                     <button
                       onClick={() => onAddToCart(product)}
-                      className="mt-4 w-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold py-3 px-4 rounded-full shadow-md shadow-[#ab0310]/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+                      className="w-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold py-3 px-4 rounded-full shadow-md shadow-[#ab0310]/20 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
                     >
                       <ShoppingBag className="w-4 h-4" />
                       <span>In den Warenkorb</span>
                     </button>
+                    <button
+                      onClick={() => onOpenCallback(`Angebot mit Einrichtung: ${product.name}`)}
+                      className="w-full border border-black/15 hover:border-[#5b3df5] text-[#111216] font-semibold py-3 px-4 rounded-full transition-colors cursor-pointer"
+                    >
+                      Mit Einrichtung
+                    </button>
+                    </div>
                   </div>
                 </article>
               );
@@ -559,26 +515,15 @@ export default function CategoryPage({
       </section>
       )}
 
-      {/* Advisory Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="glow-dark text-white rounded-[28px] p-8 sm:p-10 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-xl font-extrabold font-display text-white">
-              Sonderkonfiguration oder Geschäftskunden-Anfrage?
-            </h3>
-            <p className="text-slate-400 text-xs sm:text-sm max-w-2xl">
-              Wir erstellen maßgeschneiderte Angebote für Behörden, KMUs und B2B-Kunden mit individuellen Zahlungszielen und Rabattstaffeln.
-            </p>
-          </div>
-
-          <button
-            onClick={() => onOpenCallback(`B2B Sonderanfrage für ${categoryName}`)}
-            className="bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all shrink-0 cursor-pointer"
-          >
-            Sonderangebot anfordern
-          </button>
-        </div>
-      </div>
+      {/* Erklär-Abschnitte nach den Produkten, Fragen, Beratung (Redesign-Prototyp) */}
+      {content?.after.map((blk) => <React.Fragment key={blk.id}><ContentBlock b={blk} serviceOptions={configuratorData?.serviceOptions} /></React.Fragment>)}
+      {content && <CategoryFaq title={content.faqTitle} faq={content.faq} />}
+      <CategoryAdvice
+        title={content?.advice.title || `${categoryName} planen und einrichten lassen`}
+        text={content?.advice.text || "Wir beraten Sie persönlich, stellen die passende Hardware zusammen und richten alles bei Ihnen ein. Den Preis nennen wir Ihnen nach dem kostenlosen Erstgespräch."}
+        button={content?.advice.button}
+        onRequest={() => onOpenCallback(`Beratung: ${categoryName}`)}
+      />
 
       {selectedProductForModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
