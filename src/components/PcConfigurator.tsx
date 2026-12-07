@@ -9,16 +9,7 @@ interface PcConfiguratorProps {
   configData?: ConfiguratorData;
 }
 
-// Merchant-Listing-Angaben für Google (Rückgabe & Versand) – hoisted, unveränderlich.
 const PC_HARDWARE_IMAGE = "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=800&auto=format&fit=crop";
-const MERCHANT_RETURN_LD = {
-  "@type": "MerchantReturnPolicy",
-  applicableCountry: "AT",
-  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-  merchantReturnDays: 14,
-  returnMethod: "https://schema.org/ReturnByMail",
-  returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
-};
 export default function PcConfigurator({ onAddToCart, onOpenCallback, configData }: PcConfiguratorProps) {
   const data = configData || DEFAULT_CONFIGURATOR_DATA;
 
@@ -137,8 +128,7 @@ export default function PcConfigurator({ onAddToCart, onOpenCallback, configData
           "availability": "https://schema.org/BackOrder",
           "url": "https://it-market.at/kategorie/pc-hardware",
           "itemCondition": "https://schema.org/NewCondition",
-          "seller": { "@type": "Organization", "name": "IT-MARKET" },
-          "hasMerchantReturnPolicy": MERCHANT_RETURN_LD
+          "seller": { "@type": "Organization", "name": "IT-MARKET" }
         }
       }
     }))

@@ -64,15 +64,6 @@ const CATEGORY_IMAGES = {
 };
 const DEFAULT_PRODUCT_IMAGE = "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=800&auto=format&fit=crop";
 
-// Merchant-Listing-Angaben für Google (Rückgabe & Versand).
-const MERCHANT_RETURN_LD = {
-  "@type": "MerchantReturnPolicy",
-  applicableCountry: "AT",
-  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-  merchantReturnDays: 14,
-  returnMethod: "https://schema.org/ReturnByMail",
-  returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
-};
 
 // Echtes <lastmod>: gültiges ISO-/Datums-Feld -> Datumsteil, sonst Build-Datum (TODAY).
 function toLastmod(value) {
@@ -275,7 +266,6 @@ function productLdJson(p, canonical) {
       itemCondition: "https://schema.org/NewCondition",
       availability: p.inStock ? "https://schema.org/BackOrder" : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: "IT-MARKET" },
-      hasMerchantReturnPolicy: MERCHANT_RETURN_LD,
     },
   };
   // image ist Pflicht für Merchant-Listings – ohne eigenes Produktbild das Kategoriebild nutzen.
