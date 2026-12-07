@@ -241,7 +241,7 @@ export default function CategoryPage({
     <div className="min-h-screen bg-slate-50/60 pb-16">
       
       {/* Category Subpage Hero Banner */}
-      <div className="bg-slate-950 text-white relative overflow-hidden pt-20 pb-28 sm:pt-28 sm:pb-36 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div className="glow-dark text-white relative overflow-hidden pt-20 pb-28 sm:pt-28 sm:pb-36 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
         {["netzwerke", "hotspot", "nas", "kameras", "nvr", "pc-hardware", "smarthome", "smart-home"].includes(categoryId) && (
           <div className="absolute inset-0 z-0">
             {(categoryId === "smarthome" || categoryId === "smart-home") && configuratorData?.smartHomeBannerVideo && !videoError ? (
