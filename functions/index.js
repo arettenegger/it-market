@@ -13,8 +13,8 @@ initializeApp();
 const SMTP_PASSWORD = defineSecret("SMTP_PASSWORD");
 const MAIL_FROM = defineString("MAIL_FROM", { default: "support@it-market.at" });
 const MAIL_TO = defineString("MAIL_TO", { default: "support@it-market.at" });
-const SMTP_HOST = defineString("SMTP_HOST", { default: "smtp.exg7.exghost.com" });
-const SMTP_PORT = defineString("SMTP_PORT", { default: "465" });
+const SMTP_HOST = defineString("SMTP_HOST", { default: "smtp.ch.exg7.exghost.com" });
+const SMTP_PORT = defineString("SMTP_PORT", { default: "587" });
 // Anmeldename beim Mailserver, falls abweichend vom Absender (z. B. Brevo-SMTP-Login). Leer = MAIL_FROM.
 const SMTP_USER = defineString("SMTP_USER", { default: "" });
 

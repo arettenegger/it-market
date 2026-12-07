@@ -25,7 +25,7 @@ Im Browser mit dem Google-Konto anmelden, dem das Firebase-Projekt gehört.
 ## 3. Einstellungen prüfen
 
 `functions\.env` enthält Region (`APP_REGION=europe-west3`, Frankfurt), Absender,
-Empfänger und den Mailserver (AppRiver: `smtp.exg7.exghost.com`, Port 465).
+Empfänger und den Mailserver (AppRiver: `smtp.ch.exg7.exghost.com`, Port 587).
 Mehrere Empfänger bei `MAIL_TO` mit Komma trennen.
 
 ## 4. Pakete installieren
