@@ -41,15 +41,54 @@
     <!-- Strukturierte Daten für Suchmaschinen -->
     <script type="application/ld+json">
       {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "IT-MARKET",
-        "url": "https://it-market.at/",
-        "logo": "https://it-market.at/favicon.svg",
-        "description": "IT-MARKET: IP-Kameras, Netzwerktechnik, NAS-Systeme, Hotspot-Lösungen, PC-Hardware und Smart-Home. Unverbindliches Angebot per E-Mail anfordern.",
-        "areaServed": "AT"
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "IT-MARKET",
+    "url": "https://it-market.at/",
+    "logo": "https://it-market.at/logo.png",
+    "description": "IT-MARKET: IP-Kameras, Netzwerktechnik, NAS-Systeme, Hotspot-Lösungen, PC-Hardware und Smart-Home. Unverbindliches Angebot per E-Mail anfordern.",
+    "areaServed": "AT",
+    "@id": "https://it-market.at/#organization",
+    "legalName": "IT Service Rettenegger",
+    "telephone": "+43725521100",
+    "email": "support@it-market.at",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sulzbachstraße 2",
+      "postalCode": "4462",
+      "addressLocality": "Reichraming",
+      "addressRegion": "Oberösterreich",
+      "addressCountry": "AT"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+43725521100",
+      "email": "support@it-market.at",
+      "availableLanguage": [
+        "de"
+      ],
+      "areaServed": "AT",
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "18:00"
       }
-    </script>
+    },
+    "sameAs": [
+      "https://www.facebook.com/bewachtundvernetzt",
+      "https://www.instagram.com/support1085/",
+      "https://www.youtube.com/@BewachtVernetzt"
+    ]
+  }
+  </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -60,45 +99,65 @@
       }
     </script>
     <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ElectronicsStore",
+    "@id": "https://it-market.at/#localbusiness",
+    "name": "IT-MARKET",
+    "legalName": "IT Service Rettenegger",
+    "description": "Premium-Shop für IP-Kameras, Netzwerktechnik, DSGVO-konforme WLAN-Hotspots, Outdoor-WLAN & Richtfunk, NAS-Systeme, PC-Hardware und Smart-Home mit individuellem Angebotsservice.",
+    "url": "https://it-market.at/",
+    "logo": "https://it-market.at/logo.png",
+    "image": "https://it-market.at/logo.png",
+    "telephone": "+43725521100",
+    "email": "support@it-market.at",
+    "founder": {
+      "@type": "Person",
+      "name": "Doris Rettenegger"
+    },
+    "priceRange": "€€",
+    "currenciesAccepted": "EUR",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sulzbachstraße 2",
+      "postalCode": "4462",
+      "addressLocality": "Reichraming",
+      "addressRegion": "Oberösterreich",
+      "addressCountry": "AT"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 47.8342,
+      "longitude": 14.4869
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Österreich"
+    },
+    "sameAs": [
+      "https://www.facebook.com/bewachtundvernetzt",
+      "https://www.instagram.com/support1085/",
+      "https://www.youtube.com/@BewachtVernetzt"
+    ],
+    "openingHoursSpecification": [
       {
-        "@context": "https://schema.org",
-        "@type": "ElectronicsStore",
-        "@id": "https://it-market.at/#localbusiness",
-        "name": "IT-MARKET",
-        "legalName": "IT Service Rettenegger",
-        "description": "Premium-Shop für IP-Kameras, Netzwerktechnik, DSGVO-konforme WLAN-Hotspots, Outdoor-WLAN & Richtfunk, NAS-Systeme, PC-Hardware und Smart-Home mit individuellem Angebotsservice.",
-        "url": "https://it-market.at/",
-        "logo": "https://it-market.at/logo.png",
-        "image": "https://it-market.at/logo.png",
-        "telephone": "+43725521100",
-        "email": "support@it-market.at",
-        "founder": { "@type": "Person", "name": "Doris Rettenegger" },
-        "priceRange": "€€",
-        "currenciesAccepted": "EUR",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Sulzbachstraße 2",
-          "postalCode": "4462",
-          "addressLocality": "Reichraming",
-          "addressRegion": "Oberösterreich",
-          "addressCountry": "AT"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 47.8342,
-          "longitude": 14.4869
-        },
-        "areaServed": {
-          "@type": "Country",
-          "name": "Österreich"
-        },
-        "sameAs": [
-          "https://www.facebook.com/bewachtundvernetzt",
-          "https://www.instagram.com/support1085/",
-          "https://www.youtube.com/@BewachtVernetzt"
-        ]
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "18:00"
       }
-    </script>
+    ],
+    "parentOrganization": {
+      "@id": "https://it-market.at/#organization"
+    }
+  }
+  </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
