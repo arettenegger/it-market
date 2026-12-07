@@ -165,7 +165,7 @@ export default function Header({
     { label: "PC-Hardware", cat: "PC-Hardware", hint: "Office- und Gaming-PCs" },
   ];
   const navLink = (active: boolean) =>
-    `px-3 py-2 rounded-lg text-base font-normal whitespace-nowrap no-underline transition-colors cursor-pointer ${active ? "text-[#ab0310] bg-black/[.04]" : "text-[#111216] hover:bg-black/[.04]"}`;
+    `px-2.5 xl:px-3 py-2 rounded-lg text-[15px] xl:text-base font-normal whitespace-nowrap no-underline transition-colors cursor-pointer ${active ? "text-[#ab0310] bg-black/[.04]" : "text-[#111216] hover:bg-black/[.04]"}`;
   const goHome = (section: string) => {
     setIsMobileMenuOpen(false);
     if (onNavigatePage) onNavigatePage("home", section);
@@ -250,19 +250,19 @@ export default function Header({
       )}
 
       {/* Sticky Premium Header */}
-      <header id="main-header" className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 transition-all duration-300">
-        {/* Infoband (Prototyp): Region links, Kontakt rechts */}
-        <div className="hidden md:block bg-black text-white/80 text-[13px]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+      {/* Infoband (Prototyp): Region links, Kontakt rechts */}
+        <div className="bg-black text-white/80 text-[13px]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-0 md:h-9 flex flex-col md:flex-row md:items-center justify-between gap-1.5 md:gap-4">
             <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Persönlich vor Ort im Bezirk Steyr-Land</span>
-            <span className="flex items-center gap-5">
+            <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <a href="tel:+43725521100" className="flex items-center gap-1.5 hover:text-white"><Phone className="w-3.5 h-3.5" /> +43 7255 211 00</a>
               <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 hover:text-white"><Mail className="w-3.5 h-3.5" /> support@it-market.at</a>
-              <button onClick={() => setIsAccountOpen(true)} className="flex items-center gap-1.5 hover:text-white cursor-pointer"><User className="w-3.5 h-3.5" /> {isLoggedIn ? userName : "Konto"}</button>
-              <button onClick={onOpenAdmin} className="flex items-center gap-1.5 text-white/50 hover:text-white cursor-pointer" title="Admin-Bereich öffnen"><Settings className="w-3.5 h-3.5" /> Admin</button>
+              <button onClick={() => setIsAccountOpen(true)} className="hidden md:flex items-center gap-1.5 hover:text-white cursor-pointer"><User className="w-3.5 h-3.5" /> {isLoggedIn ? userName : "Konto"}</button>
+              <button onClick={onOpenAdmin} className="hidden md:flex items-center gap-1.5 text-white/50 hover:text-white cursor-pointer" title="Admin-Bereich öffnen"><Settings className="w-3.5 h-3.5" /> Admin</button>
             </span>
           </div>
         </div>
+      <header id="main-header" className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center gap-4 h-16 md:h-[72px]">
             {/* Logo */}
@@ -274,7 +274,7 @@ export default function Header({
             </div>
 
             {/* Hauptnavigation (Redesign): Leistungen, Produkte-Menü, Berater, Ratgeber, Über uns, Kontakt */}
-            <nav className="hidden xl:flex items-center gap-1 ml-auto" aria-label="Hauptnavigation">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto" aria-label="Hauptnavigation">
               {[
                 { label: "Leistungen", href: "/#kategorien", go: () => goHome("kategorien") },
               ].map((l) => (
@@ -316,7 +316,7 @@ export default function Header({
               </a>
 
               {/* Suche (nur bis lg; ab xl in der Kategorie-Leiste) */}
-              <div ref={searchRef} className="relative xl:hidden">
+              <div ref={searchRef} className="relative lg:hidden">
                 {isSearchOpen ? (
                   <div className="flex items-center bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5 w-60 md:w-80 transition-all duration-300">
                     <Search className="w-4 h-4 text-gray-400 mr-2 flex-shrink-0" />
@@ -363,7 +363,7 @@ export default function Header({
               {/* Warenkorb (Angebotsanfrage) */}
               <button
                 onClick={onOpenCart}
-                className="xl:hidden relative p-2 rounded-full text-slate-700 hover:text-[#111216] hover:bg-black/[.04] transition-colors cursor-pointer"
+                className="lg:hidden relative p-2 rounded-full text-slate-700 hover:text-[#111216] hover:bg-black/[.04] transition-colors cursor-pointer"
                 aria-label={`Warenkorb öffnen${cartTotalItems ? `, ${cartTotalItems} Artikel` : ""}`}
               >
                 <ShoppingBag className="w-5 h-5" />
@@ -374,7 +374,7 @@ export default function Header({
 
               <button
                 onClick={onOpenCallback}
-                className="hidden lg:inline-flex items-center bg-[#ab0310] hover:bg-[#86020c] text-white font-display font-medium text-base px-6 h-12 rounded-lg transition-colors cursor-pointer whitespace-nowrap ml-2"
+                className="hidden lg:inline-flex items-center bg-[#ab0310] hover:bg-[#86020c] text-white font-display font-medium text-[15px] xl:text-base px-4 xl:px-6 h-12 rounded-lg transition-colors cursor-pointer whitespace-nowrap ml-2"
               >
                 Erstberatung anfragen
               </button>
@@ -382,7 +382,7 @@ export default function Header({
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="xl:hidden p-2 text-gray-600 hover:text-blue-600 hover:bg-gray-50 rounded-full transition-all cursor-pointer"
+                className="lg:hidden w-11 h-11 grid place-items-center border border-black/10 rounded-[10px] text-[#111216] hover:bg-black/[.04] transition-colors cursor-pointer"
                 aria-label="Menü umschalten"
               >
                 {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -392,22 +392,22 @@ export default function Header({
         </div>
 
         {/* Kategorie-Leiste mit Suche und Warenkorb (Desktop) */}
-        <div className="hidden xl:block">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 h-[60px]">
-            <nav className="flex items-center gap-1 overflow-x-auto" aria-label="Kategorien">
+        <div className="border-t border-black/5 lg:border-t-0">
+          <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex items-center gap-1 h-12 lg:h-[60px]">
+            <nav className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-w-0" aria-label="Kategorien">
               {CATEGORY_LINKS.map((c) => {
                 const active = currentPage === "category" && !!selectedCategory && (selectedCategory.toLowerCase().includes(c.cat.toLowerCase()) || c.cat.toLowerCase().includes(selectedCategory.toLowerCase()));
                 return (
                   <a key={c.cat} href={"/kategorie/" + categoryIdFromName(c.cat)} onClick={(e) => { e.preventDefault(); onSelectCategory?.(c.cat); }}
                     aria-current={active ? "page" : undefined}
-                    className={`whitespace-nowrap px-3.5 py-2 rounded-lg text-[15px] font-medium no-underline transition-colors ${active ? "text-[#ab0310] bg-black/[.04]" : "text-[#111216] hover:bg-black/[.04]"}`}>
+                    className={`whitespace-nowrap px-3 lg:px-3.5 py-2 rounded-lg text-sm lg:text-[15px] font-medium no-underline transition-colors ${active ? "text-[#ab0310] bg-black/[.04]" : "text-[#111216] hover:bg-black/[.04]"}`}>
                     {c.label}
                   </a>
                 );
               })}
             </nav>
-            <div ref={searchRef2} className="relative ml-auto">
-              <label className="flex items-center gap-3 w-[300px] h-12 px-5 rounded-full bg-black/[.06] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#5b3df5]/30 transition-colors">
+            <div ref={searchRef2} className="relative ml-auto hidden lg:block shrink-0">
+              <label className="flex items-center gap-3 w-[230px] xl:w-[300px] h-12 px-5 rounded-full bg-black/[.06] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#5b3df5]/30 transition-colors">
                 <Search className="w-[18px] h-[18px] text-slate-500 shrink-0" />
                 <input
                   type="search"
@@ -423,7 +423,7 @@ export default function Header({
             </div>
             <button
               onClick={onOpenCart}
-              className="relative ml-2 w-12 h-12 rounded-full flex items-center justify-center text-[#111216] hover:bg-black/[.06] transition-colors cursor-pointer"
+              className="relative ml-2 w-12 h-12 rounded-full hidden lg:flex items-center justify-center text-[#111216] hover:bg-black/[.06] transition-colors cursor-pointer"
               aria-label={`Warenkorb öffnen${cartTotalItems ? `, ${cartTotalItems} Artikel` : ""}`}
               title="Warenkorb"
             >
@@ -437,7 +437,7 @@ export default function Header({
 
         {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
-          <div className="xl:hidden fixed inset-x-0 top-16 bg-white/95 backdrop-blur-xl border-b border-black/5 shadow-2xl z-40 max-h-[calc(100vh-4rem)] overflow-y-auto animate-fadeIn">
+          <div className="lg:hidden absolute inset-x-0 top-full bg-white border-b border-black/5 shadow-2xl z-40 max-h-[calc(100vh-7rem)] overflow-y-auto animate-fadeIn">
             <div className="px-4 pt-3 pb-8 space-y-2">
               {menuBarItems.map((item, idx) => {
                 if (item.type === "cart") {

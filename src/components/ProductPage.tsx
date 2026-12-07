@@ -45,6 +45,14 @@ export default function ProductPage({
   const [qty, setQty] = useState(1);
   const [showBar, setShowBar] = useState(false);
   const buyRef = useRef<HTMLDivElement>(null);
+  // Sprungmarken kleben direkt unter der Kopfzeile – deren Höhe hängt von der Bildschirmbreite ab.
+  const [headerH, setHeaderH] = useState(64);
+  useEffect(() => {
+    const m = () => setHeaderH(document.getElementById("main-header")?.offsetHeight || 64);
+    m();
+    window.addEventListener("resize", m);
+    return () => window.removeEventListener("resize", m);
+  }, []);
   useEffect(() => {
     setQty(1);
     const onScroll = () => {
@@ -253,7 +261,7 @@ export default function ProductPage({
 
       {/* Sprungmarken */}
       {anchors.length > 1 && (
-        <nav aria-label="Abschnitte" className="sticky top-16 md:top-[108px] xl:top-[168px] z-30 mt-12 bg-white/90 backdrop-blur-xl border-y border-black/5">
+        <nav aria-label="Abschnitte" style={{ top: headerH }} className="sticky z-30 mt-12 bg-white/90 backdrop-blur-xl border-y border-black/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-2">
             {anchors.map((a) => (
               <a key={a.id} href={`#${a.id}`} className="whitespace-nowrap px-4 py-2 rounded-full text-[15px] font-medium text-slate-700 hover:text-[#ab0310] hover:bg-black/[.04]">{a.label}</a>
