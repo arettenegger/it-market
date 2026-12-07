@@ -1,5 +1,5 @@
 import React from "react";
-import { Shield, Facebook, Instagram, Linkedin, Youtube, ArrowUp, Settings } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube, Settings } from "lucide-react";
 import { categoryIdFromName } from "../lib/slug";
 
 interface FooterProps {
@@ -56,159 +56,88 @@ export default function Footer({
     }
   };
 
-  const footerLinks = {
-    shop: [
-      { name: "PC-Hardware", categoryName: "PC-Hardware" },
-      { name: "Netzwerke", categoryName: "Netzwerke" },
-      { name: "Hotspot & Wireless", categoryName: "Hotspot & Wireless-Lösungen" },
-      { name: "NAS-Systeme", categoryName: "NAS-Systeme" },
-      { name: "IP-Kameras", categoryName: "IP-Kameras" },
-      { name: "Smart-Home", categoryName: "Smart-Home" }
-    ],
-    unternehmen: [
-      { name: "Über uns", targetId: "warum-wir" },
-      { name: "Kontakt", targetId: "newsletter" },
-      { name: "Blog & Ratgeber", targetId: "ratgeber" }
-    ]
-  };
+  const products = [
+    { name: "IP-Kameras", categoryName: "IP-Kameras" },
+    { name: "Netzwerk & WLAN", categoryName: "Netzwerke" },
+    { name: "NAS & eigene Cloud", categoryName: "NAS-Systeme" },
+    { name: "Smart Home", categoryName: "Smart-Home" },
+    { name: "Hotspot & Richtfunk", categoryName: "Hotspot & Wireless-Lösungen" },
+    { name: "PC-Hardware", categoryName: "PC-Hardware" },
+  ];
+  const go = (e: React.MouseEvent, fn: () => void) => { e.preventDefault(); fn(); };
+  const link = "hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left";
+  const social = [
+    { href: "https://www.youtube.com/@BewachtVernetzt", label: "YouTube-Kanal bewacht und vernetzt", Icon: Youtube },
+    { href: "https://www.facebook.com/bewachtundvernetzt", label: "Facebook-Seite", Icon: Facebook },
+    { href: "https://www.instagram.com/support1085/", label: "Instagram", Icon: Instagram },
+    { href: "https://www.linkedin.com/in/andreas-rettenegger-b026193aa/", label: "LinkedIn", Icon: Linkedin },
+  ];
 
   return (
-    <footer className="glow-dark text-white/60 pt-16 pb-12 border-t border-white/5 relative">
-      
-      {/* Scroll-to-top button */}
-      <button 
-        onClick={handleScrollToTop}
-        className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg hover:shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
-        aria-label="Zum Seitenanfang scrollen"
-      >
-        <ArrowUp className="w-5 h-5 animate-pulse-subtle" />
-      </button>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Core Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12 text-left">
-          
-          {/* Logo & Info column */}
-          <div className="col-span-2 flex flex-col items-start justify-start">
-
-
-            <p className="text-xs text-slate-500 leading-relaxed max-w-sm mb-6">
-              IT-MARKET ist Ihr kompetenter Premium-Shop für PC-Hardware, Netzwerke, Hotspot & Wireless-Lösungen, NAS-Systeme, IP-Kameras und Smart-Home-Lösungen mit individuellem Angebotsservice.
-            </p>
-
-            {/* Social Icons row */}
-            <div className="flex gap-3">
-              <a href="https://www.facebook.com/bewachtundvernetzt" target="_blank" rel="noreferrer" className="p-2.5 bg-white/[.06] border border-white/10 hover:bg-[#ab0310] hover:text-white rounded-full transition-all" aria-label="Facebook Link">
-                <Facebook className="w-4.5 h-4.5" />
-              </a>
-              <a href="https://www.instagram.com/support1085/" target="_blank" rel="noreferrer" className="p-2.5 bg-white/[.06] border border-white/10 hover:bg-[#ab0310] hover:text-white rounded-full transition-all" aria-label="Instagram Link">
-                <Instagram className="w-4.5 h-4.5" />
-              </a>
-              <a href="https://www.linkedin.com/in/andreas-rettenegger-b026193aa/" target="_blank" rel="noreferrer" className="p-2.5 bg-white/[.06] border border-white/10 hover:bg-[#ab0310] hover:text-white rounded-full transition-all" aria-label="LinkedIn Link">
-                <Linkedin className="w-4.5 h-4.5" />
-              </a>
-              <a href="https://www.youtube.com/@BewachtVernetzt" target="_blank" rel="noreferrer" className="p-2.5 bg-white/[.06] border border-white/10 hover:bg-[#ab0310] hover:text-white rounded-full transition-all" aria-label="YouTube Link">
-                <Youtube className="w-4.5 h-4.5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Shop Column */}
-          <div className="flex flex-col col-span-2 sm:col-span-1 lg:col-span-2">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-display mb-4">Shop & Kategorien</h4>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs">
-              {footerLinks.shop.map((link, i) => (
-                <a
-                  key={i}
-                  href={`/kategorie/${categoryIdFromName(link.categoryName)}/`}
-                  onClick={(e) => { e.preventDefault(); handleCategoryClick(link.categoryName); }}
-                  className="hover:text-white transition-colors text-left cursor-pointer no-underline text-slate-400"
-                >
-                  {link.name}
+    <footer className="bg-black text-[#b9bac2] text-[16px]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10">
+          <div>
+            <a href="/" onClick={(e) => go(e, handleScrollToTop)} aria-label="IT-MARKET Startseite" className="inline-block">
+              <img src="/logo-it-market-weiss.webp" alt="IT-MARKET" width={139} height={56} className="h-14 w-auto" />
+            </a>
+            <p className="mt-3.5 max-w-[36ch]">Shop und Montage-Service von IT-Service Rettenegger, Reichraming.</p>
+            <div className="flex gap-2.5 mt-4">
+              {social.map(({ href, label, Icon }) => (
+                <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={label}
+                  className="grid place-items-center w-11 h-11 border border-[#2a2b33] rounded-[10px] text-[#b9bac2] hover:text-white hover:border-white/40 transition-colors">
+                  <Icon className="w-5 h-5" />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Unternehmen Column */}
-          <div className="flex flex-col">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-display mb-4">Unternehmen</h4>
-            <div className="flex flex-col gap-2 text-xs">
-              {footerLinks.unternehmen.map((link, i) => (
-                <button
-                  key={i}
-                  onClick={() => {
-                    if (link.name === "Über uns") {
-                      if (onOpenAbout) {
-                        onOpenAbout();
-                      } else if (onNavigatePage) {
-                        onNavigatePage("about");
-                      }
-                    } else if (link.name === "Kontakt") {
-                      if (onOpenKontakt) {
-                        onOpenKontakt();
-                      } else if (onNavigatePage) {
-                        onNavigatePage("kontakt");
-                      } else {
-                        handleLinkClick(link.targetId);
-                      }
-                    } else {
-                      handleLinkClick(link.targetId);
-                    }
-                  }}
-                  className="hover:text-white transition-colors text-left cursor-pointer"
-                >
-                  {link.name}
-                </button>
+          <div>
+            <h3 className="font-display font-medium text-white text-base mb-3">Produkte</h3>
+            <ul className="grid gap-2">
+              {products.map((p) => (
+                <li key={p.name}><a href={"/kategorie/" + categoryIdFromName(p.categoryName)} onClick={(e) => go(e, () => handleCategoryClick(p.categoryName))} className={link}>{p.name}</a></li>
               ))}
-            </div>
+            </ul>
           </div>
 
+          <div>
+            <h3 className="font-display font-medium text-white text-base mb-3">Service</h3>
+            <ul className="grid gap-2">
+              <li><a href="/#kategorien" onClick={(e) => go(e, () => handleLinkClick("kategorien"))} className={link}>Beratung &amp; Montage</a></li>
+              <li><a href="/#konfigurator" onClick={(e) => go(e, () => handleLinkClick("konfigurator"))} className={link}>Kamera-Berater</a></li>
+              <li><a href="/blog" onClick={(e) => go(e, () => handleLinkClick("ratgeber"))} className={link}>Ratgeber</a></li>
+              <li><a href="/ueber-uns" onClick={(e) => go(e, () => (onOpenAbout ? onOpenAbout() : onNavigatePage?.("about")))} className={link}>Über uns</a></li>
+              <li><a href="/kontakt" onClick={(e) => go(e, () => (onOpenKontakt ? onOpenKontakt() : onNavigatePage?.("kontakt")))} className={link}>Kontakt</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display font-medium text-white text-base mb-3">Kontakt</h3>
+            <ul className="grid gap-2">
+              <li><a href="tel:+43725521100" className={link}>+43 7255 211 00</a></li>
+              <li><a href="mailto:support@it-market.at" className={link}>support@it-market.at</a></li>
+              <li>Reichraming, OÖ</li>
+            </ul>
+          </div>
         </div>
 
-        {/* Bottom copyright line */}
-        <div className="border-t border-slate-900 pt-8 mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
-          <p>© 2026 IT Service Rettenegger. Alle Rechte vorbehalten.</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <button 
-              onClick={() => {
-                if (onOpenImpressum) onOpenImpressum();
-                else if (onNavigatePage) onNavigatePage("impressum");
-              }} 
-              className="hover:text-slate-300 font-medium transition-colors cursor-pointer"
-            >
-              Impressum
-            </button>
-            <span>•</span>
-            <button 
-              onClick={() => {
-                if (onOpenDatenschutz) onOpenDatenschutz();
-                else if (onNavigatePage) onNavigatePage("datenschutz");
-              }} 
-              className="hover:text-slate-300 font-medium transition-colors cursor-pointer"
-            >
-              Datenschutz
-            </button>
-            <span>•</span>
+        <div className="border-t border-[#222329] mt-10 pt-5 flex flex-col sm:flex-row justify-between gap-3 text-sm">
+          <span>© {new Date().getFullYear()} IT-Service Rettenegger</span>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a href="/impressum" onClick={(e) => go(e, () => (onOpenImpressum ? onOpenImpressum() : onNavigatePage?.("impressum")))} className={link}>Impressum</a>
+            <span aria-hidden="true">·</span>
+            <a href="/datenschutz" onClick={(e) => go(e, () => (onOpenDatenschutz ? onOpenDatenschutz() : onNavigatePage?.("datenschutz")))} className={link}>Datenschutz</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" onClick={() => window.dispatchEvent(new Event("it-market:cookie-einstellungen"))} className={link}>Cookie-Einstellungen</button>
             {onOpenAdmin && (
               <>
-                <button 
-                  onClick={onOpenAdmin} 
-                  className="text-white/50 hover:text-white font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-                >
-                  <Settings className="w-3 h-3" />
-                  <span>Admin-Bereich</span>
-                </button>
-                <span>•</span>
+                <span aria-hidden="true">·</span>
+                <button type="button" onClick={onOpenAdmin} className={`${link} inline-flex items-center gap-1 text-white/40`}><Settings className="w-3.5 h-3.5" /> Admin</button>
               </>
             )}
-            <button onClick={() => scrollToSection("newsletter")} className="hover:text-slate-400 cursor-pointer">DSGVO-Einstellungen</button>
-            <span>•</span>
-            <button onClick={() => scrollToSection("newsletter")} className="hover:text-slate-400 cursor-pointer">Cookies</button>
-          </div>
+          </span>
         </div>
-
       </div>
     </footer>
   );

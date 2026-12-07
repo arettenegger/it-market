@@ -12,6 +12,10 @@ export default function CookieConsent({ onOpenDatenschutz }: CookieConsentProps)
   useEffect(() => {
     // Banner nur zeigen, wenn noch keine Entscheidung getroffen wurde
     setVisible(getConsent() === null);
+    // Erneut öffnen über den Link „Cookie-Einstellungen“ in der Fußzeile
+    const reopen = () => setVisible(true);
+    window.addEventListener("it-market:cookie-einstellungen", reopen);
+    return () => window.removeEventListener("it-market:cookie-einstellungen", reopen);
   }, []);
 
   if (!visible) return null;
