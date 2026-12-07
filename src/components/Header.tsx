@@ -9,6 +9,7 @@ import {
   Menu, 
   X, 
   ChevronRight, 
+  ChevronDown, 
   Flame, 
   Sparkles,
   CheckCircle,
@@ -153,6 +154,22 @@ export default function Header({
     { name: "Warenkorb", type: "cart", categoryName: "" },
   ];
 
+  const CATEGORY_LINKS = [
+    { label: "IP-Kameras", cat: "IP-Kameras", hint: "4K, KI-Erkennung, ohne Abo" },
+    { label: "Netzwerk & WLAN", cat: "Netzwerke", hint: "WiFi 7, PoE-Switches, Gateways" },
+    { label: "NAS-Systeme", cat: "NAS-Systeme", hint: "Backups, Fotos, Aufzeichnung" },
+    { label: "Smart Home", cat: "Smart-Home", hint: "Steckdosen, Licht, Türklingeln" },
+    { label: "Hotspot & Richtfunk", cat: "Hotspot & Wireless-Lösungen", hint: "Gäste-WLAN, Funkbrücken" },
+    { label: "PC-Hardware", cat: "PC-Hardware", hint: "Office- und Gaming-PCs" },
+  ];
+  const navLink = (active: boolean) =>
+    `px-3.5 py-2 rounded-full text-[15px] font-medium whitespace-nowrap no-underline transition-colors cursor-pointer ${active ? "text-[#ab0310] bg-[#ab0310]/[.07]" : "text-slate-800 hover:text-[#ab0310] hover:bg-black/[.04]"}`;
+  const goHome = (section: string) => {
+    setIsMobileMenuOpen(false);
+    if (onNavigatePage) onNavigatePage("home", section);
+    else scrollToSection(section);
+  };
+
   const menuItemHref = (item: typeof menuBarItems[0]): string => {
     if (item.type === "blog") return "/blog";
     if (item.type === "category") return "/kategorie/" + categoryIdFromName(item.categoryName);
@@ -189,45 +206,8 @@ export default function Header({
 
       {/* Sticky Premium Header */}
       <header id="main-header" className="sticky top-0 z-40 w-full glass-effect border-b border-black/5 shadow-[0_8px_30px_-20px_rgba(17,18,22,.35)] transition-all duration-300">
-        {/* Top Info Banner */}
-        <div className="w-full bg-[#0c0d10] text-white/70 py-2 px-4 text-[13px] font-medium flex justify-between items-center hidden md:flex">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Kostenloser Expressversand ab 150€
-            </span>
-            <span>•</span>
-            <span>Sicher bezahlen mit SSL & Käuferschutz</span>
-            <span>•</span>
-            <span>Fachberatung & Support</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <a href="tel:+43725521100" className="flex items-center gap-1.5 font-bold text-white hover:text-[#ff4d5e] transition-colors">
-              <Phone className="w-3.5 h-3.5" />
-              +43 7255 211 00
-            </a>
-            <span>•</span>
-            <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 font-bold text-white hover:text-[#ff4d5e] transition-colors">
-              <Mail className="w-3.5 h-3.5" />
-              support@it-market.at
-            </a>
-            <span>•</span>
-            <button onClick={onOpenCallback} className="hover:text-white transition-colors cursor-pointer">
-              Kostenlose Fachberatung anfordern
-            </button>
-            <span>•</span>
-            <button 
-              onClick={onOpenAdmin} 
-              className="text-white/60 hover:text-white font-semibold transition-colors cursor-pointer flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-white/15"
-            >
-              <Settings className="w-3 h-3" />
-              <span>Admin</span>
-            </button>
-          </div>
-        </div>
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 md:h-20">
+          <div className="flex justify-between items-center gap-4 h-16 md:h-[72px]">
             {/* Logo */}
             <div
               onClick={() => handleNavClick("hero")}
@@ -236,50 +216,33 @@ export default function Header({
               <Logo variant="dark" size="lg" showSubtitle={false} showText={false} />
             </div>
 
-            {/* Desktop Navigation with requested 8 menu items */}
-            <nav className="hidden xl:flex items-center gap-1.5 xl:gap-2.5">
-              {menuBarItems.map((item, idx) => {
-                const isBlogActive = currentPage === "blog" && item.type === "blog";
-                const isCategoryActive = currentPage === "category" && item.type === "category" && !!selectedCategory && (
-                  selectedCategory.toLowerCase().includes(item.categoryName.toLowerCase()) || 
-                  item.categoryName.toLowerCase().includes(selectedCategory.toLowerCase())
-                );
-                const isActive = isBlogActive || isCategoryActive;
-                const isCart = item.type === "cart";
-
-                if (isCart) {
-                  return (
-                    <button
-                      key={idx}
-                      onClick={() => handleMenuItemClick(item)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold text-sm shadow-lg shadow-[#ab0310]/25 transition-all cursor-pointer ml-1"
-                    >
-                      <ShoppingBag className="w-4 h-4" />
-                      <span>Warenkorb</span>
-                      {cartTotalItems > 0 && (
-                        <span className="ml-0.5 bg-white text-[#ab0310] text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
-                          {cartTotalItems}
-                        </span>
-                      )}
-                    </button>
-                  );
-                }
-
-                return (
-                  <a
-                    key={idx}
-                    href={menuItemHref(item)}
-                    onClick={(e) => handleMenuItemClick(item, e)}
-                    className={`px-3 py-2 rounded-full text-[15px] font-medium transition-all cursor-pointer whitespace-nowrap no-underline ${
-                      isActive
-                        ? "text-[#ab0310] bg-[#ab0310]/[.07] font-semibold"
-                        : "text-slate-800 hover:text-[#ab0310] hover:bg-black/[.04]"
-                    }`}
-                  >
-                    {item.name}
-                  </a>
-                );
-              })}
+            {/* Hauptnavigation (Redesign): Leistungen, Produkte-Menü, Berater, Ratgeber, Über uns, Kontakt */}
+            <nav className="hidden xl:flex items-center gap-1" aria-label="Hauptnavigation">
+              {[
+                { label: "Leistungen", href: "/#kategorien", go: () => goHome("kategorien") },
+              ].map((l) => (
+                <a key={l.label} href={l.href} onClick={(e) => { e.preventDefault(); l.go(); }} className={navLink(false)}>{l.label}</a>
+              ))}
+              <div className="relative group">
+                <button type="button" aria-haspopup="true" className={`${navLink(currentPage === "category")} inline-flex items-center gap-1`}>
+                  Produkte <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+                </button>
+                <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50">
+                  <div className="w-[560px] grid grid-cols-2 gap-1 p-3 rounded-3xl bg-white/90 backdrop-blur-xl border border-black/5 shadow-[0_30px_60px_-25px_rgba(17,18,22,.35)]">
+                    {CATEGORY_LINKS.map((c) => (
+                      <a key={c.cat} href={"/kategorie/" + categoryIdFromName(c.cat)} onClick={(e) => { e.preventDefault(); onSelectCategory?.(c.cat); }}
+                        className="flex flex-col gap-0.5 rounded-2xl px-4 py-3 hover:bg-black/[.04] no-underline">
+                        <span className="font-display font-medium text-[15px] text-[#111216]">{c.label}</span>
+                        <span className="text-sm text-slate-500">{c.hint}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <a href="/#konfigurator" onClick={(e) => { e.preventDefault(); goHome("konfigurator"); }} className={navLink(false)}>Kamera-Berater</a>
+              <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigatePage ? onNavigatePage("blog") : scrollToSection("ratgeber"); }} className={navLink(currentPage === "blog")}>Ratgeber</a>
+              <a href="/ueber-uns" onClick={(e) => { e.preventDefault(); onNavigatePage?.("about"); }} className={navLink(currentPage === "about")}>Über uns</a>
+              <a href="/kontakt" onClick={(e) => { e.preventDefault(); onNavigatePage?.("kontakt"); }} className={navLink(currentPage === "kontakt")}>Kontakt</a>
             </nav>
 
             {/* Actions Panel (Right) */}
@@ -369,25 +332,44 @@ export default function Header({
                 )}
               </div>
 
-              {/* Netzwerk Admin Button */}
+              {/* Admin (dezent) */}
               <button
                 onClick={onOpenAdmin}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold transition-all shadow-sm cursor-pointer border border-slate-800 active:scale-95"
-                title="Admin Panel öffnen"
+                className="hidden sm:flex p-2 rounded-full text-slate-400 hover:text-[#111216] hover:bg-black/[.04] transition-colors cursor-pointer"
+                title="Admin-Bereich öffnen"
+                aria-label="Admin-Bereich öffnen"
               >
-                <Settings className="w-3.5 h-3.5 text-orange-400" />
-                <span>Admin</span>
+                <Settings className="w-5 h-5" />
               </button>
 
               {/* Account / User Button */}
               <button
                 onClick={() => setIsAccountOpen(true)}
                 className={`p-2 rounded-full transition-all duration-200 cursor-pointer ${
-                  isLoggedIn ? "text-blue-600 bg-blue-50" : "text-gray-500 hover:text-blue-600 hover:bg-gray-50"
+                  isLoggedIn ? "text-[#ab0310] bg-[#ab0310]/[.07]" : "text-slate-600 hover:text-[#111216] hover:bg-black/[.04]"
                 }`}
                 aria-label="Konto öffnen"
               >
                 <User className="w-5 h-5" />
+              </button>
+
+              {/* Warenkorb (Angebotsanfrage) */}
+              <button
+                onClick={onOpenCart}
+                className="relative p-2 rounded-full text-slate-700 hover:text-[#111216] hover:bg-black/[.04] transition-colors cursor-pointer"
+                aria-label={`Warenkorb öffnen${cartTotalItems ? `, ${cartTotalItems} Artikel` : ""}`}
+              >
+                <ShoppingBag className="w-5 h-5" />
+                {cartTotalItems > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-[#ab0310] text-white text-[11px] font-semibold flex items-center justify-center">{cartTotalItems}</span>
+                )}
+              </button>
+
+              <button
+                onClick={onOpenCallback}
+                className="hidden lg:inline-flex items-center bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold text-[15px] px-5 h-11 rounded-full shadow-lg shadow-[#ab0310]/25 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Erstberatung anfragen
               </button>
 
               {/* Mobile Menu Toggle */}
@@ -402,9 +384,29 @@ export default function Header({
           </div>
         </div>
 
+        {/* Kategorie-Leiste (Desktop) */}
+        <div className="hidden xl:block border-t border-black/5">
+          <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 h-12 overflow-x-auto" aria-label="Kategorien">
+            {CATEGORY_LINKS.map((c) => {
+              const active = currentPage === "category" && !!selectedCategory && (selectedCategory.toLowerCase().includes(c.cat.toLowerCase()) || c.cat.toLowerCase().includes(selectedCategory.toLowerCase()));
+              return (
+                <a key={c.cat} href={"/kategorie/" + categoryIdFromName(c.cat)} onClick={(e) => { e.preventDefault(); onSelectCategory?.(c.cat); }}
+                  aria-current={active ? "page" : undefined}
+                  className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-[15px] no-underline transition-colors ${active ? "bg-[#111216] text-white" : "text-slate-600 hover:text-[#111216] hover:bg-black/[.04]"}`}>
+                  {c.label}
+                </a>
+              );
+            })}
+            <span className="ml-auto flex items-center gap-4 text-sm text-slate-500 whitespace-nowrap">
+              <a href="tel:+43725521100" className="flex items-center gap-1.5 hover:text-[#ab0310]"><Phone className="w-4 h-4" /> +43 7255 211 00</a>
+              <a href="mailto:support@it-market.at" className="hidden 2xl:flex items-center gap-1.5 hover:text-[#ab0310]"><Mail className="w-4 h-4" /> support@it-market.at</a>
+            </span>
+          </nav>
+        </div>
+
         {/* Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
-          <div className="xl:hidden fixed inset-x-0 top-16 bg-white border-b border-gray-100 shadow-2xl z-40 max-h-[calc(100vh-4rem)] overflow-y-auto animate-fadeIn">
+          <div className="xl:hidden fixed inset-x-0 top-16 bg-white/95 backdrop-blur-xl border-b border-black/5 shadow-2xl z-40 max-h-[calc(100vh-4rem)] overflow-y-auto animate-fadeIn">
             <div className="px-4 pt-3 pb-8 space-y-2">
               {menuBarItems.map((item, idx) => {
                 if (item.type === "cart") {

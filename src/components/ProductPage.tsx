@@ -242,7 +242,7 @@ export default function ProductPage({
 
       {/* Sprungmarken */}
       {anchors.length > 1 && (
-        <nav aria-label="Abschnitte" className="sticky top-16 md:top-[118px] z-30 mt-12 bg-white/90 backdrop-blur-xl border-y border-black/5">
+        <nav aria-label="Abschnitte" className="sticky top-16 md:top-[72px] xl:top-[121px] z-30 mt-12 bg-white/90 backdrop-blur-xl border-y border-black/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-2">
             {anchors.map((a) => (
               <a key={a.id} href={`#${a.id}`} className="whitespace-nowrap px-4 py-2 rounded-full text-[15px] font-medium text-slate-700 hover:text-[#ab0310] hover:bg-black/[.04]">{a.label}</a>
