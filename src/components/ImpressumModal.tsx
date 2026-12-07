@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowLeft, Shield, Mail, Phone, MapPin, Building, FileText, CheckCircle } from "lucide-react";
+import { ArrowLeft, Shield, Mail, Phone, MapPin, Building, CheckCircle } from "lucide-react";
 
 interface ImpressumProps {
   onBackToHome: () => void;
@@ -60,13 +60,6 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <FileText className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="text-xs font-bold text-slate-500 mb-1">Firmendaten</h3>
-                  <p className="text-slate-700 text-xs"><strong className="text-slate-800">Firmenbuchgericht:</strong> BH Steyr-Land</p>
-                </div>
-              </div>
             </div>
 
             {/* Kontakt & Gewerbe */}
@@ -97,16 +90,6 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
 
           {/* EU Streitschlichtung & Haftung */}
           <div className="border-t border-black/[.08] pt-6 space-y-4 text-xs text-slate-500 leading-relaxed">
-            <div>
-              <h4 className="font-bold text-slate-800 mb-1">Online-Streitbeilegung (OS)</h4>
-              <p>
-                Verbraucher haben die Möglichkeit, Beschwerden an die Online-Streitbeilegungsplattform der EU zu richten:{" "}
-                <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-[#5b3df5] underline hover:text-[#5b3df5]">
-                  https://ec.europa.eu/consumers/odr
-                </a>. Sie können allfällige Beschwerde auch an die oben angeführte E-Mail-Adresse richten.
-              </p>
-            </div>
-
             <div>
               <h4 className="font-bold text-slate-800 mb-1">Haftung für Inhalte dieser Website</h4>
               <p>
