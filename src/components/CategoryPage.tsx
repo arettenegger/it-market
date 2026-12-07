@@ -28,15 +28,15 @@ interface CategoryPageProps {
 
 // Positionen der Produkte auf der Bühne (1, 2 oder 3 Produkte).
 const HERO_POS: { img: string; tag: string }[][] = [
-  [{ img: "left-[18%] bottom-[16%] w-[64%] z-[1]", tag: "left-1/2" }],
+  [{ img: "left-[20%] bottom-[16%] w-[60%] z-[1]", tag: "left-1/2" }],
   [
-    { img: "left-[-2%] bottom-[14%] w-[54%] z-[1]", tag: "left-[26%]" },
-    { img: "right-[-2%] bottom-[24%] w-[54%] z-[2]", tag: "left-[74%]" },
+    { img: "left-[2%] bottom-[16%] w-[46%] z-[1]", tag: "left-[25%]" },
+    { img: "right-[2%] bottom-[22%] w-[46%] z-[2]", tag: "left-[75%]" },
   ],
   [
-    { img: "left-[-8%] bottom-[13%] w-[46%] z-[1]", tag: "left-[18%]" },
-    { img: "left-[24%] bottom-[34%] w-[56%] z-[2]", tag: "left-1/2" },
-    { img: "right-[-6%] bottom-[12%] w-[42%] z-[3]", tag: "left-[82%]" },
+    { img: "left-0 bottom-[15%] w-[36%] z-[1]", tag: "left-[18%]" },
+    { img: "left-[32%] bottom-[28%] w-[36%] z-[2]", tag: "left-1/2" },
+    { img: "right-0 bottom-[13%] w-[36%] z-[1]", tag: "left-[82%]" },
   ],
 ];
 // Kurzname fürs Preis-Schild: die ersten zwei Wörter des Produktnamens.
@@ -360,7 +360,7 @@ export default function CategoryPage({
                         return (
                           <a key={p.id} href={`/produkt/${productSlug(p)}/`} onClick={(e) => { e.preventDefault(); onOpenProduct(p); }} tabIndex={-1} aria-hidden="true"
                             className={`absolute block mix-blend-multiply transition-transform duration-300 hover:-translate-y-1.5 ${pos.img}`}>
-                            <img src={p.image} alt="" className="block w-full h-auto [mask-image:radial-gradient(75%_75%_at_50%_50%,#000_70%,transparent_100%)] [-webkit-mask-image:radial-gradient(75%_75%_at_50%_50%,#000_70%,transparent_100%)]" decoding="async" referrerPolicy="no-referrer" />
+                            <img src={p.image} alt="" className="block w-full h-auto [mask-image:radial-gradient(closest-side,#000_58%,transparent_99%)] [-webkit-mask-image:radial-gradient(closest-side,#000_58%,transparent_99%)]" decoding="async" referrerPolicy="no-referrer" />
                           </a>
                         );
                       })}
@@ -371,7 +371,7 @@ export default function CategoryPage({
                     if (t.group && !filteredProducts.some((p) => inGroup(p, t.group!))) return null;
                     return (
                       <button key={t.label} type="button" onClick={() => pickGroup(t.group, t.href)}
-                        className={`absolute bottom-[3%] -translate-x-1/2 inline-flex items-center gap-1.5 min-h-9 px-2.5 sm:px-3.5 rounded-full font-display font-medium text-[13px] sm:text-sm whitespace-nowrap backdrop-blur-md transition-colors cursor-pointer ${tagCls} ${t.pos}`}>
+                        className={`absolute bottom-[3%] -translate-x-1/2 w-max inline-flex items-center gap-1.5 min-h-9 px-2.5 sm:px-3.5 rounded-full font-display font-medium text-[13px] sm:text-sm whitespace-nowrap backdrop-blur-md transition-colors cursor-pointer ${tagCls} ${t.pos}`}>
                         {t.label}
                         {price > 0 && <b className={`hidden @[600px]:inline font-semibold ${dark ? "text-[#ff8a95]" : "text-[#ab0310]"}`}>ab {formatPrice(price)} €</b>}
                       </button>

@@ -173,7 +173,7 @@ export default function CartDrawer({
       />
 
       {/* Cart Drawer Panel */}
-      <div className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between z-10 animate-slideLeft overflow-hidden">
+      <div className="relative w-full max-w-md bg-white h-full flex flex-col justify-between z-10 animate-slideLeft overflow-hidden">
         
         {/* Drawer Header */}
         <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-slate-50/50">
@@ -200,18 +200,18 @@ export default function CartDrawer({
         {isSubmitted ? (
           <div className="flex-1 p-6 flex flex-col justify-between overflow-y-auto animate-fadeIn">
             <div className="flex-1 flex flex-col justify-center items-center text-center">
-              <div className="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mb-6 border border-emerald-100 shadow-lg animate-bounce">
+              <div className="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mb-6 border border-emerald-100 shadow-lg ">
                 <CheckCircle className="w-10 h-10" />
               </div>
 
-              <h3 className="text-2xl font-extrabold font-display text-slate-900 mb-2">Anfrage erfolgreich!</h3>
+              <h3 className="text-2xl font-semibold font-display text-slate-900 mb-2">Anfrage erfolgreich!</h3>
               <p className="text-sm text-slate-500 max-w-xs mb-8">
                 Vielen Dank, <strong>{formData.name}</strong>. Ihre Angebotsanfrage wurde erfolgreich übermittelt.
               </p>
 
               {/* Simulated Live Offer Generator Timeline */}
               <div className="w-full max-w-xs bg-slate-50 rounded-2xl p-5 border border-slate-100 text-left mb-8 space-y-6">
-                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2 mb-4">
+                <h4 className="text-xs font-bold text-slate-500 border-b border-slate-100 pb-2 mb-4">
                   Bearbeitungsstatus
                 </h4>
                 
@@ -219,7 +219,7 @@ export default function CartDrawer({
                 <div className="flex gap-4">
                   <div className="flex flex-col items-center">
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                      checkoutProgress >= 1 ? "bg-blue-500 text-white" : "bg-slate-200 text-slate-400"
+                      checkoutProgress >= 1 ? "bg-blue-500 text-white" : "bg-slate-200 text-slate-500"
                     }`}>
                       1
                     </div>
@@ -227,7 +227,7 @@ export default function CartDrawer({
                   </div>
                   <div className="text-left">
                     <span className="text-xs font-bold text-slate-900 block leading-none">Anfrage eingegangen</span>
-                    <span className="text-[10px] text-slate-400 mt-1 block">SSL-verschlüsselt übertragen</span>
+                    <span className="text-[10px] text-slate-500 mt-1 block">SSL-verschlüsselt übertragen</span>
                   </div>
                 </div>
 
@@ -235,17 +235,17 @@ export default function CartDrawer({
                 <div className="flex gap-4">
                   <div className="flex flex-col items-center">
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                      checkoutProgress >= 2 ? "bg-blue-500 text-white animate-pulse" : "bg-slate-200 text-slate-400"
+                      checkoutProgress >= 2 ? "bg-blue-500 text-white animate-pulse" : "bg-slate-200 text-slate-500"
                     }`}>
                       2
                     </div>
                     <div className={`w-0.5 h-10 ${checkoutProgress >= 3 ? "bg-blue-500" : "bg-slate-200"}`}></div>
                   </div>
                   <div className="text-left">
-                    <span className={`text-xs font-bold block leading-none ${checkoutProgress >= 2 ? "text-slate-900" : "text-slate-400"}`}>
+                    <span className={`text-xs font-bold block leading-none ${checkoutProgress >= 2 ? "text-slate-900" : "text-slate-500"}`}>
                       Preiskalkulation & Rabatte
                     </span>
-                    <span className="text-[10px] text-slate-400 mt-1 block">
+                    <span className="text-[10px] text-slate-500 mt-1 block">
                       {promoApplied ? "Gutschein Nex10 berücksichtigt" : "Mengenrabatte werden berechnet"}
                     </span>
                   </div>
@@ -254,15 +254,15 @@ export default function CartDrawer({
                 {/* Step 3: Dispatched to email */}
                 <div className="flex gap-4">
                   <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                    checkoutProgress >= 3 ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-400"
+                    checkoutProgress >= 3 ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-500"
                   }`}>
                     <PackageCheck className="w-3.5 h-3.5" />
                   </div>
                   <div className="text-left">
-                    <span className={`text-xs font-bold block leading-none ${checkoutProgress >= 3 ? "text-slate-900" : "text-slate-400"}`}>
+                    <span className={`text-xs font-bold block leading-none ${checkoutProgress >= 3 ? "text-slate-900" : "text-slate-500"}`}>
                       Angebot per E-Mail
                     </span>
-                    <span className="text-[10px] text-slate-400 mt-1 block font-mono">
+                    <span className="text-[10px] text-slate-500 mt-1 block">
                       Gesendet an {formData.email || "Ihre Adresse"}
                     </span>
                   </div>
@@ -272,7 +272,7 @@ export default function CartDrawer({
 
             <button 
               onClick={handleCloseCheckout}
-              className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3.5 rounded-2xl text-xs sm:text-sm shadow-lg shadow-blue-500/10 cursor-pointer"
+              className="w-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold py-3.5 rounded-[10px] text-xs sm:text-sm  cursor-pointer"
             >
               Fenster schließen & weiter shoppen
             </button>
@@ -292,7 +292,7 @@ export default function CartDrawer({
 
               {/* Client Type */}
               <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Kundenart</label>
+                <label className="block text-xs font-bold text-slate-500 mb-2">Kundenart</label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
@@ -321,7 +321,7 @@ export default function CartDrawer({
 
               {/* Name */}
               <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Vollständiger Name *</label>
+                <label className="block text-xs font-bold text-slate-500 mb-1.5">Vollständiger Name *</label>
                 <input
                   type="text"
                   name="name"
@@ -335,9 +335,9 @@ export default function CartDrawer({
 
               {/* Email */}
               <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">E-Mail Adresse *</label>
+                <label className="block text-xs font-bold text-slate-500 mb-1.5">E-Mail Adresse *</label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
+                  <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-500" />
                   <input
                     type="email"
                     name="email"
@@ -352,9 +352,9 @@ export default function CartDrawer({
 
               {/* Phone */}
               <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Telefonnummer (optional)</label>
+                <label className="block text-xs font-bold text-slate-500 mb-1.5">Telefonnummer (optional)</label>
                 <div className="relative">
-                  <Phone className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
+                  <Phone className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-500" />
                   <input
                     type="tel"
                     name="phone"
@@ -368,7 +368,7 @@ export default function CartDrawer({
 
               {/* Notes */}
               <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Anmerkungen & Sonderwünsche (optional)</label>
+                <label className="block text-xs font-bold text-slate-500 mb-1.5">Anmerkungen & Sonderwünsche (optional)</label>
                 <textarea
                   name="notes"
                   rows={3}
@@ -384,7 +384,7 @@ export default function CartDrawer({
             <div className="p-6 border-t border-gray-100 bg-slate-50 space-y-4">
               <div className="flex justify-between items-center text-xs text-slate-500 font-semibold px-1">
                 <span>Kalkulierter Gesamtwert:</span>
-                <span className="font-mono text-base text-slate-900 font-extrabold">{formatPrice(finalTotal)} €</span>
+                <span className="text-base text-slate-900 font-semibold">{formatPrice(finalTotal)} €</span>
               </div>
 
               <div className="flex gap-2">
@@ -398,7 +398,7 @@ export default function CartDrawer({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 bg-blue-500 hover:bg-blue-600 active:scale-95 text-white font-bold py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-500/10 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="flex-1 bg-[#ab0310] hover:bg-[#86020c] active:scale-95 text-white font-bold py-3.5 rounded-[10px] text-xs sm:text-sm flex items-center justify-center gap-2  transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>{isSubmitting ? "Wird gesendet..." : "Angebot anfordern"}</span>
@@ -412,12 +412,12 @@ export default function CartDrawer({
           <>
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               {cart.length === 0 ? (
-                <div className="h-full flex flex-col justify-center items-center text-center text-slate-400">
-                  <div className="w-16 h-16 bg-slate-50 text-slate-300 rounded-full flex items-center justify-center mb-4 border border-slate-100">
+                <div className="h-full flex flex-col justify-center items-center text-center text-slate-500">
+                  <div className="w-16 h-16 bg-slate-50 text-slate-700 rounded-full flex items-center justify-center mb-4 border border-slate-100">
                     <ShoppingBag className="w-6 h-6" />
                   </div>
                   <h4 className="text-base font-bold text-slate-800 font-display">Ihr Warenkorb ist leer</h4>
-                  <p className="text-xs text-slate-400 max-w-xs mt-1.5 leading-relaxed">
+                  <p className="text-xs text-slate-500 max-w-xs mt-1.5 leading-relaxed">
                     Fügen Sie Kameras, Smart Home-, NAS- oder Netzwerkprodukte hinzu, um eine kostenlose Angebotsanfrage zu starten.
                   </p>
                 </div>
@@ -457,7 +457,7 @@ export default function CartDrawer({
                           </h4>
                           <button
                             onClick={() => onRemoveItem(item.product.id)}
-                            className="text-slate-400 hover:text-rose-500 p-1 rounded-md hover:bg-rose-50 transition-colors cursor-pointer -mr-1 -mt-1"
+                            className="text-slate-500 hover:text-rose-500 p-1 rounded-md hover:bg-rose-50 transition-colors cursor-pointer -mr-1 -mt-1"
                             title="Entfernen"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -482,7 +482,7 @@ export default function CartDrawer({
                             >
                               <Minus className="w-3 h-3" />
                             </button>
-                            <span className="text-xs font-mono font-bold text-slate-800">{item.quantity}</span>
+                            <span className="text-xs font-bold text-slate-800">{item.quantity}</span>
                             <button 
                               onClick={() => onUpdateQuantity(item.product.id, 1)}
                               className="p-1 border border-slate-200 rounded-md hover:bg-slate-50 text-slate-500 transition-colors cursor-pointer"
@@ -491,7 +491,7 @@ export default function CartDrawer({
                             </button>
                           </div>
 
-                          <span className="text-xs font-bold font-mono text-slate-900">
+                          <span className="text-xs font-bold text-slate-900">
                             {formatPrice(item.product.price * item.quantity)} €
                           </span>
                         </div>
@@ -517,7 +517,7 @@ export default function CartDrawer({
                   />
                   <button 
                     type="submit" 
-                    className="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer"
+                    className="bg-slate-50 hover:bg-slate-100 text-[#111216] text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer"
                   >
                     Anwenden
                   </button>
@@ -534,26 +534,26 @@ export default function CartDrawer({
                 <div className="space-y-2 text-xs font-medium text-slate-500">
                   <div className="flex justify-between">
                     <span>Zwischensumme:</span>
-                    <span className="font-mono text-slate-900 font-semibold">{formatPrice(subtotal)} €</span>
+                    <span className="text-slate-900 font-semibold">{formatPrice(subtotal)} €</span>
                   </div>
                   {promoApplied && (
                     <div className="flex justify-between text-emerald-600">
                       <span>Rabatt (10%):</span>
-                      <span className="font-mono font-semibold">-{formatPrice(discountAmount)} €</span>
+                      <span className="font-semibold">-{formatPrice(discountAmount)} €</span>
                     </div>
                   )}
                   <div className="flex justify-between">
                     <span>Versand (kalkuliert):</span>
-                    <span className="font-mono text-slate-900 font-semibold">
+                    <span className="text-slate-900 font-semibold">
                       {shippingCost === 0 ? "Kostenlos" : `${formatPrice(shippingCost)} €`}
                     </span>
                   </div>
                   {shippingCost > 0 && (
-                    <p className="text-[10px] text-slate-400">Fügen Sie noch Artikel ab 150€ hinzu für kostenlose Lieferung im Angebot.</p>
+                    <p className="text-[10px] text-slate-500">Fügen Sie noch Artikel ab 150€ hinzu für kostenlose Lieferung im Angebot.</p>
                   )}
-                  <div className="flex justify-between border-t border-slate-200 pt-3 text-sm font-extrabold text-slate-900">
+                  <div className="flex justify-between border-t border-slate-200 pt-3 text-sm font-semibold text-slate-900">
                     <span>Kalkulierter Wert:</span>
-                    <span className="font-mono text-blue-500">{formatPrice(finalTotal)} €</span>
+                    <span className="text-blue-500">{formatPrice(finalTotal)} €</span>
                   </div>
                 </div>
 
@@ -572,7 +572,7 @@ export default function CartDrawer({
                 {/* Open inquiry details form button */}
                 <button
                   onClick={() => setIsFormOpen(true)}
-                  className="w-full bg-blue-500 hover:bg-blue-600 active:scale-95 text-white font-semibold py-3.5 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-500/10 cursor-pointer"
+                  className="w-full bg-[#ab0310] hover:bg-[#86020c] active:scale-95 text-white font-semibold py-3.5 rounded-[10px] text-xs sm:text-sm flex items-center justify-center gap-2  cursor-pointer"
                 >
                   <span>Weiter zur Anfrage</span>
                   <ArrowRight className="w-4 h-4" />
