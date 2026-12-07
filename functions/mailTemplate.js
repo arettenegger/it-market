@@ -21,6 +21,17 @@ export const euro = (n) =>
   Number(n || 0).toLocaleString("de-DE", { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
 const telHref = (p) => "tel:" + String(p || "").replace(/[^\d+]/g, "");
 
+const SOCIAL = [
+  ["youtube", "YouTube", "https://www.youtube.com/@BewachtVernetzt"],
+  ["facebook", "Facebook", "https://www.facebook.com/bewachtundvernetzt"],
+  ["instagram", "Instagram", "https://www.instagram.com/support1085/"],
+  ["linkedin", "LinkedIn", "https://www.linkedin.com/in/andreas-rettenegger-b026193aa/"],
+];
+const socialRow = () =>
+  SOCIAL.map(([icon, label, href]) =>
+    `<a href="${href}" style="display:inline-block;margin-right:8px;text-decoration:none"><img src="${SITE}/email/${icon}.png" width="36" height="36" alt="${label}" title="${label}" style="display:block;border:0"></a>`,
+  ).join("");
+
 /**
  * @param {object} m
  * @param {string} m.title        Überschrift, z. B. "Neue Angebotsanfrage"
@@ -120,7 +131,8 @@ export function renderMail(m) {
           </table>
         </td></tr>${items}${message}
         <tr><td style="padding:24px 32px 28px">${buttons}</td></tr>
-        <tr><td style="background:#f6f6f8;padding:16px 32px;font:12px/1.6 Arial,Helvetica,sans-serif;color:${MUTED}">
+        <tr><td style="background:#f6f6f8;padding:20px 32px 6px">${socialRow()}</td></tr>
+        <tr><td style="background:#f6f6f8;padding:8px 32px 18px;font:12px/1.6 Arial,Helvetica,sans-serif;color:${MUTED}">
           Automatische Benachrichtigung von <a href="${SITE}" style="color:${MUTED}">it-market.at</a> · IT-Service Rettenegger, Sulzbachstraße 2, 4462 Reichraming
         </td></tr>
       </table>
