@@ -1,0 +1,103 @@
+// Firebase Cloud Functions für it-market.at
+// Schickt bei jeder neuen Anfrage (Warenkorb, Rückruf, Kontaktformular, Erstberatung)
+// eine gestaltete Benachrichtigungs-E-Mail über das eigene Postfach.
+import { onDocumentCreated } from "firebase-functions/v2/firestore";
+import { defineSecret, defineString } from "firebase-functions/params";
+import { logger } from "firebase-functions";
+import { initializeApp } from "firebase-admin/app";
+import nodemailer from "nodemailer";
+import { renderMail, renderText, euro } from "./mailTemplate.js";
+
+initializeApp();
+
+const SMTP_PASSWORD = defineSecret("SMTP_PASSWORD");
+const MAIL_FROM = defineString("MAIL_FROM", { default: "support@it-market.at" });
+const MAIL_TO = defineString("MAIL_TO", { default: "support@it-market.at" });
+const SMTP_HOST = defineString("SMTP_HOST", { default: "smtp.hostinger.com" });
+const SMTP_PORT = defineString("SMTP_PORT", { default: "465" });
+
+// Die Datenbank heißt bei diesem Projekt "default" (ohne Klammern).
+const DATABASE = "default";
+// Muss zum Standort der Firestore-Datenbank passen (functions/.env).
+const REGION = process.env.FUNCTION_REGION || "europe-west3";
+const OPTS = { database: DATABASE, region: REGION, secrets: [SMTP_PASSWORD], retry: false, memory: "256MiB", maxInstances: 3 };
+
+const fmtDate = (iso) => {
+  const d = iso ? new Date(iso) : new Date();
+  return (isNaN(d.getTime()) ? new Date() : d).toLocaleString("de-AT", {
+    timeZone: "Europe/Vienna", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+  }) + " Uhr";
+};
+const clip = (v, n = 4000) => String(v ?? "").slice(0, n);
+
+/** Angebotsanfrage aus dem Warenkorb (Collection inquiries). */
+export function inquiryMail(d) {
+  const items = (Array.isArray(d.items) ? d.items : []).slice(0, 50).map((it) => ({
+    name: clip(it.name, 200), qty: Number(it.qty) || 1, price: Number(it.price) || 0,
+  }));
+  const count = items.reduce((s, it) => s + it.qty, 0);
+  const total = Number(d.total) || items.reduce((s, it) => s + it.qty * it.price, 0);
+  return {
+    badge: "Warenkorb",
+    title: "Neue Angebotsanfrage",
+    intro: `${count} ${count === 1 ? "Produkt" : "Produkte"} im Warenkorb – der Kunde wünscht ein Angebot per E-Mail.`,
+    name: clip(d.name, 200), email: clip(d.email, 200), phone: clip(d.phone, 60),
+    fields: [["Kundenart", d.clientType === "gewerbe" ? "Gewerbe" : d.clientType === "privat" ? "Privat" : clip(d.clientType, 60)]],
+    message: clip(d.notes),
+    items, total,
+    date: fmtDate(d.createdAt),
+    subject: `[IT-MARKET] Angebotsanfrage – ${clip(d.name, 80)} · ${count} ${count === 1 ? "Produkt" : "Produkte"} · ${euro(total)}`,
+  };
+}
+
+/** Rückruf, Kontaktformular und Erstberatung (Collection callbacks, Feld source). */
+export function callbackMail(d) {
+  const base = { name: clip(d.name, 200), email: clip(d.email, 200), phone: clip(d.phone, 60), date: fmtDate(d.createdAt) };
+  if (d.source === "kontakt") {
+    return { ...base, badge: "Kontaktformular", title: "Neue Nachricht", intro: "Über das Kontaktformular auf it-market.at.",
+      fields: [["Betreff", clip(d.subject, 200)]], message: clip(d.message),
+      subject: `[IT-MARKET] Kontakt: ${clip(d.subject, 80) || "Nachricht"} – ${base.name}` };
+  }
+  if (d.source === "erstberatung") {
+    return { ...base, badge: "Startseite", title: "Anfrage: Kostenlose Erstberatung", intro: "Über das Formular auf der Startseite von it-market.at.",
+      fields: [["Thema", clip(d.subject, 200)]], message: clip(d.message),
+      subject: `[IT-MARKET] Erstberatung: ${clip(d.subject, 80)} – ${base.name}` };
+  }
+  // Rückruf-Fenster ("Erstberatung anfragen" im Kopf der Seite) und ältere Einträge
+  const structured = d.sector || d.time || d.note;
+  return { ...base, badge: "Rückruf", title: "Neuer Rückrufwunsch", intro: "Bitte zurückrufen – angefragt über it-market.at.",
+    fields: structured
+      ? [["Bereich", d.sector === "gewerbe" ? "Gewerbe" : d.sector === "privat" ? "Privat" : clip(d.sector, 60)],
+         ["Erreichbarkeit", d.time === "sofort" ? "Sofort" : d.time === "spaeter" ? "Später" : clip(d.time, 60)]]
+      : [["Thema", clip(d.topic, 500)]],
+    message: clip(d.note),
+    subject: `[IT-MARKET] Rückruf – ${base.name}${base.phone ? " · " + base.phone : ""}` };
+}
+
+async function send(mail, ref) {
+  const transport = nodemailer.createTransport({
+    host: SMTP_HOST.value(), port: Number(SMTP_PORT.value()) || 465, secure: Number(SMTP_PORT.value()) !== 587,
+    auth: { user: MAIL_FROM.value(), pass: SMTP_PASSWORD.value() },
+  });
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.email || "");
+  await transport.sendMail({
+    from: { name: "IT-MARKET Website", address: MAIL_FROM.value() },
+    to: MAIL_TO.value().split(",").map((s) => s.trim()).filter(Boolean),
+    ...(valid ? { replyTo: { name: mail.name || mail.email, address: mail.email } } : {}),
+    subject: mail.subject,
+    html: renderMail(mail),
+    text: renderText(mail),
+  });
+  await ref.update({ mailSentAt: new Date().toISOString() }).catch(() => {});
+  logger.info("Benachrichtigung gesendet", { subject: mail.subject });
+}
+
+export const mailOnInquiry = onDocumentCreated({ ...OPTS, document: "inquiries/{id}" }, async (event) => {
+  if (!event.data) return;
+  await send(inquiryMail(event.data.data()), event.data.ref);
+});
+
+export const mailOnCallback = onDocumentCreated({ ...OPTS, document: "callbacks/{id}" }, async (event) => {
+  if (!event.data) return;
+  await send(callbackMail(event.data.data()), event.data.ref);
+});

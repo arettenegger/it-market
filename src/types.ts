@@ -35,6 +35,8 @@ export interface Product {
   articleNumber?: string;
   // Letzte Änderung (ISO) – wird beim Speichern im Admin gesetzt, für echtes <lastmod> in der Sitemap.
   updatedAt?: string;
+  /** Wann Preis/UVP zuletzt geändert oder bestätigt wurden (ISO). Nur im Admin sichtbar. */
+  priceUpdatedAt?: string;
 }
 
 // SEO-Daten für Unterseiten (Startseite, Kategorien, Blog, Kontakt …)

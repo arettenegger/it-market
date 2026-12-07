@@ -73,6 +73,10 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
+        source: "rueckruf",
+        sector: formData.sector,
+        time: formData.time,
+        note: formData.note || "",
         topic: `E-Mail: ${formData.email} · Fachberatung (${formData.sector === "privat" ? "Privat" : "Gewerbe"}, Erreichbarkeit: ${formData.time === "sofort" ? "Sofort" : "Später"})${formData.note ? ` - ${formData.note}` : ""}`,
         status: "Offen"
       };
