@@ -207,7 +207,7 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 mt-6 shadow-lg shadow-blue-500/10 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full bg-[#ab0310] hover:bg-[#86020c] active:scale-95 text-white font-semibold py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 mt-6 shadow-lg shadow-blue-500/10 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{isSubmitting ? "Wird gesendet..." : "Kostenlosen Rückruf anfordern"}</span>

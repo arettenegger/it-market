@@ -591,7 +591,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
             setSelectedCategory("Quick-Start PDFs");
             if (inArticleView) closeArticle();
           }}
-          className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-blue-600/20"
+          className="w-full py-2.5 bg-[#ab0310] hover:bg-[#86020c] text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-blue-600/20"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Alle Guides anzeigen ({QUICK_START_GUIDES.length})</span>
@@ -943,7 +943,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
 
                         <button
                           onClick={() => handleDownloadPdf(guide)}
-                          className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 cursor-pointer"
+                          className="flex-1 px-4 py-2 bg-[#ab0310] hover:bg-[#86020c] text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>PDF herunterladen</span>
@@ -1338,7 +1338,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                   handleDownloadPdf(selectedQuickStart);
                   setSelectedQuickStart(null);
                 }}
-                className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 bg-[#ab0310] hover:bg-[#86020c] text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/20 flex items-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>PDF Jetzt Herunterladen</span>
