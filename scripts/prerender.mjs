@@ -426,9 +426,37 @@ function productsInCategory(products, catId) {
   return products.filter((p) => categoryIdFromName(p.category) === catId);
 }
 
+// Produkte auf der Startseite: Bestseller, sonst die ersten acht.
+function homeProducts(products) {
+  const bs = products.filter((p) => p.isBestseller);
+  return (bs.length ? bs : products).slice(0, 8);
+}
+
+// ItemList mit Product/Offer fuer die Startseite: Preise ohne JavaScript lesbar.
+function homeOffersLd(products) {
+  const items = homeProducts(products).filter((p) => Number(p.price) > 0);
+  if (!items.length) return null;
+  return {
+    "@context": "https://schema.org", "@type": "ItemList", name: "Häufig gewählt bei IT-MARKET",
+    itemListElement: items.map((p, i) => ({
+      "@type": "ListItem", position: i + 1,
+      item: {
+        "@type": "Product", name: p.name, url: `${SITE}/produkt/${productSlug(p)}/`,
+        ...(p.image && /^https?:\/\//.test(p.image) ? { image: p.image } : {}),
+        ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+        offers: {
+          "@type": "Offer", price: Number(p.price).toFixed(2), priceCurrency: "EUR",
+          availability: p.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+          url: `${SITE}/produkt/${productSlug(p)}/`, seller: { "@id": `${SITE}/#localbusiness` },
+        },
+      },
+    })),
+  };
+}
+
 function homeBody(products, blogPosts, homeH1) {
   const cats = Object.keys(CATEGORY_NAMES).map((id) => `<li><a href="/kategorie/${id}/">${esc(CATEGORY_NAMES[id])}</a></li>`).join("");
-  const prods = products.slice(0, 8).map((p) => `<li><a href="/produkt/${productSlug(p)}/">${esc(p.name)}</a></li>`).join("");
+  const prods = homeProducts(products).map((p) => `<li><a href="/produkt/${productSlug(p)}/">${esc(p.name)}</a>${Number(p.price) > 0 ? ` – ${Number(p.price).toFixed(2).replace(".", ",")} € inkl. MwSt.` : ""}</li>`).join("");
   const posts = (blogPosts || []).filter((b) => isBlogLive(b)).slice(0, 5).map((b) => `<li><a href="/blog/${blogSlug(b)}/">${esc(b.title)}</a></li>`).join("");
   return `${WRAP_OPEN}
     <h1>${esc(homeH1 && homeH1.trim() ? homeH1 : "Sicherheitskameras, Netzwerk- & IT-Hardware – IT-MARKET Österreich")}</h1>
@@ -580,6 +608,7 @@ try {
       title, description, canonical,
       keywords: (liveCat && liveCat.keywords && liveCat.keywords.trim()) || override.keywords || "",
       bodyHtml,
+      jsonLd: r.home ? [homeOffersLd(products)].filter(Boolean) : undefined,
       seedJson: makeSeedJson(pageSeed, pageBlog),
       mdUrl: mdUrlFor(canonical),
     });
