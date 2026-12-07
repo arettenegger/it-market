@@ -3,7 +3,7 @@ import { Product, getSpecLabels, formatPrice } from "../types";
 import { CATEGORIES } from "../data";
 import { productSlug, categoryIdFromName } from "../lib/slug";
 import CameraSvg from "./CameraSvg";
-import { ArrowLeft, ArrowRight, ChevronRight, ShoppingBag, PhoneCall, Check, Truck, ShieldCheck, RotateCcw, MapPin, Minus, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, ShoppingBag, PhoneCall, Check, Truck, ShieldCheck, MapPin, Minus, Plus } from "lucide-react";
 import ProductDescription, { descriptionToPlain } from "./ProductDescription";
 
 interface ProductPageProps {
@@ -241,9 +241,8 @@ export default function ProductPage({
               </button>
             </div>
 
-            <ul className="grid grid-cols-2 gap-3 mt-5 text-sm text-slate-600">
+            <ul className="flex flex-wrap gap-x-5 gap-y-3 mt-5 text-sm text-slate-600">
               <li className="flex items-center gap-2"><Truck className="w-4 h-4 text-[#5b3df5]" /> Angebot per E-Mail</li>
-              <li className="flex items-center gap-2"><RotateCcw className="w-4 h-4 text-[#5b3df5]" /> 14 Tage Rückgabe</li>
               <li className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#5b3df5]" /> Volle Herstellergarantie</li>
               <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#5b3df5]" /> Beratung aus Reichraming</li>
             </ul>
