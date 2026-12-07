@@ -22,23 +22,18 @@ firebase login
 
 Im Browser mit dem Google-Konto anmelden, dem das Firebase-Projekt gehört.
 
-## 3. Standort der Datenbank prüfen
+## 3. Einstellungen prüfen
 
-```
-firebase firestore:databases:get default
-```
+Die Datenbank liegt in `europe-west3` (Frankfurt) – das ist in `functions\.env`
+schon eingetragen. Versendet wird über **Brevo**; die Domain it-market.at ist dort
+bereits bestätigt.
 
-In der Ausgabe steht **Location**. Öffne `functions\.env` mit dem Editor und
-trage bei `FUNCTION_REGION` ein:
+In Brevo: **Einstellungen → SMTP & API → Reiter „SMTP“**. Dort steht der
+**SMTP-Login** (z. B. `8a1b2c001@smtp-brevo.com`). Öffne `functions\.env` mit dem
+Editor und trage ihn bei `SMTP_USER=` ein.
 
-| Location (Ausgabe) | FUNCTION_REGION |
-|---|---|
-| `eur3` | `europe-west1` |
-| `nam5` | `us-central1` |
-| etwas anderes, z. B. `europe-west3` | genau diesen Wert |
-
-In `functions\.env` stehen auch Absender (`MAIL_FROM`) und Empfänger (`MAIL_TO`).
-Voreingestellt ist beides `support@it-market.at`. Mehrere Empfänger mit Komma trennen.
+Absender (`MAIL_FROM`) und Empfänger (`MAIL_TO`) sind `support@it-market.at`.
+Mehrere Empfänger mit Komma trennen.
 
 ## 4. Pakete installieren
 
@@ -48,14 +43,17 @@ npm install
 cd ..
 ```
 
-## 5. Passwort des Postfachs hinterlegen
+## 5. SMTP-Schlüssel hinterlegen
+
+In Brevo unter **SMTP & API → SMTP** auf **„SMTP-Schlüssel generieren“** klicken,
+Name z. B. „it-market Website“, und den Schlüssel kopieren (er wird nur einmal angezeigt).
 
 ```
 firebase functions:secrets:set SMTP_PASSWORD
 ```
 
-Das Passwort des Postfachs aus `MAIL_FROM` eingeben (hPanel → E-Mails →
-Postfach). Es wird verschlüsselt in Firebase gespeichert und steht nirgends im Code.
+Den Schlüssel einfügen (beim Einfügen sieht man nichts) und Enter drücken. Er wird
+verschlüsselt in Firebase gespeichert und steht nirgends im Code.
 
 ## 6. Hochladen
 

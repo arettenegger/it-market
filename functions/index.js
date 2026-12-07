@@ -13,8 +13,10 @@ initializeApp();
 const SMTP_PASSWORD = defineSecret("SMTP_PASSWORD");
 const MAIL_FROM = defineString("MAIL_FROM", { default: "support@it-market.at" });
 const MAIL_TO = defineString("MAIL_TO", { default: "support@it-market.at" });
-const SMTP_HOST = defineString("SMTP_HOST", { default: "smtp.hostinger.com" });
-const SMTP_PORT = defineString("SMTP_PORT", { default: "465" });
+const SMTP_HOST = defineString("SMTP_HOST", { default: "smtp-relay.brevo.com" });
+const SMTP_PORT = defineString("SMTP_PORT", { default: "587" });
+// Anmeldename beim Mailserver (Brevo: SMTP-Login wie „xxxx@smtp-brevo.com“). Leer = MAIL_FROM.
+const SMTP_USER = defineString("SMTP_USER", { default: "" });
 
 // Die Datenbank heißt bei diesem Projekt "default" (ohne Klammern).
 const DATABASE = "default";
@@ -75,9 +77,12 @@ export function callbackMail(d) {
 }
 
 async function send(mail, ref) {
+  const port = Number(SMTP_PORT.value()) || 587;
   const transport = nodemailer.createTransport({
-    host: SMTP_HOST.value(), port: Number(SMTP_PORT.value()) || 465, secure: Number(SMTP_PORT.value()) !== 587,
-    auth: { user: MAIL_FROM.value(), pass: SMTP_PASSWORD.value() },
+    host: SMTP_HOST.value(), port,
+    secure: port === 465, // 465 = SSL, 587 = STARTTLS
+    requireTLS: port !== 465,
+    auth: { user: SMTP_USER.value() || MAIL_FROM.value(), pass: SMTP_PASSWORD.value() },
   });
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.email || "");
   await transport.sendMail({
