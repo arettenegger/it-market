@@ -85,35 +85,6 @@ export default function CartDrawer({
     e.preventDefault();
     setIsSubmitting(true);
 
-    const formattedItems = cart.map(item => `${item.quantity}x ${item.product.name} (${item.product.price}€, Farbe: ${item.selectedColor || 'Standard'})`).join("\n");
-
-    // Send to Formspree
-    try {
-      await fetch("https://formspree.io/f/mpqvkzkr", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          _subject: `Angebotsanfrage: ${formData.name}`,
-          Formular: "Warenkorb / Angebotsanfrage",
-          Name: formData.name,
-          Email: formData.email,
-          Telefon: formData.phone || "Nicht angegeben",
-          Kundenart: formData.clientType,
-          Anmerkungen: formData.notes || "-",
-          Gesamtsumme: `${Math.round(finalTotal)} €`,
-          Rabattcode: promoApplied ? "NEX10 (-10%)" : "Keine",
-          Gewählte_Produkte: formattedItems
-        })
-      });
-    } catch (err) {
-      console.error("Formspree submission error:", err);
-    } finally {
-      setIsSubmitting(false);
-    }
-    
     // In Firestore speichern, damit die Anfrage im Admin-Bereich erscheint (cloud-only)
     const dateOptions: Intl.DateTimeFormatOptions = {
       day: 'numeric',
@@ -140,11 +111,16 @@ export default function CartDrawer({
       total: Math.round(finalTotal)
     };
 
+    // Speichern in Firestore löst die Benachrichtigungs-E-Mail aus (Firebase-Funktion mailOnInquiry)
     try {
       await saveInquiry(newInquiry);
     } catch (err) {
       console.error("Anfrage konnte nicht in Firestore gespeichert werden:", err);
+      setIsSubmitting(false);
+      window.alert("Ihre Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an: +43 7255 211 00 (support@it-market.at).");
+      return;
     }
+    setIsSubmitting(false);
 
     setIsSubmitted(true);
     // Simulating offer calculations

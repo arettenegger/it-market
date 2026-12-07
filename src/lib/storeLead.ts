@@ -12,8 +12,10 @@ export async function storeLead(lead: {
 }): Promise<boolean> {
   try {
     const { saveCallback } = await import("./leadsService");
+    // Ohne Verbindung würde Firestore ewig warten: nach 15 s als Fehler werten.
+    const timeout = new Promise<never>((_, rej) => setTimeout(() => rej(new Error("Zeitüberschreitung")), 15000));
     const label = lead.source === "kontakt" ? "Kontaktformular" : "Erstberatung (Startseite)";
-    await saveCallback({
+    await Promise.race([timeout, saveCallback({
       ...lead,
       phone: lead.phone || "",
       subject: lead.subject || "",
@@ -22,7 +24,7 @@ export async function storeLead(lead: {
       topic: `${label} · E-Mail: ${lead.email}${lead.subject ? ` · ${lead.subject}` : ""}${lead.message ? ` – ${lead.message.slice(0, 300)}` : ""}`,
       date: new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" }),
       status: "Offen",
-    });
+    })]);
     return true;
   } catch (err) {
     console.error("Anfrage konnte nicht in Firestore gespeichert werden:", err);

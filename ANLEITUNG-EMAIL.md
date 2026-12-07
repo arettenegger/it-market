@@ -22,23 +22,11 @@ firebase login
 
 Im Browser mit dem Google-Konto anmelden, dem das Firebase-Projekt gehört.
 
-## 3. Standort der Datenbank prüfen
+## 3. Einstellungen prüfen
 
-```
-firebase firestore:databases:get default
-```
-
-In der Ausgabe steht **Location**. Öffne `functions\.env` mit dem Editor und
-trage bei `FUNCTION_REGION` ein:
-
-| Location (Ausgabe) | FUNCTION_REGION |
-|---|---|
-| `eur3` | `europe-west1` |
-| `nam5` | `us-central1` |
-| etwas anderes, z. B. `europe-west3` | genau diesen Wert |
-
-In `functions\.env` stehen auch Absender (`MAIL_FROM`) und Empfänger (`MAIL_TO`).
-Voreingestellt ist beides `support@it-market.at`. Mehrere Empfänger mit Komma trennen.
+`functions\.env` enthält Region (`APP_REGION=europe-west3`, Frankfurt), Absender,
+Empfänger und den Mailserver (AppRiver: `smtp.ch.exg7.exghost.com`, Port 587).
+Mehrere Empfänger bei `MAIL_TO` mit Komma trennen.
 
 ## 4. Pakete installieren
 
@@ -48,14 +36,16 @@ npm install
 cd ..
 ```
 
-## 5. Passwort des Postfachs hinterlegen
+## 5. Passwort hinterlegen
 
 ```
 firebase functions:secrets:set SMTP_PASSWORD
 ```
 
-Das Passwort des Postfachs aus `MAIL_FROM` eingeben (hPanel → E-Mails →
-Postfach). Es wird verschlüsselt in Firebase gespeichert und steht nirgends im Code.
+Erst wenn „Enter a value for SMTP_PASSWORD“ erscheint, das Passwort des Postfachs
+aus `MAIL_FROM` eingeben und Enter drücken. Es wird verschlüsselt in Firebase
+gespeichert und steht nirgends im Code. Nach einer Passwortänderung den Befehl
+wiederholen und neu hochladen.
 
 ## 6. Hochladen
 

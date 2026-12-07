@@ -32,32 +32,6 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
     if (formData.name.trim() && formData.phone.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       setIsSubmitting(true);
 
-      // Send to Formspree
-      try {
-        await fetch("https://formspree.io/f/mpqvkzkr", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({
-            _subject: `Rückruf / Kontakt-Anfrage: ${formData.name}`,
-            Formular: "Rückruf- / Fachberatungs-Formular",
-            Name: formData.name,
-            "E-Mail": formData.email,
-            _replyto: formData.email,
-            Telefon: formData.phone,
-            Bereich: formData.sector === "privat" ? "Privatgrundstück" : "Unternehmen / Gewerbe",
-            Rückrufzeit: formData.time === "sofort" ? "Schnellstmöglich" : formData.time === "abend" ? "Heute Abend (17 - 20 Uhr)" : "Morgen Vormittag",
-            Anmerkung: formData.note || "-"
-          })
-        });
-      } catch (err) {
-        console.error("Formspree submission error:", err);
-      } finally {
-        setIsSubmitting(false);
-      }
-
       // Rückruf in Firestore speichern, damit er im Admin-Bereich erscheint (cloud-only)
       const dateOptions: Intl.DateTimeFormatOptions = {
         day: 'numeric',
@@ -77,15 +51,20 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
         sector: formData.sector,
         time: formData.time,
         note: formData.note || "",
-        topic: `E-Mail: ${formData.email} · Fachberatung (${formData.sector === "privat" ? "Privat" : "Gewerbe"}, Erreichbarkeit: ${formData.time === "sofort" ? "Sofort" : "Später"})${formData.note ? ` - ${formData.note}` : ""}`,
+        topic: `E-Mail: ${formData.email} · Fachberatung (${formData.sector === "privat" ? "Privat" : "Gewerbe"}, Rückruf: ${formData.time === "sofort" ? "Schnellstmöglich" : formData.time === "abend" ? "Heute Abend" : "Morgen Vormittag"})${formData.note ? ` - ${formData.note}` : ""}`,
         status: "Offen"
       };
 
+      // Speichern in Firestore löst die Benachrichtigungs-E-Mail aus (Firebase-Funktion mailOnCallback)
       try {
         await saveCallback(newCallback);
       } catch (err) {
         console.error("Rückruf konnte nicht in Firestore gespeichert werden:", err);
+        setIsSubmitting(false);
+        window.alert("Ihre Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an: +43 7255 211 00.");
+        return;
       }
+      setIsSubmitting(false);
 
       setIsSuccess(true);
     }
@@ -133,7 +112,7 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
             <button 
               onClick={() => {
                 setIsSuccess(false);
-                setFormData({ name: "", phone: "", time: "sofort", sector: "privat" });
+                setFormData({ name: "", email: "", phone: "", time: "sofort", sector: "privat", note: "" });
                 onClose();
               }}
               className="w-full bg-slate-50 hover:bg-slate-100 text-[#111216] font-semibold py-3 rounded-xl text-xs sm:text-sm cursor-pointer transition-all"
