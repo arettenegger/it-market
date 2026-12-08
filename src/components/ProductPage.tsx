@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Product, getSpecLabels, formatPrice } from "../types";
 import { CATEGORIES } from "../data";
+import { isDrive, baysOf, capacityTB } from "../lib/drives";
 import { productSlug, categoryIdFromName } from "../lib/slug";
 import CameraSvg from "./CameraSvg";
-import { ArrowLeft, ArrowRight, ChevronRight, ShoppingBag, PhoneCall, Check, Truck, ShieldCheck, MapPin, Minus, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, ShoppingBag, PhoneCall, Check, Truck, ShieldCheck, MapPin, Minus, Plus, HardDrive } from "lucide-react";
 import ProductDescription, { descriptionToPlain } from "./ProductDescription";
 
 interface ProductPageProps {
@@ -43,6 +44,8 @@ export default function ProductPage({
   onOpenCallback,
 }: ProductPageProps) {
   const [qty, setQty] = useState(1);
+  const [driveId, setDriveId] = useState<string>("");
+  const [driveQty, setDriveQty] = useState<number>(0);
   const [showBar, setShowBar] = useState(false);
   const buyRef = useRef<HTMLDivElement>(null);
   // Sprungmarken kleben direkt unter der Kopfzeile – deren Höhe hängt von der Bildschirmbreite ab.
@@ -62,6 +65,8 @@ export default function ProductPage({
   }, []);
   useEffect(() => {
     setQty(1);
+    setDriveId("");
+    setDriveQty(0);
     const onScroll = () => {
       const el = buyRef.current;
       setShowBar(!!el && el.getBoundingClientRect().bottom < 0);
@@ -111,9 +116,30 @@ export default function ProductPage({
   const brand = (product.name || "").trim().split(/\s+/)[0] || "IT-MARKET";
 
   // Ähnliche Produkte (gleiche Kategorie, ohne das aktuelle)
+  const productIsDrive = isDrive(product);
   const related = allProducts
-    .filter((p) => p.id !== product.id && categoryIdFromName(p.category) === catId)
+    .filter((p) => p.id !== product.id && categoryIdFromName(p.category) === catId && isDrive(p) === productIsDrive)
     .slice(0, 4);
+
+  // NAS: passende Festplatten zum Mitbestellen (Produkte der NAS-Kategorie mit Laufwerks-Namen)
+  const isNasDevice = catId === "nas" && !productIsDrive;
+  const bays = isNasDevice ? baysOf(product) : null;
+  const drives = isNasDevice
+    ? allProducts.filter((p) => categoryIdFromName(p.category) === "nas" && isDrive(p) && p.price > 0)
+        .sort((a, b) => (capacityTB(a) ?? 0) - (capacityTB(b) ?? 0) || a.price - b.price)
+    : [];
+  const drive = drives.find((d) => d.id === driveId) || null;
+  const driveCount = Math.min(Math.max(1, driveQty || bays || 2), bays || 8);
+  const driveCap = drive ? capacityTB(drive) : null;
+  const fmtTB = (n: number) => `${String(Math.round(n * 10) / 10).replace(".", ",")} TB`;
+  const raidHint = !drive || !driveCap ? "" :
+    driveCount === 1 ? `${fmtTB(driveCap)} Speicher – ohne Ausfallsicherung` :
+    driveCount === 2 ? `${fmtTB(driveCap)} nutzbar im RAID 1 (gespiegelt, eine Platte darf ausfallen)` :
+    `${fmtTB(driveCap * (driveCount - 1))} nutzbar im RAID 5 (eine Platte darf ausfallen)`;
+  const addAllToCart = () => {
+    onAddToCart(product, qty);
+    if (drive) onAddToCart(drive, driveCount * qty);
+  };
 
   // JSON-LD: Product + BreadcrumbList
   const productLd: any = {
@@ -239,6 +265,46 @@ export default function ProductPage({
                 {product.inStock ? `Auf Bestellung · ${product.shippingStatus || "5–7 Werktage"}` : "Auf Anfrage"}
               </p>
 
+              {isNasDevice && (
+                <div className="mt-5 rounded-2xl bg-slate-50 border border-black/[.06] p-4">
+                  <label htmlFor="nas-drive" className="flex items-center gap-2 text-sm font-semibold text-[#111216]">
+                    <HardDrive className="w-4 h-4 text-[#ab0310]" /> Festplatten dazu{bays ? <span className="font-normal text-slate-500">· {bays} Schächte</span> : null}
+                  </label>
+                  {drives.length > 0 ? (
+                    <>
+                      <select
+                        id="nas-drive"
+                        value={driveId}
+                        onChange={(e) => { setDriveId(e.target.value); if (!driveQty) setDriveQty(bays || 2); }}
+                        className="mt-2 w-full h-11 rounded-[10px] border border-black/10 bg-white px-3 text-[15px] text-[#111216] focus:border-[#ab0310] focus:ring-2 focus:ring-[#ab0310]/15 outline-none cursor-pointer"
+                      >
+                        <option value="">Ohne Festplatten</option>
+                        {drives.map((d) => (
+                          <option key={d.id} value={d.id}>{d.name} – {formatPrice(d.price)} €</option>
+                        ))}
+                      </select>
+                      {drive && (
+                        <div className="mt-3 flex flex-wrap items-center gap-3">
+                          <div className="flex items-center rounded-full border border-black/10 bg-white" role="group" aria-label="Anzahl Festplatten">
+                            <button type="button" onClick={() => setDriveQty(Math.max(1, driveCount - 1))} className="w-9 h-9 flex items-center justify-center text-slate-600 hover:text-[#ab0310] cursor-pointer" aria-label="Eine Festplatte weniger"><Minus className="w-3.5 h-3.5" /></button>
+                            <output className="w-5 text-center text-sm font-semibold" aria-live="polite">{driveCount}</output>
+                            <button type="button" onClick={() => setDriveQty(Math.min(bays || 8, driveCount + 1))} className="w-9 h-9 flex items-center justify-center text-slate-600 hover:text-[#ab0310] cursor-pointer" aria-label="Eine Festplatte mehr"><Plus className="w-3.5 h-3.5" /></button>
+                          </div>
+                          <span className="text-sm text-slate-600">× {formatPrice(drive.price)} € = <strong className="text-[#111216]">{formatPrice(drive.price * driveCount)} €</strong></span>
+                          {raidHint && <span className="basis-full text-sm text-slate-500">{raidHint}</span>}
+                          <span className="basis-full text-sm font-semibold text-[#111216]">Gesamt: {formatPrice(product.price * qty + drive.price * driveCount * qty)} €</span>
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <p className="mt-1.5 text-sm text-slate-600">
+                      Wir bauen passende NAS-Festplatten auf Wunsch gleich ein und richten alles ein.{" "}
+                      <button type="button" onClick={() => onOpenCallback(`Festplatten für ${product.name}`)} className="font-semibold text-[#ab0310] hover:text-[#86020c] cursor-pointer">Festplatten anfragen</button>
+                    </p>
+                  )}
+                </div>
+              )}
+
               <div className="flex gap-3 mt-5">
                 <div className="flex items-center rounded-full border border-black/10" role="group" aria-label="Menge">
                   <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="w-11 h-12 flex items-center justify-center text-slate-600 hover:text-[#ab0310] cursor-pointer" aria-label="Weniger"><Minus className="w-4 h-4" /></button>
@@ -246,7 +312,7 @@ export default function ProductPage({
                   <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} className="w-11 h-12 flex items-center justify-center text-slate-600 hover:text-[#ab0310] cursor-pointer" aria-label="Mehr"><Plus className="w-4 h-4" /></button>
                 </div>
                 <button
-                  onClick={() => onAddToCart(product, qty)}
+                  onClick={addAllToCart}
                   className="flex-1 bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold text-base h-12 px-5 rounded-full shadow-lg shadow-[#ab0310]/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
                 >
                   <ShoppingBag className="w-5 h-5" /> In den Warenkorb
@@ -380,7 +446,7 @@ export default function ProductPage({
           <div className="text-sm text-slate-600 truncate">{product.name}</div>
           <div className="font-display font-semibold text-[#111216]">{formatPrice(product.price)} €</div>
         </div>
-        <button tabIndex={showBar ? 0 : -1} onClick={() => onAddToCart(product, qty)} className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-5 h-11 rounded-full inline-flex items-center gap-2 cursor-pointer">
+        <button tabIndex={showBar ? 0 : -1} onClick={addAllToCart} className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-5 h-11 rounded-full inline-flex items-center gap-2 cursor-pointer">
           <ShoppingBag className="w-4 h-4" /> In den Warenkorb
         </button>
       </div>

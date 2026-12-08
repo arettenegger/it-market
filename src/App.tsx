@@ -669,23 +669,17 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
       : ((product.colors && product.colors[0]) || "Standard");
     const quantityToAdd = typeof colorOrQuantity === "number" ? colorOrQuantity : 1;
 
-    const updatedCart = [...cart];
-    const existingIndex = updatedCart.findIndex(
-      (item) => item.product.id === product.id && item.selectedColor === chosenColor
-    );
-
-    if (existingIndex > -1) {
-      updatedCart[existingIndex].quantity += quantityToAdd;
-    } else {
-      updatedCart.push({
-        product,
-        quantity: quantityToAdd,
-        selectedColor: chosenColor
-      });
-    }
-
-    setCart(updatedCart);
-    saveCartToStorage(updatedCart);
+    // Funktionales Update: mehrere Aufrufe direkt hintereinander (NAS + Festplatten) gehen nicht verloren
+    setCart((prev) => {
+      const existingIndex = prev.findIndex(
+        (item) => item.product.id === product.id && item.selectedColor === chosenColor
+      );
+      const updatedCart = existingIndex > -1
+        ? prev.map((item, i) => (i === existingIndex ? { ...item, quantity: item.quantity + quantityToAdd } : item))
+        : [...prev, { product, quantity: quantityToAdd, selectedColor: chosenColor }];
+      saveCartToStorage(updatedCart);
+      return updatedCart;
+    });
     triggerToast(`${product.name} im Warenkorb!`);
   };
 
