@@ -104,7 +104,7 @@ export default function ProductPage({
   const catName = catEntry?.name || product.category;
   const canonical = `${SITE}/produkt/${productSlug(product)}/`;
   const hasRealImage = !!product.image && (product.image.startsWith("http") || product.image.startsWith("data:"));
-  const labels = getSpecLabels(product.category);
+  const labels = getSpecLabels(product.category, product.name);
   const specItems = [
     { label: labels.resolution, val: product.specs?.resolution },
     { label: labels.viewAngle, val: product.specs?.viewAngle },

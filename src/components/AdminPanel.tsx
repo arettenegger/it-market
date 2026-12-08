@@ -77,7 +77,7 @@ import {
   MultiFactorResolver,
   TotpSecret,
 } from "firebase/auth";
-import { Product, BlogPost, ConfiguratorData, ConfiguratorOption, BaseConfiguration, Review, Category, PageSeo, HomeVideo, youtubeId, getSpecLabels } from "../types";
+import { Product, BlogPost, ConfiguratorData, ConfiguratorOption, BaseConfiguration, Review, Category, PageSeo, HomeVideo, youtubeId, getSpecLabels, DRIVE_SPEC_LABELS } from "../types";
 import { PRODUCTS, INITIAL_BLOG_POSTS, DEFAULT_CONFIGURATOR_DATA, CATEGORIES } from "../data";
 import { 
   fetchAllSubscribers, 
@@ -1245,21 +1245,18 @@ export default function AdminPanel({
     setFormIsBestseller(false);
     setFormInStock(true);
     setFormShippingStatus("5-7 Werktage");
-    setFormColors(["Polar Weiß", "Space Grau"]);
-    setFormFeatures([
-      "Smart-AI Objekterkennung",
-      "Wetterfestes IP67-Gehäuse",
-      "Deutsche Steuerungs-App"
-    ]);
+    // Leer starten: keine Kamera-Vorgaben bei anderen Produktarten (z. B. Festplatten)
+    setFormColors([]);
+    setFormFeatures([]);
     setFormImage("");
     setFormImageAlt("");
     setFormArticleNumber("");
 
-    setSpecResolution("2560 x 1440 (4 Megapixel)");
-    setSpecViewAngle("110° Horizontal");
-    setSpecNightVision("Smart IR-Sicht bis 25m");
-    setSpecStorage("MicroSD & FTP-Backup");
-    setSpecPower("PoE (802.3af)");
+    setSpecResolution("");
+    setSpecViewAngle("");
+    setSpecNightVision("");
+    setSpecStorage("");
+    setSpecPower("");
   };
 
   const handleAddFeature = () => {
@@ -3131,34 +3128,37 @@ export default function AdminPanel({
                       <div className="border-t border-slate-800 pt-3 mt-1 space-y-2">
                         <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block mb-1">Spezifikationen</span>
                         {(() => {
-                          const labels = getSpecLabels(formCategory);
+                          const labels = getSpecLabels(formCategory, formName);
+                          const ph: Partial<Record<keyof typeof labels, string>> = labels === DRIVE_SPEC_LABELS
+                            ? { resolution: "z. B. 8 TB", viewAngle: "z. B. 3,5\" SATA 6 Gb/s", nightVision: "z. B. 7.200 U/min · 256 MB Cache", storage: "z. B. 24/7 · 180 TB/Jahr", power: "z. B. 3 Jahre" }
+                            : {};
                           return (
                             <>
                               <div className="grid grid-cols-2 gap-2">
                                 <div>
                                   <span className="text-[9px] text-slate-400 block mb-0.5">{labels.resolution}</span>
-                                  <input type="text" value={specResolution} onChange={(e) => setSpecResolution(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
+                                  <input type="text" value={specResolution} placeholder={ph.resolution} onChange={(e) => setSpecResolution(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
                                 </div>
                                 <div>
                                   <span className="text-[9px] text-slate-400 block mb-0.5">{labels.viewAngle}</span>
-                                  <input type="text" value={specViewAngle} onChange={(e) => setSpecViewAngle(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
+                                  <input type="text" value={specViewAngle} placeholder={ph.viewAngle} onChange={(e) => setSpecViewAngle(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
                                 </div>
                               </div>
 
                               <div className="grid grid-cols-2 gap-2">
                                 <div>
                                   <span className="text-[9px] text-slate-400 block mb-0.5">{labels.nightVision}</span>
-                                  <input type="text" value={specNightVision} onChange={(e) => setSpecNightVision(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
+                                  <input type="text" value={specNightVision} placeholder={ph.nightVision} onChange={(e) => setSpecNightVision(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
                                 </div>
                                 <div>
                                   <span className="text-[9px] text-slate-400 block mb-0.5">{labels.storage}</span>
-                                  <input type="text" value={specStorage} onChange={(e) => setSpecStorage(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
+                                  <input type="text" value={specStorage} placeholder={ph.storage} onChange={(e) => setSpecStorage(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
                                 </div>
                               </div>
 
                               <div>
                                 <span className="text-[9px] text-slate-400 block mb-0.5">{labels.power}</span>
-                                <input type="text" value={specPower} onChange={(e) => setSpecPower(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
+                                <input type="text" value={specPower} placeholder={ph.power} onChange={(e) => setSpecPower(e.target.value)} className="w-full bg-slate-900 border border-slate-850 rounded px-2 py-1 text-[11px]" />
                               </div>
                             </>
                           );

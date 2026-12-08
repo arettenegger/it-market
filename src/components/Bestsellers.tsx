@@ -186,7 +186,7 @@ export default function Bestsellers({
 
                     {/* Specifications on Card */}
                     {(() => {
-                      const labels = getSpecLabels(product.category);
+                      const labels = getSpecLabels(product.category, product.name);
                       const specItems = [
                         { label: labels.resolution, val: product.specs.resolution },
                         { label: labels.viewAngle, val: product.specs.viewAngle },
@@ -330,7 +330,7 @@ export default function Bestsellers({
                     Technische Spezifikationen
                   </h4>
                   {(() => {
-                    const labels = getSpecLabels(activeQuickDetail.category);
+                    const labels = getSpecLabels(activeQuickDetail.category, activeQuickDetail.name);
                     const specItems = [
                       { label: labels.resolution, val: activeQuickDetail.specs.resolution },
                       { label: labels.viewAngle, val: activeQuickDetail.specs.viewAngle },

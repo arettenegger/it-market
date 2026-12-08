@@ -622,7 +622,7 @@ export default function CategoryPage({
                     Technische Spezifikationen
                   </h4>
                   {(() => {
-                    const labels = getSpecLabels(selectedProductForModal.category);
+                    const labels = getSpecLabels(selectedProductForModal.category, selectedProductForModal.name);
                     const specItems = [
                       { label: labels.resolution, val: selectedProductForModal.specs.resolution },
                       { label: labels.viewAngle, val: selectedProductForModal.specs.viewAngle },

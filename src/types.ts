@@ -281,7 +281,22 @@ function getDefaultSpecLabels(category: string): SpecLabels {
 }
 
 // Öffentliche Funktion: Standard-Labels je Kategorie, überlagert von Admin-Overrides.
-export function getSpecLabels(category: string): SpecLabels {
+// Festplatten (NAS-Zubehör) haben eigene Felder statt der NAS-Geräte-Felder.
+// Gleiche Erkennung wie in lib/drives.ts (dort ohne Import, um Kreisbezüge zu vermeiden).
+const DRIVE_NAME_RE = /festplatte|\bhdd\b|\bssd\b|ironwolf|\bwd red\b|red plus|red pro|\bn300\b|\bexos\b/i;
+const NAS_DEVICE_RE = /\bDXP\d|\bDS\d{3}|\bF\d-\d|\b\d-?Bay\b|Schächte|NAS-System/i;
+export const DRIVE_SPEC_LABELS: SpecLabels = {
+  resolution: "Kapazität",
+  viewAngle: "Bauform & Schnittstelle",
+  nightVision: "Drehzahl & Cache",
+  storage: "Einsatz / Workload",
+  power: "Herstellergarantie",
+};
+
+export function getSpecLabels(category: string, productName?: string): SpecLabels {
+  if (productName && DRIVE_NAME_RE.test(productName) && !NAS_DEVICE_RE.test(productName) && /nas/i.test(category || "")) {
+    return DRIVE_SPEC_LABELS;
+  }
   const base = getDefaultSpecLabels(category);
   const override = specLabelOverrides[normCatName(category)];
   return override ? { ...base, ...override } : base;
