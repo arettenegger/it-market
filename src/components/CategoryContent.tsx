@@ -127,6 +127,8 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
     groups: [
       { key: "b2", label: "2 Schächte", re: /DXP2800|DS2\d\d|2-?Bay|2 Schächte|F2-/i },
       { key: "b4", label: "4 Schächte", re: /DXP4800|DS4\d\d|DS9\d\d|4-?Bay|4 Schächte|F4-/i },
+      // Festplatten: Laufwerks-Begriff im Namen, aber kein NAS-Gerät („DXP2800 ohne Festplatten“ zählt nicht)
+      { key: "hdd", label: "Festplatten", re: /^(?!.*(?:\bDXP\d|\bDS\d{3}|\bF\d-\d|\b\d-?Bay\b|Schächte|NAS-System)).*(?:festplatte|\bhdd\b|\bssd\b|ironwolf|\bwd red\b|red plus|red pro|\bn300\b|\bexos\b)/i },
     ],
     trust: [[Download, "Automatische Backups", "PCs, Mac und Handys sichern sich selbst – ohne dass jemand daran denken muss."], [Lock, "Daten bleiben im Haus", "Keine fremden Server, keine monatlichen Cloud-Gebühren."], [Wrench, "Fertig eingerichtet", "Wir bauen Festplatten ein, richten Backups und Zugriff vom Handy ein."]],
     prodTitle: "NAS von UGREEN, Synology und TerraMaster",
