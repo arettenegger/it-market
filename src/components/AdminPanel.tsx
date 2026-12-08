@@ -1288,7 +1288,8 @@ export default function AdminPanel({
     try {
       // Produktbilder als echte Datei nach Firebase Storage; gespeichert wird nur die URL.
       // Max. 1400 px lange Seite (vorher 800) – deutlich schärfer auf der Produktseite.
-      const url = await uploadImageToStorage(file, "products", 1400, 0.85);
+      // Produktfotos: weißen Rand automatisch wegschneiden, damit das Produkt den Rahmen füllt
+      const url = await uploadImageToStorage(file, "products", 1400, 0.85, false, true);
       setFormImage(url);
     } catch (err) {
       console.error("Produktbild-Upload fehlgeschlagen:", err);

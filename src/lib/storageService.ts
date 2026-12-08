@@ -19,11 +19,64 @@ function randomId(): string {
  * (Fallback JPEG). Gibt bei Vektor-/Nicht-Rasterformaten die Originaldatei
  * zurück (z. B. SVG).
  */
+/**
+ * Sucht den Bereich des Bildes, der nicht einfarbiger Hintergrund ist
+ * (weiß/hellgrau oder transparent, gemessen an den Ecken).
+ * Gibt null zurück, wenn es keinen nennenswerten Rand gibt.
+ */
+function findContentBox(img: HTMLImageElement): { x: number; y: number; w: number; h: number } | null {
+  const W = img.naturalWidth || img.width;
+  const H = img.naturalHeight || img.height;
+  if (!W || !H) return null;
+  // Zum Messen verkleinert arbeiten (schnell auch bei großen Fotos)
+  const scale = Math.min(1, 600 / Math.max(W, H));
+  const w = Math.max(1, Math.round(W * scale));
+  const h = Math.max(1, Math.round(H * scale));
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.drawImage(img, 0, 0, w, h);
+  const d = ctx.getImageData(0, 0, w, h).data;
+  const at = (x: number, y: number) => (y * w + x) * 4;
+  const corners = [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)];
+  const transparentBg = corners.every((i) => d[i + 3] < 16);
+  const bg = [0, 1, 2].map((k) => Math.round(corners.reduce((s, i) => s + d[i + k], 0) / 4));
+  // Nur bei hellem, einfarbigem Hintergrund zuschneiden (Produktfotos)
+  if (!transparentBg && (Math.min(...bg) < 225 || corners.some((i) => Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 30))) return null;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = at(x, y);
+      const isContent = transparentBg
+        ? d[i + 3] > 24
+        : d[i + 3] > 24 && Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 36;
+      if (isContent) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return null;
+  // Etwas Luft lassen (4 % der Motivgröße)
+  const pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.04);
+  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+  maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
+  const box = { x: minX / scale, y: minY / scale, w: (maxX - minX + 1) / scale, h: (maxY - minY + 1) / scale };
+  // Lohnt sich nur, wenn mindestens 8 % Rand wegfallen
+  if (box.w * box.h > W * H * 0.92) return null;
+  return { x: Math.round(box.x), y: Math.round(box.y), w: Math.min(W, Math.round(box.w)), h: Math.min(H, Math.round(box.h)) };
+}
+
 export async function compressImageToBlob(
   file: Blob,
   maxSize = 1000,
   quality = 0.85,
-  preserveAlpha = false
+  preserveAlpha = false,
+  trimBorder = false
 ): Promise<Blob> {
   // SVGs / GIFs nicht durch die Canvas jagen (würde Animation/Vektor zerstören)
   if (file.type === "image/svg+xml" || file.type === "image/gif") {
@@ -44,8 +97,12 @@ export async function compressImageToBlob(
     image.src = dataUrl;
   });
 
-  let width = img.width;
-  let height = img.height;
+  // Optional: weißen/transparenten Rand um das Motiv entfernen (Produktfotos)
+  const crop = trimBorder ? findContentBox(img) : null;
+  const src = crop || { x: 0, y: 0, w: img.width, h: img.height };
+
+  let width = src.w;
+  let height = src.h;
   if (width > height) {
     if (width > maxSize) {
       height = Math.round((height * maxSize) / width);
@@ -69,7 +126,7 @@ export async function compressImageToBlob(
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, width, height);
   }
-  ctx.drawImage(img, 0, 0, width, height);
+  ctx.drawImage(img, src.x, src.y, src.w, src.h, 0, 0, width, height);
 
   const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob((b) => resolve(b), "image/webp", quality);
@@ -94,9 +151,10 @@ export async function uploadImageToStorage(
   folder = "uploads",
   maxSize = 1000,
   quality = 0.85,
-  preserveAlpha = false
+  preserveAlpha = false,
+  trimBorder = false
 ): Promise<string> {
-  const blob = await compressImageToBlob(file, maxSize, quality, preserveAlpha);
+  const blob = await compressImageToBlob(file, maxSize, quality, preserveAlpha, trimBorder);
   const ext =
     blob.type === "image/webp"
       ? "webp"
