@@ -1,18 +1,22 @@
-name: Täglicher Rebuild für geplante Blogartikel
+name: Automatischer Rebuild nach Änderungen im Admin
 
-# Zweck: Hostinger baut die Seite nur bei einem Git-Push neu. Blogartikel mit
-# geplantem Veröffentlichungsdatum (Feld "publishAt") erscheinen für Besucher
-# zwar automatisch (die Seite lädt live aus Firebase), aber ihre eigene, für
-# Google sichtbare URL + der Sitemap-Eintrag entstehen erst beim nächsten Build.
-# Dieser Workflow löst deshalb einmal täglich automatisch einen Push aus, damit
-# der Prerender neu läuft und inzwischen fällige Artikel auch für Google live gehen.
+# Zweck: Hostinger baut die Seite nur bei einem Git-Push neu. Produkte, Preise,
+# Blogartikel usw. werden aber im Admin gepflegt und liegen in Firebase. Damit
+# neue oder geänderte Inhalte schnell eine eigene, für Google sichtbare Seite und
+# einen aktuellen Sitemap-Eintrag (lastmod) bekommen, prüft dieser Workflow
+# alle 15 Minuten, ob sich die Shop-Daten in Firebase geändert haben. Wenn ja,
+# wird ein kleiner Commit gepusht – das löst den Hostinger-Build aus.
+#
+# Zusätzlich läuft einmal täglich immer ein Build, damit Blogartikel mit
+# geplantem Veröffentlichungsdatum ("publishAt") pünktlich live gehen.
 
 on:
   schedule:
-    # Täglich um 04:30 UTC (= ca. 05:30 Winter / 06:30 Sommer in Österreich).
-    # GitHub kann geplante Läufe um einige Minuten verschieben – das ist normal.
+    # Alle 15 Minuten: nur bauen, wenn sich etwas geändert hat
+    - cron: "*/15 * * * *"
+    # Täglich um 04:30 UTC immer bauen (geplante Blogartikel)
     - cron: "30 4 * * *"
-  # Erlaubt zusätzlich einen manuellen Klick-Start auf GitHub (Tab "Actions").
+  # Manueller Start auf GitHub (Tab "Actions" → "Run workflow")
   workflow_dispatch: {}
 
 # Erlaubt dem Workflow, einen Commit in dasselbe Repo zu pushen.
@@ -31,9 +35,34 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
-      - name: Leeren Commit erzeugen und pushen (löst den Hostinger-Build aus)
+      - name: Änderungen in Firebase prüfen
+        id: check
+        run: |
+          # Zeitpunkt der letzten Änderung am Shop-Dokument (öffentlich lesbar, nur Metadaten)
+          URL="https://firestore.googleapis.com/v1/projects/gen-lang-client-0171145532/databases/default/documents/shop_data/main_config?mask.fieldPaths=homeSeo"
+          UT=$(curl -fsS "$URL" | jq -r '.updateTime // empty' || true)
+          LAST=$(cat .content-version 2>/dev/null || true)
+          echo "Firebase geändert: ${UT:-unbekannt} · letzter Build: ${LAST:-nie}"
+          FORCE=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.schedule }}" = "30 4 * * *" ]; then FORCE=true; fi
+          if [ "$FORCE" = "true" ] || { [ -n "$UT" ] && [ "$UT" != "$LAST" ]; }; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "Keine Änderungen – kein Build nötig."
+          fi
+          echo "ut=$UT" >> "$GITHUB_OUTPUT"
+
+      - name: Commit pushen (löst den Hostinger-Build aus)
+        if: steps.check.outputs.build == 'true'
         run: |
           git config user.name "it-market Auto-Deploy"
           git config user.email "actions@users.noreply.github.com"
-          git commit --allow-empty -m "Automatischer Rebuild: geplante Blogartikel veröffentlichen [skip ci]"
+          if [ -n "${{ steps.check.outputs.ut }}" ]; then echo "${{ steps.check.outputs.ut }}" > .content-version; fi
+          git add .content-version 2>/dev/null || true
+          if git diff --cached --quiet; then
+            git commit --allow-empty -m "Automatischer Rebuild (täglich) [skip ci]"
+          else
+            git commit -m "Automatischer Rebuild: Inhalte im Admin geändert [skip ci]"
+          fi
           git push
