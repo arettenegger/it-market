@@ -173,6 +173,7 @@ export default function AdminPanel({
 }: AdminPanelProps) {
   const [activeTab, setActiveTab] = useState<"products" | "configurator" | "videos" | "inquiries" | "callbacks" | "newsletter" | "analytics" | "blog" | "reviews" | "categories" | "logo" | "storage" | "seo" | "homeseo">("products");
   const [searchQuery, setSearchQuery] = useState("");
+  const [productCatFilter, setProductCatFilter] = useState(""); // Produktgruppe in der Produktliste
   const [videoDraft, setVideoDraft] = useState<HomeVideo[]>([]);
   const [videoSavedMsg, setVideoSavedMsg] = useState<string | null>(null);
   const [homeSeoDraft, setHomeSeoDraft] = useState<{ seoTitle?: string; metaDescription?: string; h1?: string }>(homeSeo);
@@ -2009,10 +2010,18 @@ export default function AdminPanel({
   };
 
   // Filter products by query
-  const filteredProducts = products.filter(p => 
+  // Produktgruppen mit Anzahl (für die Filter-Chips über der Produktliste)
+  const productGroups = Object.entries(
+    products.reduce<Record<string, number>>((acc, p) => {
+      const c = (p.category || "Ohne Gruppe").trim();
+      acc[c] = (acc[c] || 0) + 1;
+      return acc;
+    }, {})
+  ).sort((a, b) => a[0].localeCompare(b[0], "de"));
+  const filteredProducts = products.filter(p => (!productCatFilter || (p.category || "Ohne Gruppe").trim() === productCatFilter) && (
     p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
     p.category.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  ));
 
   // Stats calculation
   const totalInquiriesVal = inquiries.reduce((sum, item) => sum + (item.total || 0), 0);
@@ -2690,12 +2699,31 @@ export default function AdminPanel({
                 </div>
               )}
 
+              {/* Filter nach Produktgruppe */}
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Nach Produktgruppe filtern">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mr-1">Produktgruppe</span>
+                {[["", products.length] as [string, number], ...productGroups].map(([cat, count]) => {
+                  const active = productCatFilter === cat;
+                  return (
+                    <button
+                      key={cat || "__alle"}
+                      type="button"
+                      onClick={() => setProductCatFilter(cat)}
+                      aria-pressed={active}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${active ? "bg-[#C8102E] border-[#C8102E] text-white" : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white"}`}
+                    >
+                      {cat || "Alle"} <span className={active ? "text-white/80" : "text-slate-500"}>{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                 
                 {/* Left Side: Product List Table/Grid */}
                 <div className="lg:col-span-2 bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
                   <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/50">
-                    <h3 className="text-sm font-extrabold text-white font-display">Produktkatalog ({filteredProducts.length})</h3>
+                    <h3 className="text-sm font-extrabold text-white font-display">Produktkatalog{productCatFilter ? ` · ${productCatFilter}` : ""} ({filteredProducts.length})</h3>
                     <span className="text-[10px] text-slate-400 font-mono">Änderungen sind sofort aktiv</span>
                   </div>
 
