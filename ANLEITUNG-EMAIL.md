@@ -80,12 +80,12 @@ node preview.js
 
 erzeugt `preview-angebot.html`, `preview-rueckruf.html` usw. zum Ansehen im Browser.
 
-## Lieferanten-Check (memorypc, notebooksbilliger, Reolink, Ubiquiti Store, UGREEN, QNAP)
+## Lieferanten-Check (memorypc, notebooksbilliger, Reolink, Ubiquiti Store, UGREEN, QNAP, Cyberport)
 
 Produkte mit einem **Lieferanten-Link** (Feld im Admin unter „Artikelnummer“) werden
 täglich um 06:15 und 14:15 Uhr automatisch beim Lieferanten geprüft
 (unterstützt: memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com, ai-de.ugreen.com,
-eustore.qnap.com)
+eustore.qnap.com, cyberport.at)
 (Funktion `supplierCheckScheduled`). Zusätzlich gibt es im Admin über der
 Produktliste den Button **„Lieferanten jetzt prüfen“** (Funktion `supplierCheckOnRequest`).
 
