@@ -69,7 +69,7 @@ export default function Reviews({ reviews = REVIEWS }: ReviewsProps) {
                     </span>
                   </div>
                   
-                  <span className="text-[11px] text-slate-400 font-medium">
+                  <span className="text-xs text-slate-400 font-medium">
                     {review.date}
                   </span>
                 </div>

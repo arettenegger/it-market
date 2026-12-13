@@ -58,6 +58,30 @@ export default function Header({
 }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  // Handy: Kopfzeile beim Runterscrollen ausblenden, beim Hochscrollen wieder zeigen
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 160 || y < last - 6) setCompact(false);
+      else if (y > last + 6) setCompact(true);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const [isNarrow, setIsNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const u = () => setIsNarrow(mq.matches);
+    u(); mq.addEventListener("change", u);
+    return () => mq.removeEventListener("change", u);
+  }, []);
+  const hideBar = compact && isNarrow && !isMobileMenuOpen && !isSearchOpen;
+  useEffect(() => {
+    window.dispatchEvent(new Event("it-market:header-resize"));
+  }, [hideBar]);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [isAccountOpen, setIsAccountOpen] = useState(false);
@@ -279,18 +303,18 @@ export default function Header({
 
       {/* Sticky Premium Header */}
       {/* Infoband (Prototyp): Region links, Kontakt rechts */}
-        <div className="bg-black text-white/80 text-[13px]">
+        <div role="complementary" aria-label="Kontakt und Region" className="bg-black text-white/80 text-[13px]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-0 md:h-9 flex flex-col md:flex-row md:items-center justify-between gap-1.5 md:gap-4">
             <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Persönlich vor Ort im Bezirk Steyr-Land</span>
             <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
-              <a href="tel:+43725521100" className="flex items-center gap-1.5 py-1.5 md:py-0 hover:text-white"><Phone className="w-3.5 h-3.5" /> +43 7255 211 00</a>
-              <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 py-1.5 md:py-0 hover:text-white"><Mail className="w-3.5 h-3.5" /> support@it-market.at</a>
+              <a href="tel:+43725521100" className="flex items-center gap-1.5 py-2 md:py-0 hover:text-white"><Phone className="w-3.5 h-3.5" /> +43 7255 211 00</a>
+              <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 py-2 md:py-0 hover:text-white"><Mail className="w-3.5 h-3.5" /> support@it-market.at</a>
               <button onClick={() => setIsAccountOpen(true)} className="hidden md:flex items-center gap-1.5 hover:text-white cursor-pointer"><User className="w-3.5 h-3.5" /> {isLoggedIn ? userName : "Konto"}</button>
               <button onClick={onOpenAdmin} className="hidden md:flex items-center gap-1.5 text-white/50 hover:text-white cursor-pointer" title="Admin-Bereich öffnen"><Settings className="w-3.5 h-3.5" /> Admin</button>
             </span>
           </div>
         </div>
-      <header id="main-header" className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 transition-all duration-300">
+      <header id="main-header" data-hidden={hideBar ? "1" : undefined} className={`sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 transition-transform duration-200 ${hideBar ? "max-lg:-translate-y-full" : ""}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center gap-4 h-[68px] md:h-[76px] lg:h-20">
             {/* Logo */}
@@ -405,7 +429,7 @@ export default function Header({
               >
                 <ShoppingBag className="w-5 h-5" />
                 {cartTotalItems > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-[#ab0310] text-white text-[11px] font-semibold flex items-center justify-center">{cartTotalItems}</span>
+                  <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-[#ab0310] text-white text-xs font-semibold flex items-center justify-center">{cartTotalItems}</span>
                 )}
               </button>
 
@@ -466,7 +490,7 @@ export default function Header({
             >
               <ShoppingBag className="w-5 h-5" />
               {cartTotalItems > 0 && (
-                <span className="absolute top-1 right-1 min-w-5 h-5 px-1 rounded-full bg-[#ab0310] text-white text-[11px] font-semibold flex items-center justify-center">{cartTotalItems}</span>
+                <span className="absolute top-1 right-1 min-w-5 h-5 px-1 rounded-full bg-[#ab0310] text-white text-xs font-semibold flex items-center justify-center">{cartTotalItems}</span>
               )}
             </button>
           </div>

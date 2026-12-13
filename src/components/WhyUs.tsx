@@ -54,7 +54,7 @@ export default function WhyUs() {
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-xs font-bold text-slate-800 leading-none">100% DSGVO</span>
-                <span className="text-[10px] text-slate-400 mt-0.5">Konforme Speicherung</span>
+                <span className="text-xs text-slate-400 mt-0.5">Konforme Speicherung</span>
               </div>
             </div>
 

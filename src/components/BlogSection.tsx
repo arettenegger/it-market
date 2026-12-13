@@ -322,7 +322,7 @@ const renderFormattedContent = (rawContent: string) => {
       const header = parseRow(tblLines[0]);
       const rows = tblLines.slice(2).map(parseRow);
       return (
-        <div key={blockIdx} className="my-6 overflow-x-auto rounded-2xl border border-slate-200/80 shadow-sm">
+        <div key={blockIdx} tabIndex={0} role="region" aria-label="Tabelle" className="my-6 overflow-x-auto rounded-2xl border border-slate-200/80 shadow-sm">
           <table className="w-full text-xs sm:text-sm border-collapse">
             <thead>
               <tr>
@@ -473,7 +473,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
     const matchesSearch = searchQuery.trim() === "" || 
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+      (post.tags || []).some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     
     return matchesCategory && matchesSearch;
   });
@@ -536,7 +536,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
             <Folder className="w-4 h-4 text-blue-600" />
             <span>Kategorien</span>
           </div>
-          <span className="text-[10px] text-slate-400 lowercase font-medium">({categories.length - 1} Themen)</span>
+          <span className="text-xs text-slate-500 lowercase font-medium">({categories.length - 1} Themen)</span>
         </div>
 
         <div className="space-y-1 pt-1">
@@ -567,7 +567,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                   )}
                   <span className="truncate">{cat}</span>
                 </span>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                <span className={`px-2 py-0.5 rounded-full text-xs font-bold shrink-0 ${
                   isActive ? "bg-white/20 text-white" : "bg-slate-200/70 text-slate-600"
                 }`}>
                   {count}
@@ -626,15 +626,15 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-[10px] text-slate-400 block font-medium flex items-center gap-1 mb-0.5">
+                  <span className="text-xs text-slate-500 block font-medium flex items-center gap-1 mb-0.5">
                     <Calendar className="w-3 h-3 text-slate-400" />
                     {post.date}
                   </span>
-                  <h4 className={`text-xs font-bold transition-colors line-clamp-2 leading-snug ${
+                  <p className={`text-xs font-bold transition-colors line-clamp-2 leading-snug ${
                     isCurrent ? "text-blue-600" : "text-slate-900 group-hover:text-blue-600"
                   }`}>
                     {post.title}
-                  </h4>
+                  </p>
                 </div>
               </div>
             );
@@ -658,7 +658,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                   setSearchQuery(tag);
                   if (inArticleView) closeArticle();
                 }}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   searchQuery.toLowerCase() === tag.toLowerCase()
                     ? "bg-blue-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-blue-600"
@@ -675,7 +675,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
       <div className="bg-gradient-to-br from-slate-900 to-slate-950 rounded-2xl p-5 text-white border border-slate-800 shadow-lg relative overflow-hidden space-y-3">
         <div className="absolute top-0 right-0 w-32 h-32 bg-[#C8102E]/10 rounded-full blur-2xl pointer-events-none"></div>
         
-        <div className="flex items-center gap-2 text-[#C8102E] font-extrabold text-[10px] uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-[#C8102E] font-extrabold text-xs uppercase tracking-wider">
           <PhoneCall className="w-3.5 h-3.5" />
           <span>Experten-Service</span>
         </div>
@@ -749,7 +749,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
         {/* Kopf: Brotkrümel, Titel, Suche, Themen (Redesign-Prototyp) */}
         <header className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
           <nav aria-label="Brotkrümel" className="text-sm text-slate-500 mb-6">
-            <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome?.(); }} className="hover:text-[#ab0310]">Startseite</a>
+            <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome?.(); }} className="inline-block py-2 hover:text-[#ab0310]">Startseite</a>
             <span className="mx-2" aria-hidden="true">›</span>
             <span aria-current="page" className="text-[#111216]">Ratgeber</span>
           </nav>
@@ -909,8 +909,8 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
             </div>
             <div className="rounded-[22px] p-6 bg-white/[.07] border border-white/15 backdrop-blur-xl">
               <ul className="grid gap-3 mb-5">
-                <li><a href="tel:+43725521100" className="hover:underline">+43 7255 211 00</a></li>
-                <li><a href="mailto:support@it-market.at" className="hover:underline">support@it-market.at</a></li>
+                <li><a href="tel:+43725521100" className="inline-block py-2 hover:underline">+43 7255 211 00</a></li>
+                <li><a href="mailto:support@it-market.at" className="inline-block py-2 hover:underline">support@it-market.at</a></li>
               </ul>
               <button onClick={() => onOpenCallback?.()} className="w-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-6 py-3.5 rounded-full cursor-pointer">Kostenlose Erstberatung anfragen</button>
             </div>
@@ -953,7 +953,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                   
                   <div className="relative z-10 text-white pt-10">
                     <div className="flex items-center gap-3 text-xs mb-3 flex-wrap">
-                      <span className="bg-blue-600 text-white font-bold px-3 py-1 rounded-full uppercase tracking-wider text-[10px]">
+                      <span className="bg-blue-600 text-white font-bold px-3 py-1 rounded-full uppercase tracking-wider text-xs">
                         {activeArticle.category}
                       </span>
                       <span className="flex items-center gap-1 text-slate-300">
@@ -1011,7 +1011,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                 {/* Tags list */}
                 <div className="pt-6 border-t border-slate-100 flex items-center gap-2 flex-wrap">
                   <Tag className="w-4 h-4 text-slate-400" />
-                  {activeArticle.tags.map(tag => (
+                  {(activeArticle.tags || []).map(tag => (
                     <button
                       key={tag}
                       onClick={() => {
@@ -1049,10 +1049,10 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                               loading="lazy" decoding="async" referrerPolicy="no-referrer"
                             />
                             <div className="min-w-0 flex-1">
-                              <span className="text-[10px] text-blue-600 font-bold block mb-0.5">{relPost.category}</span>
-                              <h4 className="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                              <span className="text-xs text-blue-600 font-bold block mb-0.5">{relPost.category}</span>
+                              <h3 className="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
                                 {relPost.title}
-                              </h4>
+                              </h3>
                             </div>
                           </div>
                         ))}
@@ -1063,10 +1063,10 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                 {/* CTA Banner */}
                 <div className="bg-slate-900 text-white p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-bold text-[#C8102E] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-bold text-rose-400 uppercase tracking-wider block mb-1">
                       Individuelle Fachberatung
                     </span>
-                    <h4 className="text-base font-bold text-white">Fragen zu diesem Thema oder Komponenten?</h4>
+                    <h2 className="text-base font-bold text-white">Fragen zu diesem Thema oder Komponenten?</h2>
                     <p className="text-xs text-slate-400 mt-1">Sprechen Sie direkt mit unseren Sicherheitsexperten.</p>
                   </div>
                   <button
@@ -1103,7 +1103,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider block">
+                  <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block">
                     {selectedQuickStart.category} • {selectedQuickStart.version}
                   </span>
                   <h3 className="text-base font-bold text-slate-900 leading-snug">

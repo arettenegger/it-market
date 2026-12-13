@@ -185,7 +185,7 @@ export default function Configurator({ onAddToCart }: ConfiguratorProps) {
               
               {/* Product render */}
               <div className="bg-slate-50 border border-slate-100 p-6 rounded-3xl flex flex-col items-center justify-center relative aspect-square max-w-sm mx-auto">
-                <span className="absolute top-4 left-4 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span className="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 text-white fill-white/10" />
                   UNSERE EMPFEHLUNG
                 </span>
@@ -208,7 +208,7 @@ export default function Configurator({ onAddToCart }: ConfiguratorProps) {
 
               {/* Recommendation details column */}
               <div>
-                <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full uppercase tracking-wider">
                   Kaufempfehlung erhalten
                 </span>
                 

@@ -203,7 +203,7 @@ export default function WirelessSections({ onOpenCallback }: WirelessSectionsPro
                     loading="lazy" decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent" />
-                  <span className="absolute top-3 right-3 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/90 text-slate-700 shadow-sm">
+                  <span className="absolute top-3 right-3 text-xs font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/90 text-slate-700 shadow-sm">
                     Profi-Standard
                   </span>
                   <div className={`absolute -bottom-5 left-5 w-12 h-12 rounded-2xl bg-gradient-to-br ${srv.color} flex items-center justify-center text-white shadow-lg ring-4 ring-white`}>
@@ -353,19 +353,19 @@ export default function WirelessSections({ onOpenCallback }: WirelessSectionsPro
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-800">
             <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80">
               <span className="block text-xl font-extrabold text-cyan-400 font-mono">Wi-Fi 6/7</span>
-              <span className="text-[11px] text-slate-400 font-medium">High-Density Access Points</span>
+              <span className="text-xs text-slate-400 font-medium">High-Density Access Points</span>
             </div>
             <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80">
               <span className="block text-xl font-extrabold text-blue-400 font-mono">IP67</span>
-              <span className="text-[11px] text-slate-400 font-medium">Wetterfeste Outdoor-Technik</span>
+              <span className="text-xs text-slate-400 font-medium">Wetterfeste Outdoor-Technik</span>
             </div>
             <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80">
               <span className="block text-xl font-extrabold text-emerald-400 font-mono">bis 15 km</span>
-              <span className="text-[11px] text-slate-400 font-medium">Richtfunk-Reichweite</span>
+              <span className="text-xs text-slate-400 font-medium">Richtfunk-Reichweite</span>
             </div>
             <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80">
               <span className="block text-xl font-extrabold text-amber-400 font-mono">DSGVO</span>
-              <span className="text-[11px] text-slate-400 font-medium">Rechtssicheres Gäste-WLAN</span>
+              <span className="text-xs text-slate-400 font-medium">Rechtssicheres Gäste-WLAN</span>
             </div>
           </div>
         </div>
@@ -460,7 +460,7 @@ export default function WirelessSections({ onOpenCallback }: WirelessSectionsPro
               <span className="text-xs font-extrabold text-cyan-400 uppercase tracking-wider">
                 Empfohlene Lösung
               </span>
-              <span className="text-[10px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded font-extrabold">
+              <span className="text-xs bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded font-extrabold">
                 Ca. {currentRec.estimatedSetupTime} Installation
               </span>
             </div>
@@ -471,22 +471,22 @@ export default function WirelessSections({ onOpenCallback }: WirelessSectionsPro
 
             <div className="space-y-3 text-xs">
               <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                <span className="text-slate-400 font-medium block text-[10px] uppercase">Access Points / Antennen:</span>
+                <span className="text-slate-400 font-medium block text-xs uppercase">Access Points / Antennen:</span>
                 <span className="text-white font-bold">{currentRec.apRec}</span>
               </div>
 
               <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                <span className="text-slate-400 font-medium block text-[10px] uppercase">Gateway / Controller:</span>
+                <span className="text-slate-400 font-medium block text-xs uppercase">Gateway / Controller:</span>
                 <span className="text-white font-bold">{currentRec.gatewayRec}</span>
               </div>
 
               <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                <span className="text-slate-400 font-medium block text-[10px] uppercase">Abdeckung & Portal:</span>
+                <span className="text-slate-400 font-medium block text-xs uppercase">Abdeckung & Portal:</span>
                 <span className="text-white font-bold">{currentRec.coverageRec}</span>
               </div>
 
               <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                <span className="text-slate-400 font-medium block text-[10px] uppercase">Umfang & Technik:</span>
+                <span className="text-slate-400 font-medium block text-xs uppercase">Umfang & Technik:</span>
                 <span className="text-white font-bold">{currentRec.scopeRec}</span>
               </div>
             </div>

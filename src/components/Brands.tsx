@@ -32,7 +32,7 @@ export default function Brands() {
         
         {/* Marken Section (Endless sliding carousel or clean centered grid) */}
         <div className="text-center mb-10">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-mono">
+          <span className="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono">
             Unsere Kameras sind kompatibel mit führenden Herstellern
           </span>
           
@@ -70,7 +70,7 @@ export default function Brands() {
                 <span className="text-xs sm:text-sm font-bold text-slate-900 font-display">
                   {vor.title}
                 </span>
-                <span className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-tight">
+                <span className="text-xs sm:text-xs text-slate-500 mt-0.5 leading-tight">
                   {vor.desc}
                 </span>
               </div>

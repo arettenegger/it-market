@@ -49,7 +49,7 @@ export default function Applications() {
                   
                   {/* Top Category Indicator */}
                   <div className="flex justify-between items-start mb-3">
-                    <span className="text-[10px] font-bold text-blue-400 bg-blue-950/60 border border-blue-900/40 px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-md">
+                    <span className="text-xs font-bold text-blue-400 bg-blue-950/60 border border-blue-900/40 px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-md">
                       NexSight Empfehlung
                     </span>
                     <div className="p-1.5 bg-white/10 rounded-full text-white backdrop-blur-sm group-hover:bg-blue-600 transition-colors">
@@ -90,7 +90,7 @@ export default function Applications() {
                     {isTipOpen && (
                       <button
                         onClick={() => toggleTip(area.id)}
-                        className="text-[10px] font-bold text-slate-300 hover:text-white mt-2 block cursor-pointer"
+                        className="text-xs font-bold text-slate-300 hover:text-white mt-2 block cursor-pointer"
                       >
                         Tipp ausblenden
                       </button>

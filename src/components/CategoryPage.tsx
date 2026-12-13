@@ -517,7 +517,7 @@ export default function CategoryPage({
                         <div className="flex items-baseline gap-2">
                           <span className="font-display text-[22px] font-bold text-[#111216] whitespace-nowrap">{formatPrice(product.price)} €</span>
                           {pct >= 3 && (
-                            <span className="text-sm text-slate-400 line-through">{formatPrice(product.oldPrice!)} €</span>
+                            <span className="text-sm text-slate-500 line-through">{formatPrice(product.oldPrice!)} €</span>
                           )}
                         </div>
                         <div className="text-xs text-slate-500 mt-0.5">inkl. MwSt. · {product.shippingStatus || "5–7 Werktage"}</div>
@@ -605,7 +605,7 @@ export default function CategoryPage({
               {/* Details & Specs list */}
               <div className="md:col-span-7 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2.5 py-0.5 rounded uppercase tracking-wider">
+                  <span className="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-0.5 rounded uppercase tracking-wider">
                     {selectedProductForModal.category}
                   </span>
                   
@@ -618,7 +618,7 @@ export default function CategoryPage({
                   </p>
 
                   {/* Technical specs table (Specs grid) */}
-                  <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1 mb-2">
+                  <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1 mb-2">
                     Technische Spezifikationen
                   </h4>
                   {(() => {

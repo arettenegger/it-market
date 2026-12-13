@@ -58,10 +58,11 @@ export default function ProductPage({
     if (target) { target.id = "daten"; (target as HTMLElement).style.scrollMarginTop = "10rem"; }
   });
   useEffect(() => {
-    const m = () => setHeaderH(document.getElementById("main-header")?.offsetHeight || 64);
+    const m = () => { const h = document.getElementById("main-header"); setHeaderH(h?.dataset.hidden ? 0 : h?.offsetHeight || 64); };
     m();
     window.addEventListener("resize", m);
-    return () => window.removeEventListener("resize", m);
+    window.addEventListener("it-market:header-resize", m);
+    return () => { window.removeEventListener("resize", m); window.removeEventListener("it-market:header-resize", m); };
   }, []);
   useEffect(() => {
     setQty(1);
@@ -214,9 +215,9 @@ export default function ProductPage({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* Breadcrumb (echte Links) */}
         <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-slate-500 mb-6">
-          <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome(); }} className="hover:text-[#ab0310] cursor-pointer">Start</a>
+          <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome(); }} className="py-2 hover:text-[#ab0310] cursor-pointer">Start</a>
           <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-          <a href={`/kategorie/${catId}/`} onClick={goCat} className="hover:text-[#ab0310] cursor-pointer">{catName}</a>
+          <a href={`/kategorie/${catId}/`} onClick={goCat} className="py-2 hover:text-[#ab0310] cursor-pointer">{catName}</a>
           <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
           <span className="text-slate-800 font-medium line-clamp-1">{product.name}</span>
         </nav>
@@ -235,7 +236,7 @@ export default function ProductPage({
 
           {/* Kaufbox */}
           <div className="lg:col-span-5 flex flex-col" ref={buyRef}>
-            <a href={`/kategorie/${catId}/`} onClick={goCat} className="self-start text-sm font-semibold text-[#ab0310] cursor-pointer">
+            <a href={`/kategorie/${catId}/`} onClick={goCat} className="self-start py-1 text-sm font-semibold text-[#ab0310] cursor-pointer">
               {brand} · {catName}
             </a>
             <h1 className="font-display font-semibold text-3xl sm:text-4xl text-[#111216] leading-tight mt-2">{product.name}</h1>
@@ -254,7 +255,7 @@ export default function ProductPage({
                 <span className="font-display text-4xl font-semibold text-[#111216]">{formatPrice(product.price)} €</span>
                 {saving > 0 && (
                   <>
-                    <span className="text-lg text-slate-400 line-through">{formatPrice(product.oldPrice!)} €</span>
+                    <span className="text-lg text-slate-500 line-through">{formatPrice(product.oldPrice!)} €</span>
                     <span className="text-sm font-semibold text-[#ab0310] bg-[#ab0310]/[.08] rounded-full px-2.5 py-0.5">Sie sparen {formatPrice(saving)} €</span>
                   </>
                 )}
@@ -321,7 +322,7 @@ export default function ProductPage({
               <p className="text-sm text-slate-500 mt-3">Sie bezahlen nicht sofort: Sie senden eine Anfrage und erhalten ein unverbindliches Angebot per E-Mail.</p>
               <button
                 onClick={() => onOpenCallback(`Produktanfrage: ${product.name}`)}
-                className="mt-3 text-sm font-semibold text-[#ab0310] hover:text-[#86020c] inline-flex items-center gap-1.5 cursor-pointer"
+                className="mt-2 py-2.5 text-sm font-semibold text-[#ab0310] hover:text-[#86020c] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 Frage zum Produkt? Wir beraten Sie gerne <ArrowRight className="w-4 h-4" />
               </button>
@@ -338,7 +339,7 @@ export default function ProductPage({
 
       {/* Sprungmarken */}
       {anchors.length > 1 && (
-        <nav aria-label="Abschnitte" style={{ top: headerH }} className="sticky z-30 mt-12 bg-white/90 backdrop-blur-xl border-y border-black/5">
+        <nav aria-label="Abschnitte" style={{ top: headerH }} className="sticky z-30 mt-12 bg-white/90 backdrop-blur-xl border-y border-black/5 transition-[top] duration-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-2">
             {anchors.map((a) => (
               <a key={a.id} href={`#${a.id}`} className="whitespace-nowrap px-4 py-2 rounded-full text-[15px] font-medium text-slate-700 hover:text-[#ab0310] hover:bg-black/[.04]">{a.label}</a>
@@ -434,7 +435,7 @@ export default function ProductPage({
               +43 7255 211 00
             </a>
           </div>
-          <a href={`/kategorie/${catId}/`} onClick={goCat} className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-medium mt-10 cursor-pointer">
+          <a href={`/kategorie/${catId}/`} onClick={goCat} className="inline-flex items-center gap-2 py-2.5 text-white/70 hover:text-white text-sm font-medium mt-8 cursor-pointer">
             <ArrowLeft className="w-4 h-4" /> Zurück zu {catName}
           </a>
         </div>

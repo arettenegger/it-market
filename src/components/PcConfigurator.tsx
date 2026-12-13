@@ -160,7 +160,7 @@ export default function PcConfigurator({ onAddToCart, onOpenCallback, configData
             <Check className="w-5 h-5 text-emerald-400" />
             <div className="text-left">
               <div className="text-xs font-bold text-slate-200">100% Kompatibel</div>
-              <div className="text-[10px] text-slate-400">Aufeinander abgestimmte Systeme</div>
+              <div className="text-xs text-slate-400">Aufeinander abgestimmte Systeme</div>
             </div>
           </div>
         </div>
@@ -218,11 +218,11 @@ export default function PcConfigurator({ onAddToCart, onOpenCallback, configData
                           </div>
                         </div>
                         {cfg.description && (
-                          <div className="text-[11px] text-slate-400 mb-3 leading-snug">{cfg.description}</div>
+                          <div className="text-xs text-slate-400 mb-3 leading-snug">{cfg.description}</div>
                         )}
                         <ul className="space-y-1 mb-3 mt-auto">
                           {componentRows(cfg).map((row, i) => (
-                            <li key={i} className="flex items-start gap-1.5 text-[11px] leading-snug">
+                            <li key={i} className="flex items-start gap-1.5 text-xs leading-snug">
                               <span className="text-red-400 font-bold select-none shrink-0">&gt;</span>
                               <span className="text-slate-300"><strong className="font-semibold text-slate-200">{row.label}:</strong> {row.value}</span>
                             </li>
@@ -258,7 +258,7 @@ export default function PcConfigurator({ onAddToCart, onOpenCallback, configData
                             }`}
                           >
                             <div className="font-bold text-xs">{opt.name}</div>
-                            <div className="text-[10px] text-slate-400">{opt.spec}{opt.price > 0 ? ` (+${opt.price}€)` : " (inklusive)"}</div>
+                            <div className="text-xs text-slate-400">{opt.spec}{opt.price > 0 ? ` (+${opt.price}€)` : " (inklusive)"}</div>
                           </button>
                         ))}
                       </div>
@@ -283,7 +283,7 @@ export default function PcConfigurator({ onAddToCart, onOpenCallback, configData
                             }`}
                           >
                             <div className="font-bold text-xs">{opt.name}</div>
-                            <div className="text-[10px] text-slate-400">{opt.spec}{opt.price > 0 ? ` (+${opt.price}€)` : " (inklusive)"}</div>
+                            <div className="text-xs text-slate-400">{opt.spec}{opt.price > 0 ? ` (+${opt.price}€)` : " (inklusive)"}</div>
                           </button>
                         ))}
                       </div>
@@ -308,7 +308,7 @@ export default function PcConfigurator({ onAddToCart, onOpenCallback, configData
                 {currentConfig && (
                   <>
                     <div>
-                      <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-1">Gewähltes System</div>
+                      <div className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Gewähltes System</div>
                       <div className="font-extrabold font-display text-white text-sm">{currentConfig.name}</div>
                     </div>
 
@@ -338,11 +338,11 @@ export default function PcConfigurator({ onAddToCart, onOpenCallback, configData
 
                 {/* Gesamtpreis */}
                 <div className="pt-2">
-                  <div className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Gesamtpreis inkl. MwSt.</div>
+                  <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Gesamtpreis inkl. MwSt.</div>
                   <div className="text-3xl font-extrabold font-mono text-red-400 mt-1">
                     {totalPrice.toLocaleString("de-DE")} €
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-1">
+                  <p className="text-xs text-slate-400 mt-1">
                     Inkl. Montage, 24h Belastungstest & kostenlosem Express-Versand in DE/AT/CH.
                   </p>
                 </div>
@@ -367,7 +367,7 @@ export default function PcConfigurator({ onAddToCart, onOpenCallback, configData
                 </div>
 
                 {/* Trust Badges */}
-                <div className="pt-2 border-t border-slate-700/50 grid grid-cols-2 gap-2 text-[10px] text-slate-400">
+                <div className="pt-2 border-t border-slate-700/50 grid grid-cols-2 gap-2 text-xs text-slate-400">
                   <div className="flex items-center gap-1.5">
                     <Check className="w-3 h-3 text-emerald-400" />
                     <span>24/7 Stresstest</span>

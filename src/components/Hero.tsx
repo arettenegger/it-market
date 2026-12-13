@@ -482,7 +482,7 @@ export default function Hero({
           >
             <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C8102E] group-hover:text-white shrink-0" />
             <span className="hidden sm:inline">Bild / Video für '{activeSlide.category}' anpassen</span>
-            <span className="sm:hidden text-[11px]">Medien anpassen</span>
+            <span className="sm:hidden text-xs">Medien anpassen</span>
           </button>
         </div>
       )}
@@ -613,7 +613,7 @@ export default function Hero({
                   <Camera className="w-4 h-4 text-[#C8102E]" />
                   Hintergrundmedien anpassen
                 </h3>
-                <span className="text-[10px] text-slate-400">Kategorie: {activeSlide.category}</span>
+                <span className="text-xs text-slate-400">Kategorie: {activeSlide.category}</span>
               </div>
               <button 
                 onClick={() => setIsEditModalOpen(false)}
@@ -659,12 +659,12 @@ export default function Hero({
                 <>
                   {/* Option A: File Upload */}
                   <div className="space-y-2">
-                    <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Option A: Eigenes Bild hochladen</span>
+                    <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider">Option A: Eigenes Bild hochladen</span>
                     
                     <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-[#C8102E]/60 bg-slate-950/30 hover:bg-slate-950/50 p-5 rounded-xl cursor-pointer transition-all group">
                       <Upload className="w-7 h-7 text-slate-500 group-hover:text-[#C8102E] mb-2 transition-colors" />
                       <span className="text-xs font-bold text-slate-300">Lokales Bild auswählen</span>
-                      <span className="text-[10px] text-slate-500 mt-1">PNG, JPG, WEBP (automatisch komprimiert)</span>
+                      <span className="text-xs text-slate-500 mt-1">PNG, JPG, WEBP (automatisch komprimiert)</span>
                       <input 
                         type="file" 
                         accept="image/*" 
@@ -674,7 +674,7 @@ export default function Hero({
                     </label>
 
                     {isUploading && (
-                      <div className="text-center text-[10px] font-semibold text-[#C8102E] animate-pulse">
+                      <div className="text-center text-xs font-semibold text-[#C8102E] animate-pulse">
                         Datei wird hochgeladen & vorbereitet...
                       </div>
                     )}
@@ -682,7 +682,7 @@ export default function Hero({
 
                   {/* Option B: Image URL Input */}
                   <div className="space-y-1.5">
-                    <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Option B: Bild-URL einfügen</span>
+                    <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider">Option B: Bild-URL einfügen</span>
                     <input
                       type="text"
                       value={customUrlInput}
@@ -695,7 +695,7 @@ export default function Hero({
                   {/* Option C: Presets Selection */}
                   {presetsForCategory.length > 0 && (
                     <div className="space-y-2">
-                      <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Option C: HD Studio-Fotovorlagen</span>
+                      <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider">Option C: HD Studio-Fotovorlagen</span>
                       <div className="grid grid-cols-4 gap-2">
                         {presetsForCategory.map((preset, idx) => (
                           <button
@@ -723,12 +723,12 @@ export default function Hero({
                 <>
                   {/* Option A: Video Upload */}
                   <div className="space-y-2">
-                    <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Option A: Eigenes MP4 / WebM Video hochladen</span>
+                    <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider">Option A: Eigenes MP4 / WebM Video hochladen</span>
                     
                     <label className="flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-[#C8102E]/60 bg-slate-950/30 hover:bg-slate-950/50 p-5 rounded-xl cursor-pointer transition-all group">
                       <Video className="w-7 h-7 text-slate-500 group-hover:text-[#C8102E] mb-2 transition-colors" />
                       <span className="text-xs font-bold text-slate-300">Videodatei auswählen (MP4/WebM)</span>
-                      <span className="text-[10px] text-slate-500 mt-1">Max. 25MB flüssiges Loop-Video</span>
+                      <span className="text-xs text-slate-500 mt-1">Max. 25MB flüssiges Loop-Video</span>
                       <input 
                         type="file" 
                         accept="video/mp4,video/webm" 
@@ -738,7 +738,7 @@ export default function Hero({
                     </label>
 
                     {isUploading && (
-                      <div className="text-center text-[10px] font-semibold text-[#C8102E] animate-pulse">
+                      <div className="text-center text-xs font-semibold text-[#C8102E] animate-pulse">
                         Video wird hochgeladen & geladen...
                       </div>
                     )}
@@ -746,7 +746,7 @@ export default function Hero({
 
                   {/* Option B: Video URL Input */}
                   <div className="space-y-1.5">
-                    <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Option B: YouTube-Link oder Direct MP4 Video-URL</span>
+                    <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider">Option B: YouTube-Link oder Direct MP4 Video-URL</span>
                     <input
                       type="text"
                       value={customVideoInput}
@@ -754,7 +754,7 @@ export default function Hero({
                       placeholder="z.B. https://www.youtube.com/watch?v=... oder https://youtu.be/..."
                       className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 outline-none focus:border-[#C8102E] transition-all font-mono"
                     />
-                    <span className="text-[10px] text-slate-500 block">
+                    <span className="text-xs text-slate-500 block">
                       Unterstützt YouTube-Videos (watch, shorts, embed, youtu.be) & direkte MP4/WebM-Dateien.
                     </span>
                   </div>
@@ -762,7 +762,7 @@ export default function Hero({
                   {/* Option C: HD Video Presets Selection */}
                   {videoPresetsForCategory.length > 0 && (
                     <div className="space-y-2">
-                      <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Option C: Kuratierte HD-Hintergrundvideos</span>
+                      <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider">Option C: Kuratierte HD-Hintergrundvideos</span>
                       <div className="grid grid-cols-2 gap-2">
                         {videoPresetsForCategory.map((preset, idx) => (
                           <button
@@ -805,8 +805,8 @@ export default function Hero({
               {/* Live Preview section */}
               <div className="space-y-1.5 bg-slate-950/60 border border-slate-800 p-3 rounded-xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Live-Vorschau</span>
-                  <span className="text-[10px] text-[#C8102E] font-bold">
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Live-Vorschau</span>
+                  <span className="text-xs text-[#C8102E] font-bold">
                     {customVideoInput ? (getYouTubeId(customVideoInput) ? "YouTube Video Aktiv" : "Video-Hintergrund Aktiv") : "Bild-Hintergrund Aktiv"}
                   </span>
                 </div>

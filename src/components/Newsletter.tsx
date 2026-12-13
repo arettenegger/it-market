@@ -83,7 +83,7 @@ export default function Newsletter() {
             <div className="max-w-2xl mx-auto flex flex-col items-center">
               
               {/* Top micro badge */}
-              <div className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-bold px-3 py-1.5 rounded-full mb-6">
+              <div className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
                 <Sparkles className="w-3 h-3" />
                 EXKLUSIVE ANGEBOTE & SICHERHEITS-TIPS
               </div>
@@ -136,7 +136,7 @@ export default function Newsletter() {
               )}
 
               {/* Data protection disclosure */}
-              <p className="text-[10px] text-slate-500 mt-5">
+              <p className="text-xs text-slate-500 mt-5">
                 Abmeldung jederzeit kostenlos möglich. Ihre Daten sind DSGVO-konform verschlüsselt.
               </p>
 

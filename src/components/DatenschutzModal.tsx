@@ -68,7 +68,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
                   <FileText className="w-3.5 h-3.5 text-[#C8102E]" />
                   Kontaktaufnahme & Rückruf
                 </span>
-                <p className="text-slate-500 text-[11px] leading-relaxed">
+                <p className="text-slate-500 text-xs leading-relaxed">
                   Wenn Sie das Kontaktformular oder den Rückruf-Service nutzen, werden Name, Telefonnummer, Bereich sowie Ihre Nachricht zwecks Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. b DSGVO).
                 </p>
               </div>
@@ -77,7 +77,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
                   <Database className="w-3.5 h-3.5 text-[#5b3df5]" />
                   Bestellungen & Konfiguration
                 </span>
-                <p className="text-slate-500 text-[11px] leading-relaxed">
+                <p className="text-slate-500 text-xs leading-relaxed">
                   Ihre Auswahl im Netzwerkkamera- und NVR-Konfigurator sowie Warenkorbdaten werden zur Abwicklung des vorvertraglichen Verhältnisses gespeichert.
                 </p>
               </div>
@@ -98,7 +98,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
               <li>Hostname des zugreifenden Rechners / IP-Adresse</li>
               <li>Uhrzeit der Serveranfrage</li>
             </ul>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               Die Grundlage für die Datenverarbeitung ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der technischen Stabilität, IT-Sicherheit und fehlerfreien Bereitstellung der Dienste).
             </p>
           </div>
@@ -172,11 +172,11 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3 bg-white rounded-xl border border-black/[.08]">
                 <span className="font-bold text-[#111216] block mb-1">Auskunftsrecht (Art. 15 DSGVO)</span>
-                <p className="text-slate-500 text-[11px]">Sie haben das Recht, jederzeit Bestätigung darüber zu verlangen, ob personenbezogene Daten verarbeitet werden.</p>
+                <p className="text-slate-500 text-xs">Sie haben das Recht, jederzeit Bestätigung darüber zu verlangen, ob personenbezogene Daten verarbeitet werden.</p>
               </div>
               <div className="p-3 bg-white rounded-xl border border-black/[.08]">
                 <span className="font-bold text-[#111216] block mb-1">Recht auf Löschung (Art. 17 DSGVO)</span>
-                <p className="text-slate-500 text-[11px]">Sie können die unverzügliche Löschung Ihrer Daten verlangen, sofern keine gesetzlichen Aufbewahrungsfristen entgegenstehen.</p>
+                <p className="text-slate-500 text-xs">Sie können die unverzügliche Löschung Ihrer Daten verlangen, sofern keine gesetzlichen Aufbewahrungsfristen entgegenstehen.</p>
               </div>
             </div>
             <p className="text-xs text-slate-500 mt-2">
@@ -184,7 +184,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
             </p>
             <div className="bg-white border border-black/[.08] p-3 rounded-xl text-xs text-slate-700">
               <p className="font-bold text-[#111216]">Österreichische Datenschutzbehörde (DSB)</p>
-              <p className="text-slate-500 text-[11px]">Barichgasse 40-42, 1030 Wien | Telefon: +43 1 52 152-0 | E-Mail: dsb@dsb.gv.at</p>
+              <p className="text-slate-500 text-xs">Barichgasse 40-42, 1030 Wien | Telefon: +43 1 52 152-0 | E-Mail: dsb@dsb.gv.at</p>
             </div>
           </div>
 

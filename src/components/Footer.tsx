@@ -65,7 +65,7 @@ export default function Footer({
     { name: "PC-Hardware", categoryName: "PC-Hardware" },
   ];
   const go = (e: React.MouseEvent, fn: () => void) => { e.preventDefault(); fn(); };
-  const link = "inline-block py-1 hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left";
+  const link = "inline-block py-2.5 sm:py-1 hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left";
   const social = [
     { href: "https://www.youtube.com/@BewachtVernetzt", label: "YouTube-Kanal bewacht und vernetzt", Icon: Youtube },
     { href: "https://www.facebook.com/bewachtundvernetzt", label: "Facebook-Seite", Icon: Facebook },
@@ -133,7 +133,7 @@ export default function Footer({
             {onOpenAdmin && (
               <>
                 <span aria-hidden="true">·</span>
-                <button type="button" onClick={onOpenAdmin} className={`${link} inline-flex items-center gap-1 text-white/40`}><Settings className="w-3.5 h-3.5" /> Admin</button>
+                <button type="button" onClick={onOpenAdmin} className={`${link} inline-flex items-center gap-1 text-white/60`}><Settings className="w-3.5 h-3.5" /> Admin</button>
               </>
             )}
           </span>

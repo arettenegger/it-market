@@ -103,7 +103,7 @@ export default function Bestsellers({
                   <div className="flex justify-between items-center mb-2.5">
                     {/* Rabatt-Badge nur bei echtem Rabatt (nicht "0 %"/leer) */}
                     {!!product.discount && !/^-?0\s*%?$/.test(product.discount.trim()) ? (
-                      <span className="bg-rose-500 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full tracking-wide">
+                      <span className="bg-rose-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full tracking-wide">
                         {product.discount}
                       </span>
                     ) : (
@@ -195,7 +195,7 @@ export default function Bestsellers({
                       ].filter(s => s.val);
 
                       return (
-                        <div className="space-y-1 mb-3 text-[11px] sm:text-xs text-slate-700 min-h-[58px] flex flex-col justify-start">
+                        <div className="space-y-1 mb-3 text-xs sm:text-xs text-slate-700 min-h-[58px] flex flex-col justify-start">
                           {specItems.map((spec, i) => (
                             <div key={i} className="flex items-start gap-1 leading-snug">
                               <span className="text-red-600 font-bold select-none shrink-0">&gt;</span>
@@ -209,7 +209,7 @@ export default function Bestsellers({
                     })()}
 
                     {/* Shipping Status */}
-                    <div className="flex items-center gap-1.5 text-emerald-600 text-[10px] font-bold mb-2.5 bg-emerald-50 px-2 py-0.5 rounded-md w-fit">
+                    <div className="flex items-center gap-1.5 text-emerald-600 text-xs font-bold mb-2.5 bg-emerald-50 px-2 py-0.5 rounded-md w-fit">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                       <span>{product.shippingStatus || "5-7 Werktage"}</span>
                     </div>
@@ -224,7 +224,7 @@ export default function Bestsellers({
                             {formatPrice(product.price)} €*
                           </span>
                           {product.oldPrice && (
-                            <span className="text-xs text-slate-400 line-through font-mono">
+                            <span className="text-xs text-slate-500 line-through font-mono">
                               {formatPrice(product.oldPrice)} €*
                             </span>
                           )}
@@ -313,7 +313,7 @@ export default function Bestsellers({
               {/* Details & Specs list */}
               <div className="md:col-span-7 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-red-600 bg-red-50 px-2.5 py-0.5 rounded uppercase tracking-wider">
+                  <span className="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-0.5 rounded uppercase tracking-wider">
                     {activeQuickDetail.category}
                   </span>
                   
@@ -326,7 +326,7 @@ export default function Bestsellers({
                   </p>
 
                   {/* Technical specs table (Specs grid) */}
-                  <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1 mb-2">
+                  <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1 mb-2">
                     Technische Spezifikationen
                   </h4>
                   {(() => {

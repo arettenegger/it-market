@@ -158,7 +158,7 @@ export default function NvrHighlight({ onAddToCart, scrollToBestsellers }: NvrHi
               </p>
 
               {/* Items included in this package list */}
-              <h4 className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                 <ListTodo className="w-3.5 h-3.5 text-blue-400" />
                 Lieferumfang des Sets:
               </h4>
@@ -175,7 +175,7 @@ export default function NvrHighlight({ onAddToCart, scrollToBestsellers }: NvrHi
               {/* Price and Add CTA within highlight panel */}
               <div className="flex items-center justify-between border-t border-slate-800 pt-5">
                 <div className="flex flex-col text-left">
-                  <span className="text-[10px] text-slate-500 font-bold uppercase leading-none">Aktionspreis</span>
+                  <span className="text-xs text-slate-500 font-bold uppercase leading-none">Aktionspreis</span>
                   <span className="text-2xl font-black text-white mt-1 font-mono">{formatPrice(currentPackage.price)} €</span>
                 </div>
                 <button
