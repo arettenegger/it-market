@@ -36,7 +36,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 // Statische/kategorie-Routen (Admin-Werte überschreiben Titel/Description, falls vorhanden)
 const routes = [
   { path: "/", title: "IT-MARKET — Sicherheit, Netzwerk & IT-Hardware | it-market.at", description: "IT-MARKET: Premium IP-Kameras, Netzwerktechnik, NAS-Systeme, Hotspot-Lösungen, PC-Hardware & Smart-Home. Angebot per E-Mail anfordern.", home: true, priority: "1.0" },
-  { path: "/blog", title: "Ratgeber & Technik-Magazin | IT-MARKET", description: "Praxisnahe Ratgeber zu IP-Kameras, Netzwerk, NAS, Smart-Home & IT-Sicherheit. Tipps, Vergleiche und Anleitungen von IT-MARKET.", priority: "0.8" },
+  { path: "/blog", title: "Blog: Ratgeber zu Kameras, WLAN & NAS | IT-MARKET", description: "Praxisnahe Ratgeber zu IP-Kameras, Netzwerk, NAS, Smart-Home & IT-Sicherheit. Tipps, Vergleiche und Anleitungen von IT-MARKET.", priority: "0.8" },
   { path: "/kategorie/kameras", title: "IP-Kameras kaufen & Angebot anfordern | IT-MARKET", description: "4K IP-Überwachungskameras mit KI-Erkennung für innen & außen. Unverbindliches Angebot per E-Mail bei IT-MARKET anfordern.", priority: "0.9" },
   { path: "/kategorie/netzwerke", title: "Netzwerktechnik & PoE-Switches | IT-MARKET", description: "Professionelle PoE-Switches, Router & Access Points. Unverbindliches Angebot per E-Mail bei IT-MARKET anfordern.", priority: "0.9" },
   { path: "/kategorie/hotspot", title: "Hotspot & Wireless-Lösungen | IT-MARKET", description: "Professionelle WLAN-Hotspots, Outdoor-Funk für Freizeitparks & Lagerhallen sowie Richtfunk zur Standortvernetzung. Kostenlose Beratung bei IT-MARKET.", priority: "0.9" },
@@ -316,7 +316,7 @@ function blogBreadcrumbLdJson(post) {
     "@context": "https://schema.org/", "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Startseite", item: `${SITE}/` },
-      { "@type": "ListItem", position: 2, name: "Ratgeber & Magazin", item: `${SITE}/blog/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
       { "@type": "ListItem", position: 3, name: post.title },
     ],
   };
@@ -375,7 +375,7 @@ const BIZ = {
   hours: "Mo – Fr 08:00 – 18:00 Uhr",
 };
 const SITE_NAV = `<header><nav aria-label="Hauptnavigation"><a href="/"><strong>IT-MARKET</strong></a> · ${Object.keys({
-  kameras: 1, netzwerke: 1, nas: 1, hotspot: 1, smarthome: 1, "pc-hardware": 1 }).map((id) => `<a href="/kategorie/${id}/">${esc(CATEGORY_NAMES[id] || id)}</a>`).join(" · ")} · <a href="/blog/">Ratgeber</a> · <a href="/ueber-uns/">Über uns</a> · <a href="/kontakt/">Kontakt</a></nav></header>`;
+  kameras: 1, netzwerke: 1, nas: 1, hotspot: 1, smarthome: 1, "pc-hardware": 1 }).map((id) => `<a href="/kategorie/${id}/">${esc(CATEGORY_NAMES[id] || id)}</a>`).join(" · ")} · <a href="/blog/">Blog</a> · <a href="/ueber-uns/">Über uns</a> · <a href="/kontakt/">Kontakt</a></nav></header>`;
 const SITE_FOOTER = `<footer><p><strong>${BIZ.name}</strong><br>${BIZ.street}, ${BIZ.city}, ${BIZ.country}<br>Telefon: <a href="tel:${BIZ.phoneHref}">${BIZ.phone}</a> · E-Mail: <a href="mailto:${BIZ.email}">${BIZ.email}</a><br>${BIZ.hours}</p><nav aria-label="Rechtliches"><a href="/ueber-uns/">Über uns</a> · <a href="/kontakt/">Kontakt</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></nav></footer>`;
 const WRAP_OPEN = `<div style="max-width:64rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,Arial,sans-serif;line-height:1.6">${SITE_NAV}<main>`;
 const WRAP_CLOSE = `</main>${SITE_FOOTER}</div>`;

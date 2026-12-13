@@ -106,7 +106,7 @@ export default function Footer({
             <ul className="grid gap-0.5">
               <li><a href="/#kategorien" onClick={(e) => go(e, () => handleLinkClick("kategorien"))} className={link}>Beratung &amp; Montage</a></li>
               <li><a href="/#konfigurator" onClick={(e) => go(e, () => handleLinkClick("konfigurator"))} className={link}>Kamera-Berater</a></li>
-              <li><a href="/blog" onClick={(e) => go(e, () => handleLinkClick("ratgeber"))} className={link}>Ratgeber</a></li>
+              <li><a href="/blog" onClick={(e) => go(e, () => handleLinkClick("ratgeber"))} className={link}>Blog</a></li>
               <li><a href="/ueber-uns" onClick={(e) => go(e, () => (onOpenAbout ? onOpenAbout() : onNavigatePage?.("about")))} className={link}>Über uns</a></li>
               <li><a href="/kontakt" onClick={(e) => go(e, () => (onOpenKontakt ? onOpenKontakt() : onNavigatePage?.("kontakt")))} className={link}>Kontakt</a></li>
             </ul>
