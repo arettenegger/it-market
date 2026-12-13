@@ -1014,6 +1014,40 @@ export default function AdminPanel({
   // URL-Kennung (Slug) des Produkts. Leer = automatisch aus dem Namen erzeugt.
   const [formSlug, setFormSlug] = useState("");
   const [formArticleNumber, setFormArticleNumber] = useState("");
+  const [formSupplierUrl, setFormSupplierUrl] = useState("");
+  // Lieferanten-Check (memorypc.de): Status aus shop_data/supplier_status
+  const [supplierStatus, setSupplierStatus] = useState<{ items: Record<string, any>; lastRunAt?: string } | null>(null);
+  const [supplierChecking, setSupplierChecking] = useState(false);
+  const loadSupplierStatus = async () => {
+    try {
+      const [{ db }, { doc, getDoc }] = await Promise.all([import("../lib/firebase"), import("firebase/firestore")]);
+      const snap = await getDoc(doc(db, "shop_data", "supplier_status"));
+      setSupplierStatus(snap.exists() ? (snap.data() as any) : { items: {} });
+    } catch (e) {
+      console.warn("Lieferanten-Status nicht lesbar", e);
+    }
+  };
+  useEffect(() => { loadSupplierStatus(); }, []);
+  const requestSupplierCheck = async () => {
+    setSupplierChecking(true);
+    try {
+      const [{ db }, { doc, setDoc }] = await Promise.all([import("../lib/firebase"), import("firebase/firestore")]);
+      const before = supplierStatus?.lastRunAt;
+      await setDoc(doc(db, "shop_data", "supplier_check"), { requestedAt: new Date().toISOString() });
+      // Auf das Ergebnis warten (max. ~3 Minuten)
+      for (let i = 0; i < 36; i++) {
+        await new Promise((r) => setTimeout(r, 5000));
+        const { getDoc } = await import("firebase/firestore");
+        const snap = await getDoc(doc(db, "shop_data", "supplier_status"));
+        const data = snap.exists() ? (snap.data() as any) : null;
+        if (data && data.lastRunAt !== before) { setSupplierStatus(data); break; }
+      }
+    } catch (e) {
+      window.alert("Prüfung konnte nicht gestartet werden: " + (e instanceof Error ? e.message : String(e)));
+    } finally {
+      setSupplierChecking(false);
+    }
+  };
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   
   // Specifications
@@ -1220,6 +1254,7 @@ export default function AdminPanel({
     setFormImage(product.image);
     setFormImageAlt(product.imageAlt || "");
     setFormArticleNumber(product.articleNumber || "");
+    setFormSupplierUrl(product.supplierUrl || "");
 
     setSpecResolution(product.specs.resolution);
     setSpecViewAngle(product.specs.viewAngle);
@@ -1252,6 +1287,7 @@ export default function AdminPanel({
     setFormImage("");
     setFormImageAlt("");
     setFormArticleNumber("");
+    setFormSupplierUrl("");
 
     setSpecResolution("");
     setSpecViewAngle("");
@@ -1344,6 +1380,7 @@ export default function AdminPanel({
           power: specPower || "PoE / Netzteil"
         },
         articleNumber: formArticleNumber.trim() || undefined,
+        supplierUrl: formSupplierUrl.trim() || undefined,
         updatedAt: new Date().toISOString(),
         priceUpdatedAt: new Date().toISOString()
       };
@@ -1381,6 +1418,7 @@ export default function AdminPanel({
               power: specPower || p.specs?.power || "PoE / Netzteil"
             },
             articleNumber: formArticleNumber.trim() || undefined,
+            supplierUrl: formSupplierUrl.trim() || undefined,
             updatedAt: new Date().toISOString(),
             // Datum nur neu setzen, wenn Preis/UVP geändert oder ausdrücklich bestätigt wurden
             priceUpdatedAt: priceConfirmed || Number(p.price) !== sanitizedPrice || Number(p.oldPrice || p.price + 50) !== sanitizedOldPrice
@@ -2724,7 +2762,20 @@ export default function AdminPanel({
                 <div className="lg:col-span-2 bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
                   <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/50">
                     <h3 className="text-sm font-extrabold text-white font-display">Produktkatalog{productCatFilter ? ` · ${productCatFilter}` : ""} ({filteredProducts.length})</h3>
-                    <span className="text-[10px] text-slate-400 font-mono">Änderungen sind sofort aktiv</span>
+                    <div className="flex items-center gap-3">
+                      {products.some((p) => p.supplierUrl) && (
+                        <button
+                          type="button"
+                          onClick={requestSupplierCheck}
+                          disabled={supplierChecking}
+                          className="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-500/30 hover:bg-sky-500/20 disabled:opacity-60 cursor-pointer"
+                          title={supplierStatus?.lastRunAt ? `Letzte Prüfung: ${new Date(supplierStatus.lastRunAt).toLocaleString("de-AT")}` : "Noch keine Prüfung"}
+                        >
+                          {supplierChecking ? "Lieferanten werden geprüft …" : "Lieferanten jetzt prüfen"}
+                        </button>
+                      )}
+                      <span className="text-[10px] text-slate-400 font-mono">Änderungen sind sofort aktiv</span>
+                    </div>
                   </div>
 
                   <div className="divide-y divide-slate-800/60 overflow-x-auto">
@@ -2767,6 +2818,14 @@ export default function AdminPanel({
                                     <span className="font-mono text-amber-400/90">Art.-Nr.: {prod.articleNumber}</span>
                                   </>
                                 )}
+                                {prod.supplierUrl && (() => { const st = supplierStatus?.items?.[prod.id]; return (
+                                  <>
+                                    <span>•</span>
+                                    <span className={`font-medium ${!st ? "text-slate-500" : !st.ok ? "text-rose-400" : st.available ? "text-emerald-400" : "text-amber-400"}`} title={st ? `Geprüft: ${new Date(st.checkedAt).toLocaleString("de-AT")}${st.error ? " – " + st.error : ""}` : "Noch nicht geprüft"}>
+                                      {st?.supplier || "Lieferant"}: {!st ? "noch nicht geprüft" : !st.ok ? "Fehler" : `${st.label}${st.price != null ? ` · ${st.price} €${st.priceNet ? " netto" : ""}` : ""}`}
+                                    </span>
+                                  </>
+                                ); })()}
                               </div>
                             </div>
                           </div>
@@ -2878,6 +2937,30 @@ export default function AdminPanel({
                           placeholder="z.B. CAM-4K-001 (nicht auf der Website sichtbar)"
                           className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all"
                         />
+                      </div>
+
+                      {/* Lieferanten-Link (memorypc.de) */}
+                      <div>
+                        <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                          Lieferanten-Link <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">memorypc · notebooksbilliger · Reolink · Ubiquiti</span>
+                        </label>
+                        <input
+                          type="url"
+                          value={formSupplierUrl}
+                          onChange={(e) => setFormSupplierUrl(e.target.value)}
+                          placeholder="Link zur Produktseite beim Lieferanten"
+                          className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all font-mono text-xs"
+                        />
+                        <span className="text-[10px] text-slate-500 block mt-1">
+                          {formSupplierUrl.trim() && !/^https:\/\/((www\.)?(memorypc\.de|notebooksbilliger\.de|reolink\.com)|eu\.store\.ui\.com)\//.test(formSupplierUrl.trim())
+                            ? "⚠️ Geprüft werden nur Links zu memorypc.de, notebooksbilliger.de, reolink.com und eu.store.ui.com."
+                            : "Wenn gesetzt: Verfügbarkeit und Lieferzeit werden 2× täglich automatisch vom Lieferanten übernommen (überschreibt „Lagerstatus“ und „Lieferzeit“). Bei Änderungen von Verfügbarkeit oder Preis kommt eine E-Mail."}
+                        </span>
+                        {editingProduct && supplierStatus?.items?.[editingProduct.id] && (() => { const st = supplierStatus.items[editingProduct.id]; return (
+                          <span className={`text-[11px] block mt-1.5 ${st.ok ? (st.available ? "text-emerald-400" : "text-amber-400") : "text-rose-400"}`}>
+                            Letzte Prüfung: {st.supplier ? `${st.supplier}: ` : ""}{st.ok ? `${st.label}${st.price != null ? ` · ${st.price} €${st.priceNet ? " netto" : ""}` : ""}${st.handlingMin != null ? ` · versandbereit in ${st.handlingMin}–${st.handlingMax} Tagen` : ""}` : st.error} · {new Date(st.checkedAt).toLocaleString("de-AT", { dateStyle: "short", timeStyle: "short" })}
+                          </span>
+                        ); })()}
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">

@@ -79,3 +79,30 @@ node preview.js
 ```
 
 erzeugt `preview-angebot.html`, `preview-rueckruf.html` usw. zum Ansehen im Browser.
+
+## Lieferanten-Check (memorypc, notebooksbilliger, Reolink, Ubiquiti Store)
+
+Produkte mit einem **Lieferanten-Link** (Feld im Admin unter „Artikelnummer“) werden
+täglich um 06:15 und 14:15 Uhr automatisch beim Lieferanten geprüft
+(unterstützt: memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com)
+(Funktion `supplierCheckScheduled`). Zusätzlich gibt es im Admin über der
+Produktliste den Button **„Lieferanten jetzt prüfen“** (Funktion `supplierCheckOnRequest`).
+
+Was passiert:
+- Verfügbarkeit und Lieferzeit des Produkts werden automatisch gesetzt
+  (Bearbeitungszeit beim Lieferanten + 2–3 Werktage Versand; notebooksbilliger gibt
+  keine Bearbeitungszeit an – dort werden bei „Auf Lager“ 1–2 Tage angenommen,
+  bei Reolink 2–4 und beim Ubiquiti Store 1–3 Tage. Ubiquiti-Preise sind netto;
+  beim Ubiquiti Store wird die Variante aus `?variant=` im Link geprüft, sonst die EU-Version; änderbar über
+  `SUPPLIER_EXTRA_DAYS` in `functions/.env`, z. B. `SUPPLIER_EXTRA_DAYS=3-4`).
+- Ändert sich Verfügbarkeit oder Preis, kommt eine E-Mail an `MAIL_TO`.
+- Der Stand jeder Prüfung liegt in Firestore unter `shop_data/supplier_status`.
+
+Einmalig nach dem Update neu veröffentlichen:
+
+```
+firebase deploy --only functions
+```
+
+Beim ersten Mal fragt Firebase eventuell, ob **Cloud Scheduler** aktiviert werden
+soll – mit „Ja“ bestätigen (für den Zeitplan nötig, im Blaze-Tarif praktisch kostenlos).

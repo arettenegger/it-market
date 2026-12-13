@@ -175,3 +175,105 @@ export const mailOnNewsletterConfirm = onDocumentUpdated({ ...OPTS, document: "n
   }
   logger.info("Newsletter-Bestätigung verarbeitet");
 });
+
+// ---------------------------------------------------------------------------
+// Lieferanten-Check (memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com)
+// Produkte mit "Lieferanten-Link" (Feld supplierUrl) werden 2× täglich geprüft.
+// Ergebnis: shop_data/supplier_status (für den Admin), Verfügbarkeit + Lieferzeit
+// direkt am Produkt (löst über den Auto-Rebuild eine neue Website-Version aus)
+// und eine E-Mail, wenn sich Verfügbarkeit oder Preis ändern.
+// Sofort-Prüfung: Admin schreibt shop_data/supplier_check (Button „Jetzt prüfen“).
+// ---------------------------------------------------------------------------
+import { onSchedule } from "firebase-functions/v2/scheduler";
+import { onDocumentWritten } from "firebase-functions/v2/firestore";
+import { getFirestore } from "firebase-admin/firestore";
+import { getApp } from "firebase-admin/app";
+import { fetchSupplier, isSupplierUrl, supplierOf, productPatch, describeChanges } from "./supplier.js";
+
+// Aufschlag auf die Bearbeitungszeit des Lieferanten (Versand zu uns / zum Kunden), z. B. "2-3".
+const SUPPLIER_EXTRA_DAYS = defineString("SUPPLIER_EXTRA_DAYS", { default: "2-3" });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function runSupplierCheck(reason) {
+  const db = getFirestore(getApp(), DATABASE);
+  const cfgRef = db.doc("shop_data/main_config");
+  const statusRef = db.doc("shop_data/supplier_status");
+  const [cfgSnap, statusSnap] = await Promise.all([cfgRef.get(), statusRef.get()]);
+  const products = Array.isArray(cfgSnap.get("products")) ? cfgSnap.get("products") : [];
+  const prevItems = (statusSnap.exists && statusSnap.get("items")) || {};
+  const [exMin, exMax] = String(SUPPLIER_EXTRA_DAYS.value()).split("-").map((n) => Number(n) || 0);
+  const extraMax = Math.max(exMin, exMax || exMin);
+
+  const targets = products.filter((p) => p && p.id && isSupplierUrl(p.supplierUrl));
+  const now = new Date().toISOString();
+  const items = {};
+  const patches = {};
+  const changes = [];
+
+  for (const [i, p] of targets.entries()) {
+    if (i) await sleep(2500); // schonend: ein Abruf alle paar Sekunden
+    const r = await fetchSupplier(p.supplierUrl);
+    const prev = prevItems[p.id];
+    const lines = describeChanges(prev, r, euro);
+    items[p.id] = {
+      name: String(p.name || "").slice(0, 200), url: p.supplierUrl, supplier: supplierOf(p.supplierUrl)?.name || "", checkedAt: now,
+      ok: r.ok, error: r.ok ? null : r.error,
+      availability: r.ok ? r.availability : prev?.availability ?? null,
+      label: r.ok ? r.label : prev?.label ?? null,
+      available: r.ok ? r.available : prev?.available ?? null,
+      price: r.ok ? r.price : prev?.price ?? null,
+      priceNet: r.ok ? !!r.priceNet : prev?.priceNet ?? false,
+      handlingMin: r.ok ? r.handlingMin : prev?.handlingMin ?? null,
+      handlingMax: r.ok ? r.handlingMax : prev?.handlingMax ?? null,
+      changedAt: lines.length ? now : prev?.changedAt ?? null,
+    };
+    if (lines.length) changes.push({ name: p.name, lines, url: p.supplierUrl, supplier: supplierOf(p.supplierUrl)?.name || "Lieferant" });
+    const patch = productPatch(r, exMin, extraMax);
+    if (patch && Object.entries(patch).some(([k, v]) => p[k] !== v)) patches[p.id] = patch;
+  }
+
+  // Produkte aktualisieren – in einer Transaktion, damit gleichzeitige Admin-Änderungen nicht verloren gehen.
+  if (Object.keys(patches).length) {
+    await db.runTransaction(async (tx) => {
+      const snap = await tx.get(cfgRef);
+      const list = Array.isArray(snap.get("products")) ? snap.get("products") : [];
+      tx.update(cfgRef, { products: list.map((p) => (p && patches[p.id] ? { ...p, ...patches[p.id] } : p)) });
+    });
+  }
+  await statusRef.set({ items, lastRunAt: now, lastRunReason: reason, checked: targets.length, updatedProducts: Object.keys(patches).length });
+  logger.info("Lieferanten-Check fertig", { reason, checked: targets.length, updated: Object.keys(patches).length, changes: changes.length });
+
+  if (changes.length) {
+    const mail = {
+      badge: "Lieferant",
+      title: `Lieferanten-Check: ${changes.length} ${changes.length === 1 ? "Änderung" : "Änderungen"}`,
+      intro: "Beim automatischen Lieferanten-Check hat sich Folgendes geändert. Verfügbarkeit und Lieferzeit im Shop sind bereits angepasst – Preise änderst du bei Bedarf selbst im Admin.",
+      name: "Lieferanten-Check",
+      rows: changes.map((c) => [`${c.name}\n(${c.supplier})`, c.lines.join("\n")]),
+      cta: [{ href: "https://it-market.at/?admin=1", label: "Im Admin öffnen", primary: true }, ...changes.slice(0, 2).map((c) => ({ href: c.url, label: `Bei ${c.supplier} ansehen` }))],
+      date: fmtDate(now),
+      subject: `[IT-MARKET] Lieferant: ${changes.map((c) => c.name).slice(0, 2).join(", ")}${changes.length > 2 ? " …" : ""}`,
+    };
+    await transporter().sendMail({
+      from: { name: "IT-MARKET Website", address: MAIL_FROM.value() },
+      to: ownerTo(),
+      subject: mail.subject,
+      html: renderMail(mail),
+      text: renderText(mail),
+    });
+  }
+  return { checked: targets.length, changes: changes.length };
+}
+
+const SUPPLIER_OPTS = { region: REGION, secrets: [SMTP_PASSWORD], memory: "256MiB", timeoutSeconds: 540 };
+
+// Täglich um 06:15 und 14:15 Uhr (Wien).
+export const supplierCheckScheduled = onSchedule({ ...SUPPLIER_OPTS, schedule: "15 6,14 * * *", timeZone: "Europe/Vienna", retryCount: 0 }, async () => {
+  await runSupplierCheck("Zeitplan");
+});
+
+// Sofort-Prüfung über den Admin (Button schreibt shop_data/supplier_check).
+export const supplierCheckOnRequest = onDocumentWritten({ ...SUPPLIER_OPTS, database: DATABASE, document: "shop_data/supplier_check", retry: false }, async (event) => {
+  if (!event.data?.after?.exists) return;
+  await runSupplierCheck("Admin");
+});
