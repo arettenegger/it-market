@@ -626,7 +626,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-xs text-slate-500 block font-medium flex items-center gap-1 mb-0.5">
+                  <span className="text-xs text-slate-600 block font-medium flex items-center gap-1 mb-0.5">
                     <Calendar className="w-3 h-3 text-slate-400" />
                     {post.date}
                   </span>
@@ -680,9 +680,9 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
           <span>Experten-Service</span>
         </div>
 
-        <h4 className="text-sm font-bold text-white leading-snug">
+        <p className="text-sm font-bold text-white leading-snug">
           Fragen zu Kameras, Netzwerken oder Datenschutz?
-        </h4>
+        </p>
 
         <p className="text-xs text-slate-300 leading-relaxed">
           Andreas Rettenegger & unser Technik-Team unterstützen Sie persönlich bei der Planung Ihrer Infrastruktur.
@@ -756,7 +756,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
           <h1 className="font-display font-semibold text-4xl sm:text-5xl text-[#111216] leading-tight">Ratgeber aus der Praxis</h1>
           <p className="text-lg text-slate-600 mt-3 max-w-[62ch]">Kameras, WLAN, NAS, Smart Home und PC – so erklärt, wie wir es auch beim Kunden vor Ort erklären.</p>
           <div className="mt-8 flex flex-col lg:flex-row lg:items-center gap-4">
-            <label className="relative flex items-center w-full lg:w-[380px] h-12 rounded-full bg-black/[.06] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#5b3df5]/30 transition-colors">
+            <label className="relative flex items-center w-full lg:w-[380px] h-12 rounded-full bg-black/[.06] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#ab0310]/25 transition-colors">
               <Search className="w-[18px] h-[18px] text-slate-500 absolute left-4 pointer-events-none" />
               <input
                 type="search"
@@ -804,13 +804,13 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
               {QUICK_START_GUIDES.map((guide) => (
                 <div key={guide.id} className="bg-white rounded-[20px] border border-black/[.08] p-6 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-3 text-sm text-slate-500">
-                    <span className="font-medium text-[#5b3df5]">{guide.category}</span>
+                    <span className="font-medium text-[#ab0310]">{guide.category}</span>
                     <span>{guide.pages} · {guide.fileSize}</span>
                   </div>
                   <h3 className="font-display font-semibold text-xl text-[#111216] leading-snug">{guide.title}</h3>
                   <p className="text-slate-600">{guide.description}</p>
                   <div className="mt-auto pt-4 flex flex-wrap gap-2.5">
-                    <button onClick={() => setSelectedQuickStart(guide)} className="px-5 py-2.5 rounded-full border border-black/15 hover:border-[#5b3df5] font-semibold text-[#111216] inline-flex items-center gap-2 cursor-pointer"><FileText className="w-4 h-4" /> Online lesen</button>
+                    <button onClick={() => setSelectedQuickStart(guide)} className="px-5 py-2.5 rounded-full border border-black/15 hover:border-[#ab0310]/40 font-semibold text-[#111216] inline-flex items-center gap-2 cursor-pointer"><FileText className="w-4 h-4" /> Online lesen</button>
                     <button onClick={() => handleDownloadPdf(guide)} className="px-5 py-2.5 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold inline-flex items-center gap-2 cursor-pointer"><Download className="w-4 h-4" /> PDF herunterladen</button>
                   </div>
                 </div>
@@ -844,7 +844,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                 {selectedCategory !== "Alle" && <> in „{selectedCategory}“</>}
                 {searchQuery && <> zu „{searchQuery}“</>}
                 {(selectedCategory !== "Alle" || searchQuery) && (
-                  <button onClick={() => { setSelectedCategory("Alle"); setSearchQuery(""); }} className="ml-3 font-medium text-[#5b3df5] hover:underline cursor-pointer">Alle anzeigen</button>
+                  <button onClick={() => { setSelectedCategory("Alle"); setSearchQuery(""); }} className="ml-3 font-medium text-[#ab0310] hover:underline cursor-pointer">Alle anzeigen</button>
                 )}
               </p>
 
@@ -860,7 +860,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                       key={post.id}
                       href={`/blog/${blogSlug(post)}`}
                       onClick={(e) => { e.preventDefault(); openArticle(post); }}
-                      className="group bg-white border border-black/[.08] rounded-[20px] overflow-hidden flex flex-col no-underline hover:border-[#5b3df5] hover:-translate-y-0.5 transition-all"
+                      className="group bg-white border border-black/[.08] rounded-[20px] overflow-hidden flex flex-col no-underline hover:border-[#ab0310]/40 hover:-translate-y-0.5 transition-all"
                     >
                       {post.image && (
                         <div className="aspect-[16/9] overflow-hidden">
@@ -871,7 +871,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                         <span className="text-sm text-slate-500">{[post.category, post.date, post.readTime].filter(Boolean).join(" · ")}</span>
                         <h3 className="font-display font-semibold text-lg text-[#111216] leading-snug group-hover:text-[#ab0310] transition-colors">{post.title}</h3>
                         <p className="text-slate-600 line-clamp-3">{post.excerpt}</p>
-                        <span className="mt-auto pt-1 font-display font-medium text-[15px] text-[#5b3df5]">Weiterlesen →</span>
+                        <span className="mt-auto pt-1 font-display font-medium text-[15px] text-[#ab0310]">Weiterlesen →</span>
                       </div>
                     </a>
                   ))}
@@ -886,7 +886,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
           <div id="anleitungen" className="bg-slate-50 py-14 sm:py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex gap-4 items-start">
-                <span className="grid place-items-center w-12 h-12 rounded-[14px] bg-[#f0edff] text-[#5b3df5] shrink-0"><FileText className="w-6 h-6" /></span>
+                <span className="grid place-items-center w-12 h-12 rounded-[14px] bg-[#fdf0f1] text-[#ab0310] shrink-0"><FileText className="w-6 h-6" /></span>
                 <div>
                   <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#111216]">Schritt-für-Schritt-Anleitungen als PDF</h2>
                   <p className="text-slate-600 text-lg mt-2 max-w-[60ch]">Kostenlose, bebilderte Installationsanleitungen für IP-Kameras und Netzwerke – zum Ausdrucken oder fürs Handy.</p>

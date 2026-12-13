@@ -304,17 +304,16 @@ export default function Header({
       {/* Sticky Premium Header */}
       {/* Infoband (Prototyp): Region links, Kontakt rechts */}
         <div role="complementary" aria-label="Kontakt und Region" className="bg-black text-white/80 text-[13px]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-0 md:h-9 flex flex-col md:flex-row md:items-center justify-between gap-1.5 md:gap-4">
-            <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Persönlich vor Ort im Bezirk Steyr-Land</span>
-            <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 md:h-9 flex flex-row items-center justify-between gap-4">
+            <span className="hidden md:flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" /> Persönlich vor Ort im Bezirk Steyr-Land</span>
+            <span className="flex flex-1 md:flex-none justify-between md:justify-end items-center gap-x-5">
               <a href="tel:+43725521100" className="flex items-center gap-1.5 py-2 md:py-0 hover:text-white"><Phone className="w-3.5 h-3.5" /> +43 7255 211 00</a>
               <a href="mailto:support@it-market.at" className="flex items-center gap-1.5 py-2 md:py-0 hover:text-white"><Mail className="w-3.5 h-3.5" /> support@it-market.at</a>
               <button onClick={() => setIsAccountOpen(true)} className="hidden md:flex items-center gap-1.5 hover:text-white cursor-pointer"><User className="w-3.5 h-3.5" /> {isLoggedIn ? userName : "Konto"}</button>
-              <button onClick={onOpenAdmin} className="hidden md:flex items-center gap-1.5 text-white/50 hover:text-white cursor-pointer" title="Admin-Bereich öffnen"><Settings className="w-3.5 h-3.5" /> Admin</button>
             </span>
           </div>
         </div>
-      <header id="main-header" data-hidden={hideBar ? "1" : undefined} className={`sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 transition-transform duration-200 ${hideBar ? "max-lg:-translate-y-full" : ""}`}>
+      <header id="main-header" data-hidden={hideBar ? "1" : undefined} className={`sticky top-0 z-40 w-full bg-white/[.97] backdrop-blur-xl backdrop-saturate-150 border-b border-black/5 transition-transform duration-200 ${hideBar ? "max-lg:-translate-y-full" : ""}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center gap-4 h-[68px] md:h-[76px] lg:h-20">
             {/* Logo */}
@@ -322,19 +321,13 @@ export default function Header({
               onClick={() => handleNavClick("hero")}
               className="flex items-center cursor-pointer group py-1 shrink-0"
             >
-              <Logo variant="dark" size="lg" showSubtitle={false} showText={false} logoImage={logoImage || "/logo-it-market.webp"} className="[&_img]:!h-12 md:[&_img]:!h-14 lg:[&_img]:!h-16 [&_img]:!rounded-none" />
+              <Logo variant="dark" size="lg" showSubtitle={false} showText={false} logoImage="/logo-it-market.webp" className="[&_img]:!h-12 md:[&_img]:!h-14 lg:[&_img]:!h-16 [&_img]:!rounded-none" />
             </div>
 
             {/* Hauptnavigation (Redesign): Leistungen, Produkte-Menü, Berater, Ratgeber, Über uns, Kontakt */}
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto" aria-label="Hauptnavigation">
-              {sectionMenu ? (
-                <>
-                  <a href="/" onClick={(e) => { e.preventDefault(); goHome("hero"); }} className={navLink(false)}>Startseite</a>
-                  <a href={`#${sectionMenu[0][1]}`} onClick={(e) => { e.preventDefault(); jumpTo(sectionMenu[0][1]); }} className={navLink(false)}>{sectionMenu[0][0]}</a>
-                </>
-              ) : (
-                <a href="/#kategorien" onClick={(e) => { e.preventDefault(); goHome("kategorien"); }} className={navLink(false)}>Leistungen</a>
-              )}
+              <a href="/#kategorien" onClick={(e) => { e.preventDefault(); goHome("kategorien"); }} className={navLink(false)}>Leistungen</a>
+              
               <div className="relative group">
                 <button type="button" aria-haspopup="true" className={`${navLink(currentPage === "category")} inline-flex items-center gap-1`}>
                   Produkte <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
@@ -351,15 +344,12 @@ export default function Header({
                   </div>
                 </div>
               </div>
-              {sectionMenu ? (
-                <a href={`#${sectionMenu[1][1]}`} onClick={(e) => { e.preventDefault(); jumpTo(sectionMenu[1][1]); }} className={navLink(false)}>{sectionMenu[1][0]}</a>
-              ) : (
                 <>
                   <a href="/#konfigurator" onClick={(e) => { e.preventDefault(); goHome("konfigurator"); }} className={navLink(false)}>Kamera-Berater</a>
                   <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigatePage ? onNavigatePage("blog") : scrollToSection("ratgeber"); }} className={navLink(currentPage === "blog")}>Ratgeber</a>
                   <a href="/ueber-uns" onClick={(e) => { e.preventDefault(); onNavigatePage?.("about"); }} className={navLink(currentPage === "about")}>Über uns</a>
                 </>
-              )}
+              
               <a href="/kontakt" onClick={(e) => { e.preventDefault(); onNavigatePage?.("kontakt"); }} className={navLink(currentPage === "kontakt")}>Kontakt</a>
             </nav>
 
@@ -437,7 +427,7 @@ export default function Header({
                 onClick={ctaClick}
                 className="hidden lg:inline-flex items-center bg-[#ab0310] hover:bg-[#86020c] text-white font-display font-medium text-[15px] xl:text-base px-4 xl:px-6 h-12 rounded-lg transition-colors cursor-pointer whitespace-nowrap ml-2"
               >
-                {sectionMenu ? "Beratung anfragen" : "Erstberatung anfragen"}
+                Erstberatung anfragen
               </button>
 
               {/* Mobile Menu Toggle */}
@@ -455,7 +445,7 @@ export default function Header({
         {/* Kategorie-Leiste mit Suche und Warenkorb (Desktop) */}
         <div className="border-t border-black/5 lg:border-t-0">
           <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex items-center gap-1 h-12 lg:h-[60px]">
-            <nav className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-w-0" aria-label="Kategorien">
+            <nav className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-w-0 pr-10 lg:pr-0 [mask-image:linear-gradient(to_right,#000_82%,transparent)] lg:[mask-image:none]" aria-label="Kategorien">
               {CATEGORY_LINKS.map((c) => {
                 const active = currentPage === "category" && !!activeCategoryId && categoryIdFromName(c.cat) === activeCategoryId;
                 return (
@@ -468,7 +458,7 @@ export default function Header({
               })}
             </nav>
             <div ref={searchRef2} className="relative ml-auto hidden lg:block shrink-0">
-              <label className="flex items-center gap-3 w-[230px] xl:w-[300px] h-12 px-5 rounded-full bg-black/[.06] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#5b3df5]/30 transition-colors">
+              <label className="flex items-center gap-3 w-[230px] xl:w-[300px] h-12 px-5 rounded-full bg-black/[.06] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#ab0310]/25 transition-colors">
                 <Search className="w-[18px] h-[18px] text-slate-500 shrink-0" />
                 <input
                   type="search"

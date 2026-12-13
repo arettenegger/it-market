@@ -112,7 +112,7 @@ export default function ProductPage({
     { label: labels.nightVision, val: product.specs?.nightVision },
     { label: labels.storage, val: product.specs?.storage },
     { label: labels.power, val: product.specs?.power },
-  ].filter((s) => s.val);
+  ].filter((s) => s.val && !/^\s*(keine?|kein wert|-+|–|—|n\/a|k\.\s?a\.?|entfällt)\s*$/i.test(String(s.val)));
 
   const brand = (product.name || "").trim().split(/\s+/)[0] || "IT-MARKET";
 
@@ -201,7 +201,7 @@ export default function ProductPage({
   ].filter((a) => a.show);
   const stage = (cls: string) =>
     hasRealImage ? (
-      <img src={product.image} alt={product.imageAlt || product.name} className={`${cls} object-contain mix-blend-multiply`} decoding="async" referrerPolicy="no-referrer" />
+      <img src={product.image} alt={product.imageAlt || product.name} className={`${cls} object-contain mix-blend-multiply brightness-[1.03]`} decoding="async" referrerPolicy="no-referrer" />
     ) : (
       <div className="w-52 h-52"><CameraSvg type={svgType(product.image || "bullet")} isNightVision={false} className="w-full h-full drop-shadow-xl" /></div>
     );
@@ -329,9 +329,9 @@ export default function ProductPage({
             </div>
 
             <ul className="flex flex-wrap gap-x-5 gap-y-3 mt-5 text-sm text-slate-600">
-              <li className="flex items-center gap-2"><Truck className="w-4 h-4 text-[#5b3df5]" /> Angebot per E-Mail</li>
-              <li className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#5b3df5]" /> Volle Herstellergarantie</li>
-              <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#5b3df5]" /> Beratung aus Reichraming</li>
+              <li className="flex items-center gap-2"><Truck className="w-4 h-4 text-[#ab0310]" /> Angebot per E-Mail</li>
+              <li className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-[#ab0310]" /> Volle Herstellergarantie</li>
+              <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#ab0310]" /> Beratung aus Reichraming</li>
             </ul>
           </div>
         </section>
@@ -364,7 +364,7 @@ export default function ProductPage({
               </ul>
             )}
             {product.description?.trim() && (
-              <ProductDescription text={product.description} className="product-desc-wide text-base sm:text-lg text-slate-700 leading-relaxed" />
+              <ProductDescription text={product.description} className="max-w-[72ch] text-base sm:text-lg text-slate-700 leading-relaxed" />
             )}
           </div>
         </section>
@@ -407,7 +407,7 @@ export default function ProductPage({
                   >
                     <div className="aspect-square rounded-2xl bg-[radial-gradient(70%_70%_at_50%_45%,#fff_0%,#f1f2f4_100%)] flex items-center justify-center p-4 mb-3 overflow-hidden">
                       {img ? (
-                        <img src={p.image} alt={p.imageAlt || p.name} className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                        <img src={p.image} alt={p.imageAlt || p.name} className="max-h-full max-w-full object-contain mix-blend-multiply brightness-[1.03] group-hover:scale-105 transition-transform" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                       ) : (
                         <div className="w-20 h-20"><CameraSvg type={svgType(p.image || "bullet")} isNightVision={false} className="w-full h-full" /></div>
                       )}

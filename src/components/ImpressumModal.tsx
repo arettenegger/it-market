@@ -81,7 +81,7 @@ export default function ImpressumModal({ onBackToHome }: ImpressumProps) {
                   <p className="text-slate-700 text-xs"><strong className="text-slate-800">Gewerbewortlaut:</strong> Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik</p>
                   <p className="text-slate-700 text-xs mt-1"><strong className="text-slate-800">Aufsichtsbehörde:</strong> Bezirkshauptmannschaft Steyr</p>
                   <p className="text-slate-700 text-xs"><strong className="text-slate-800">Kammermitgliedschaft:</strong> Wirtschaftskammer OÖ (WKO)</p>
-                  <p className="text-slate-700 text-xs"><strong className="text-slate-800">Anwendbare Rechtsvorschriften:</strong> Gewerbeordnung (GewO) unter <a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener noreferrer" className="text-[#5b3df5] underline hover:text-[#5b3df5]">www.ris.bka.gv.at</a></p>
+                  <p className="text-slate-700 text-xs"><strong className="text-slate-800">Anwendbare Rechtsvorschriften:</strong> Gewerbeordnung (GewO) unter <a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener noreferrer" className="text-[#ab0310] underline hover:text-[#ab0310]">www.ris.bka.gv.at</a></p>
                 </div>
               </div>
             </div>

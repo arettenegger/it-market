@@ -4,7 +4,7 @@ import {
 } from "lucide-react";
 import { BlogPost, Category, Product, HomeVideo, formatPrice, isBlogPostLive, youtubeId } from "../types";
 import { CATEGORIES } from "../data";
-import { productSlug, blogSlug } from "../lib/slug";
+import { productSlug, blogSlug, categoryIdFromName } from "../lib/slug";
 import { storeLead } from "../lib/storeLead";
 
 // Startseiten-Abschnitte nach dem Redesign-Prototyp (unter dem Kopfbereich).
@@ -110,7 +110,7 @@ export default function HomeSections({
   };
 
   const k = answers.length;
-  const input = "w-full min-h-12 rounded-xl border-[1.5px] border-black/10 bg-white px-3.5 py-3 text-base text-[#111216] focus:border-[#5b3df5] focus:outline-none focus:ring-[3px] focus:ring-[#ddd6ff]";
+  const input = "w-full min-h-12 rounded-xl border-[1.5px] border-black/10 bg-white px-3.5 py-3 text-base text-[#111216] focus:border-[#ab0310] focus:outline-none focus:ring-[3px] focus:ring-[#fbe3e6]";
 
   return (
     <>
@@ -156,11 +156,11 @@ export default function HomeSections({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
             {catCards.map((c) => (
               <a key={c.id} href={`/kategorie/${c.id}/`} onClick={(e) => { e.preventDefault(); onSelectCategory(c.name); }}
-                className="group flex flex-col gap-2.5 bg-white border border-black/[.08] rounded-[20px] p-6 no-underline hover:border-[#5b3df5] hover:-translate-y-0.5 transition-all">
-                <span className="grid place-items-center w-[52px] h-[52px] rounded-[14px] bg-[#f0edff] text-[#5b3df5]"><c.icon className="w-7 h-7" strokeWidth={1.6} /></span>
+                className="group flex flex-col gap-2.5 bg-white border border-black/[.08] rounded-[20px] p-6 no-underline hover:border-[#ab0310]/40 hover:-translate-y-0.5 transition-all">
+                <span className="grid place-items-center w-[52px] h-[52px] rounded-[14px] bg-[#fdf0f1] text-[#ab0310]"><c.icon className="w-7 h-7" strokeWidth={1.6} /></span>
                 <h3 className="font-display font-semibold text-xl text-[#111216] mt-1">{c.title}</h3>
                 <p className="text-slate-600">{c.text}</p>
-                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 font-display font-medium text-[15px] text-[#5b3df5]">Ansehen <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
+                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 font-display font-medium text-[15px] text-[#ab0310]">Ansehen <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
               </a>
             ))}
           </div>
@@ -185,12 +185,12 @@ export default function HomeSections({
                 <h3 className="font-display font-semibold text-[22px] text-[#111216] mt-1 mb-5">{QUIZ[k][0]}</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {QUIZ[k][1].map((o, j) => (
-                    <button key={o} onClick={() => setAnswers([...answers, j])} className="min-h-14 text-left px-4 py-3 rounded-xl border-[1.5px] border-black/10 bg-white text-[#111216] font-medium hover:border-[#5b3df5] hover:bg-slate-50 transition-colors cursor-pointer">{o}</button>
+                    <button key={o} onClick={() => setAnswers([...answers, j])} className="min-h-14 text-left px-4 py-3 rounded-xl border-[1.5px] border-black/10 bg-white text-[#111216] font-medium hover:border-[#ab0310]/40 hover:bg-slate-50 transition-colors cursor-pointer">{o}</button>
                   ))}
                 </div>
                 <div className="flex justify-between items-center mt-5 gap-3">
                   <span className="text-sm text-slate-500">Unverbindlich und anonym</span>
-                  {k > 0 && <button onClick={() => setAnswers(answers.slice(0, -1))} className="font-display font-medium text-[15px] text-[#5b3df5] min-h-11 cursor-pointer">← Zurück</button>}
+                  {k > 0 && <button onClick={() => setAnswers(answers.slice(0, -1))} className="font-display font-medium text-[15px] text-[#ab0310] min-h-11 cursor-pointer">← Zurück</button>}
                 </div>
               </>
             ) : (
@@ -201,7 +201,7 @@ export default function HomeSections({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <button onClick={() => toContact("Videoüberwachung", `Kamera-Berater: ${QUIZ[0][1][answers[0]]}, ${QUIZ[1][1][answers[1]]}, ${QUIZ[2][1][answers[2]]} Kameras.`)}
                     className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-6 py-3 rounded-full cursor-pointer">Diese Empfehlung besprechen</button>
-                  <button onClick={() => setAnswers([])} className="font-display font-medium text-[15px] text-[#5b3df5] min-h-11 cursor-pointer">Neu starten</button>
+                  <button onClick={() => setAnswers([])} className="font-display font-medium text-[15px] text-[#ab0310] min-h-11 cursor-pointer">Neu starten</button>
                 </div>
               </>
             )}
@@ -218,7 +218,7 @@ export default function HomeSections({
                 <h2 id="prod-h" className={H2}>Häufig gewählt</h2>
                 <p className={LEAD}>Online anfragen oder als Teil eines Angebots mit Montage.</p>
               </div>
-              <a href="/#kategorien" onClick={(e) => { e.preventDefault(); document.getElementById("kategorien")?.scrollIntoView({ behavior: "smooth" }); }} className="border border-black/15 hover:border-[#5b3df5] rounded-full px-5 py-2.5 font-medium text-[#111216] no-underline">Alle Kategorien</a>
+              <a href="/#kategorien" onClick={(e) => { e.preventDefault(); document.getElementById("kategorien")?.scrollIntoView({ behavior: "smooth" }); }} className="border border-black/15 hover:border-[#ab0310]/40 rounded-full px-5 py-2.5 font-medium text-[#111216] no-underline">Alle Kategorien</a>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
               {top.map((p) => {
@@ -227,11 +227,11 @@ export default function HomeSections({
                 const open = (e: React.MouseEvent) => { e.preventDefault(); onOpenProduct(p); };
                 return (
                   <article key={p.id} className="bg-white border border-black/[.08] rounded-[20px] overflow-hidden flex flex-col group">
-                    <a href={href} onClick={open} className="aspect-[4/3] grid place-items-center p-6 bg-[radial-gradient(70%_70%_at_50%_45%,#fff_0%,#f1f2f4_100%)]">
-                      {img && <img src={p.image} alt={p.imageAlt || p.name} className="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform" loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
+                    <a href={href} onClick={open} className="relative block aspect-[4/3] overflow-hidden bg-[radial-gradient(70%_70%_at_50%_45%,#fff_0%,#f1f2f4_100%)]">
+                      {img && <img src={p.image} alt={p.imageAlt || p.name} className="absolute inset-0 w-full h-full p-6 object-contain mix-blend-multiply brightness-[1.03] group-hover:scale-105 transition-transform" loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
                     </a>
                     <div className="p-5 pt-4 flex flex-col gap-1.5 flex-1">
-                      <span className="text-sm text-slate-500">{p.category}</span>
+                      <span className="text-sm text-slate-500">{CAT_INFO[categoryIdFromName(p.category)]?.title || p.category}</span>
                       <a href={href} onClick={open} className="no-underline"><h3 className="font-display font-medium text-[17px] leading-snug text-[#111216] group-hover:text-[#ab0310] line-clamp-2">{p.name}</h3></a>
                       <div className="font-display font-semibold text-[22px] text-[#111216] mt-auto pt-2 whitespace-nowrap">
                         {formatPrice(p.price)} €{p.oldPrice && p.oldPrice > p.price ? <s className="font-sans font-normal text-[15px] text-slate-500 ml-1.5">{formatPrice(p.oldPrice)} €</s> : null}
@@ -239,7 +239,7 @@ export default function HomeSections({
                       <small className="text-[13px] text-slate-500">inkl. MwSt., zzgl. Versand · {p.shippingStatus || "5–7 Werktage"}</small>
                       <div className="grid gap-2 mt-3">
                         <button onClick={() => onAddToCart(p)} className="min-h-11 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"><ShoppingBag className="w-4 h-4" /> In den Warenkorb</button>
-                        <button onClick={() => toContact("Videoüberwachung", `Angebot mit Montage: ${p.name}`)} className="min-h-11 rounded-full border border-black/15 hover:border-[#5b3df5] text-[#111216] font-semibold cursor-pointer">Mit Montage</button>
+                        <button onClick={() => toContact("Videoüberwachung", `Angebot mit Montage: ${p.name}`)} className="min-h-11 rounded-full border border-black/15 hover:border-[#ab0310]/40 text-[#111216] font-semibold cursor-pointer">Mit Montage</button>
                       </div>
                     </div>
                   </article>
@@ -286,7 +286,7 @@ export default function HomeSections({
                 <h2 id="vid-h" className={H2}>So machen wir das – auf YouTube</h2>
                 <p className={LEAD}>Auf unserem Kanal „bewacht und vernetzt“ zeigen wir, wie wir Kameras, WLAN und NAS einrichten.</p>
               </div>
-              <a href="https://www.youtube.com/@BewachtVernetzt" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border border-black/15 hover:border-[#5b3df5] rounded-full px-5 py-2.5 font-medium text-[#111216] no-underline">
+              <a href="https://www.youtube.com/@BewachtVernetzt" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border border-black/15 hover:border-[#ab0310]/40 rounded-full px-5 py-2.5 font-medium text-[#111216] no-underline">
                 <Youtube className="w-5 h-5 text-[#c8102e]" /> Zum Kanal
               </a>
             </div>
@@ -336,18 +336,18 @@ export default function HomeSections({
                 <h2 id="rat-h" className={H2}>Ratgeber aus der Praxis</h2>
                 <p className={LEAD}>Erklärt so, wie wir es auch beim Kunden erklären.</p>
               </div>
-              <a href="/blog" onClick={(e) => { e.preventDefault(); onOpenBlogPage(); }} className="border border-black/15 hover:border-[#5b3df5] rounded-full px-5 py-2.5 font-medium text-[#111216] no-underline">Alle Artikel</a>
+              <a href="/blog" onClick={(e) => { e.preventDefault(); onOpenBlogPage(); }} className="border border-black/15 hover:border-[#ab0310]/40 rounded-full px-5 py-2.5 font-medium text-[#111216] no-underline">Alle Artikel</a>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
               {posts.map((p) => (
                 <a key={p.id} href={`/blog/${blogSlug(p)}`} onClick={(e) => { e.preventDefault(); onOpenArticle ? onOpenArticle(p) : onOpenBlogPage(); }}
-                  className="group bg-white border border-black/[.08] rounded-2xl overflow-hidden flex flex-col no-underline hover:border-[#5b3df5] transition-colors">
+                  className="group bg-white border border-black/[.08] rounded-2xl overflow-hidden flex flex-col no-underline hover:border-[#ab0310]/40 transition-colors">
                   {p.image && <img src={p.image} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" decoding="async" referrerPolicy="no-referrer" />}
                   <div className="p-6 flex flex-col gap-2.5 flex-1">
                     <span className="text-sm text-slate-500">{[p.category, p.date, p.readTime].filter(Boolean).join(" · ")}</span>
                     <h3 className="font-display font-semibold text-lg text-[#111216] leading-snug">{p.title}</h3>
                     <p className="text-slate-600 line-clamp-3">{p.excerpt}</p>
-                    <span className="mt-auto pt-1 font-display font-medium text-[15px] text-[#5b3df5]">Weiterlesen →</span>
+                    <span className="mt-auto pt-1 font-display font-medium text-[15px] text-[#ab0310]">Weiterlesen →</span>
                   </div>
                 </a>
               ))}
@@ -359,16 +359,21 @@ export default function HomeSections({
       {/* Häufige Fragen */}
       <section id="faq" aria-labelledby="faq-h" className={`py-16 sm:py-24 ${vids.length ? "bg-slate-50" : ""}`}>
         <div className={WRAP}>
-          <h2 id="faq-h" className={`${H2} text-center`}>Häufige Fragen</h2>
-          <div className="max-w-[860px] mx-auto mt-10">
+          <div className="grid lg:grid-cols-[1fr_1.7fr] gap-8 lg:gap-16">
+          <div>
+            <h2 id="faq-h" className={H2}>Häufige Fragen</h2>
+            <p className={LEAD}>Ihre Frage ist nicht dabei? Rufen Sie uns an oder schreiben Sie uns – wir antworten persönlich.</p>
+          </div>
+          <div className="lg:mt-1">
             {FAQ.map(([q, a]) => (
               <details key={q} className="group border-b border-black/10">
                 <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer min-h-16 flex items-center justify-between gap-4 py-3 font-display font-medium text-lg text-[#111216]">
-                  {q}<Plus className="w-5 h-5 shrink-0 text-[#5b3df5] transition-transform group-open:rotate-45" aria-hidden="true" />
+                  {q}<Plus className="w-5 h-5 shrink-0 text-[#ab0310] transition-transform group-open:rotate-45" aria-hidden="true" />
                 </summary>
                 <p className="text-slate-600 pb-5 max-w-[70ch]">{a}</p>
               </details>
             ))}
+          </div>
           </div>
         </div>
       </section>

@@ -14,17 +14,17 @@ export default function HomeHero({ homeH1, onOpenCallback, scrollToSection }: Ho
   const title = homeH1 && homeH1.trim() ? homeH1.trim() : "Kameras, WLAN und Smart Home – geplant, montiert und betreut aus Reichraming.";
   return (
     <section id="hero" className="glow-dark text-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-10 sm:pb-14 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-16 lg:pt-20 pb-10 sm:pb-14 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-10 lg:gap-14 items-center">
         <div>
-          <h1 className="font-display font-semibold text-[34px] sm:text-5xl lg:text-[54px] leading-[1.08]">{title}</h1>
-          <p className="text-lg sm:text-[19px] text-[#d4d5dc] leading-relaxed max-w-[52ch] mt-5 mb-7">
+          <h1 className="font-display font-semibold text-[30px] sm:text-5xl lg:text-[54px] leading-[1.1]">{title}</h1>
+          <p className="text-[17px] sm:text-[19px] text-[#d4d5dc] leading-relaxed max-w-[52ch] mt-4 sm:mt-5 mb-6 sm:mb-7">
             Sie bekommen alles aus einer Hand: Beratung bei Ihnen vor Ort, passende Markenhardware, saubere Montage und einen Ansprechpartner, der auch nach dem Einbau erreichbar bleibt.
           </p>
           <div className="flex flex-wrap gap-3">
-            <button onClick={onOpenCallback} className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-[#ab0310]/30 inline-flex items-center gap-2 cursor-pointer transition-colors">
+            <button onClick={onOpenCallback} className="w-full sm:w-auto justify-center bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-[#ab0310]/30 inline-flex items-center gap-2 cursor-pointer transition-colors">
               Kostenlose Erstberatung <ArrowRight className="w-4 h-4" />
             </button>
-            <button onClick={() => scrollToSection?.("konfigurator")} className="glass-chip hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-full cursor-pointer transition-colors">
+            <button onClick={() => scrollToSection?.("konfigurator")} className="w-full sm:w-auto glass-chip hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-full cursor-pointer transition-colors">
               Kamera-Berater starten
             </button>
           </div>

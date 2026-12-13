@@ -81,7 +81,6 @@ function handleFirestoreError(error: unknown, operationType: OperationType, path
 }
 
 type PageKey = "home" | "blog" | "blogPost" | "category" | "product" | "impressum" | "datenschutz" | "about" | "kontakt";
-const CATEGORY_IDS = ["pc-hardware", "netzwerke", "hotspot", "nas", "kameras", "smarthome"];
 
 // URL <-> Ansicht (echte Adressen für SEO & Deep-Links)
 function buildPath(page: PageKey, categoryId?: string, slug?: string): string {
@@ -98,6 +97,11 @@ function buildPath(page: PageKey, categoryId?: string, slug?: string): string {
     default: return "/";
   }
 }
+const KNOWN_CATEGORY_IDS = new Set(["kameras", "netzwerke", "nas", "smarthome", "smart-home", "hotspot", "pc-hardware", "nvr"]);
+function isKnownCategory(id: string | undefined, cats: Category[]): boolean {
+  if (!id) return false;
+  return KNOWN_CATEGORY_IDS.has(id) || CATEGORIES.some((c) => c.id === id) || cats.some((c) => c.id === id || categoryIdFromName(c.name) === id);
+}
 function parsePath(pathname: string): { page: PageKey; categoryId?: string; productSlug?: string; blogSlug?: string } {
   const p = (pathname || "/").replace(/\/+$/, "") || "/";
   if (p === "/blog") return { page: "blog" };
@@ -113,7 +117,7 @@ function parsePath(pathname: string): { page: PageKey; categoryId?: string; prod
   }
   if (p.startsWith("/kategorie/")) {
     const id = p.slice("/kategorie/".length);
-    return { page: "category", categoryId: CATEGORY_IDS.includes(id) ? id : "pc-hardware" };
+    return { page: "category", categoryId: decodeURIComponent(id) };
   }
   return { page: "home" };
 }
@@ -449,7 +453,8 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
     // robots: eine echte "Produkt nicht gefunden"-Seite (Cloud geladen, Slug fehlt) -> noindex.
     const productMissing = currentPage === "product" && !resolveProduct(products, activeProductSlug);
     const blogPostMissing = currentPage === "blogPost" && !resolveBlogPost(blogPosts, activeBlogSlug);
-    const robotsVal = (productMissing || blogPostMissing) && dataConfirmed ? "noindex, follow" : "index, follow";
+    const categoryMissing = currentPage === "category" && !isKnownCategory(activeCategoryId, categories);
+    const robotsVal = ((productMissing || blogPostMissing) && dataConfirmed) || categoryMissing ? "noindex, follow" : "index, follow";
     let robotsEl = document.querySelector('meta[name="robots"]');
     if (!robotsEl) {
       robotsEl = document.createElement("meta");
@@ -853,7 +858,13 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
       {/* Main Page Content */}
       <main id="inhalt" tabIndex={-1} className="flex-grow focus:outline-none">
         <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-slate-400 text-sm">Lädt…</div>}>
-        {currentPage === "category" ? (
+        {currentPage === "category" && !isKnownCategory(activeCategoryId, categories) ? (
+          <div className="min-h-[60vh] max-w-3xl mx-auto px-4 py-20 text-center">
+            <h1 className="font-display font-semibold text-3xl text-[#111216] mb-3">Seite nicht gefunden</h1>
+            <p className="text-slate-600 mb-8">Diese Kategorie gibt es nicht (mehr). Hier geht es zu unseren Produkten:</p>
+            <button onClick={() => handleNavigatePage("home")} className="inline-flex items-center gap-2 bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-6 min-h-12 rounded-full cursor-pointer">Zur Startseite</button>
+          </div>
+        ) : currentPage === "category" ? (
           <CategoryPage
             categoryId={activeCategoryId}
             category={categories.find((c) => categoryIdFromName(c.name) === activeCategoryId) || categories.find((c) => c.id === activeCategoryId)}

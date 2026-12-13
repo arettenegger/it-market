@@ -1,43 +1,27 @@
 import React, { useState } from "react";
 import { storeLead } from "../lib/storeLead";
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Clock, 
-  Send, 
-  CheckCircle2, 
-  Headphones, 
-  ShieldCheck, 
-  MessageSquare,
-  ArrowLeft,
-  Sparkles,
-  PhoneCall,
-  Copy,
-  Check
-} from "lucide-react";
+import { Mail, Phone, MapPin, Clock, CheckCircle2, PhoneCall, Copy, Check, ChevronRight, ArrowRight } from "lucide-react";
 
 interface ContactPageProps {
   onBackToHome: () => void;
   onOpenCallback?: () => void;
 }
 
-export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPageProps) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "Allgemeine Anfrage",
-    message: ""
-  });
+const WRAP = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8";
+const INPUT = "w-full min-h-12 rounded-xl border-[1.5px] border-black/10 bg-white px-3.5 py-3 text-base text-[#111216] placeholder-slate-400 focus:border-[#ab0310] focus:outline-none focus:ring-[3px] focus:ring-[#fbe3e6]";
+const LABEL = "grid gap-1.5 font-semibold text-[15px] text-[#111216]";
+const TOPICS = ["Allgemeine Anfrage", "Videoüberwachung", "WLAN / Netzwerk", "NAS / Datensicherung", "Smart Home", "Hotspot / Gäste-WLAN", "PC / Sonstiges", "Technischer Support"];
+const MAPS = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Sulzbachstraße 2, 4462 Reichraming");
 
+export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPageProps) {
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: TOPICS[0], message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText("support@it-market.at");
+    navigator.clipboard?.writeText("support@it-market.at");
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -48,266 +32,139 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
       setErrorMessage("Bitte füllen Sie alle Pflichtfelder aus (*).");
       return;
     }
-
     setIsSubmitting(true);
     setErrorMessage("");
-
     // Speichern in Firestore löst die Benachrichtigungs-E-Mail aus (Firebase-Funktion mailOnCallback)
     try {
       const ok = await storeLead({ source: "kontakt", name: formData.name, email: formData.email, phone: formData.phone, subject: formData.subject, message: formData.message });
       if (ok) {
         setSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", subject: "Allgemeine Anfrage", message: "" });
+        setFormData({ name: "", email: "", phone: "", subject: TOPICS[0], message: "" });
       } else {
-        setErrorMessage("Fehler beim Senden der Nachricht. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt per E-Mail.");
+        setErrorMessage("Das Senden hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an support@it-market.at.");
       }
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  return (
-    <div className="bg-white text-slate-800 min-h-screen pt-28 pb-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto space-y-12">
-        
-        {/* Back Navigation & Breadcrumb */}
-        <div className="flex items-center justify-between">
-          <button 
-            onClick={onBackToHome}
-            className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-[#ab0310] bg-slate-50 hover:bg-slate-100 border border-black/[.08] rounded-xl px-4 py-2.5 transition-all cursor-pointer group"
-          >
-            <ArrowLeft className="w-4 h-4 text-blue-500 group-hover:-translate-x-1 transition-transform" />
-            <span>Zurück zur Startseite</span>
-          </button>
-          <span className="text-sm text-slate-500">Kontakt & Beratung</span>
-        </div>
+  const row = "flex items-start gap-4 py-5 border-b border-black/[.08] last:border-b-0";
+  const icon = "grid place-items-center w-11 h-11 rounded-[12px] bg-[#fdf0f1] text-[#ab0310] shrink-0";
 
-        {/* Hero Section */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0edff] border border-transparent text-[#5b3df5] text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Persönliche Fachberatung</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#111216] font-display tracking-tight leading-tight">
-            Treten Sie mit uns in <span className="text-[#ab0310]">Kontakt</span>
-          </h1>
-          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-            Haben Sie Fragen zu unseren Überwachungssystemen, Netzwerk-Setups oder benötigen Sie ein individuelles Angebot? Unser Expertenteam ist gerne für Sie da.
+  return (
+    <div className="bg-white">
+      {/* Kopf */}
+      <section className="bg-slate-50 border-b border-black/5">
+        <div className={`${WRAP} pt-8 pb-12 sm:pb-16`}>
+          <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-slate-500 mb-8">
+            <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome(); }} className="py-2 hover:text-[#ab0310] cursor-pointer">Start</a>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-300" aria-hidden="true" />
+            <span className="text-slate-800 font-medium">Kontakt</span>
+          </nav>
+          <h1 className="font-display font-semibold text-4xl sm:text-5xl text-[#111216] leading-tight">Kontakt</h1>
+          <p className="text-lg text-slate-600 leading-relaxed max-w-[60ch] mt-4">
+            Sie erreichen uns direkt – ohne Hotline und Warteschleife. Erzählen Sie uns kurz, was Sie vorhaben.
+            Wir melden uns meist innerhalb eines Werktags.
           </p>
         </div>
+      </section>
 
-        {/* Quick Contact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          {/* E-Mail Card */}
-          <div className="bg-slate-50 border border-black/[.08] rounded-2xl p-6 flex flex-col justify-between hover:border-black/[.08] transition-all group">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5] group-hover:scale-110 transition-transform">
-                <Mail className="w-6 h-6" />
+      <section className="py-12 sm:py-20">
+        <div className={`${WRAP} grid lg:grid-cols-[1fr_1.35fr] gap-10 lg:gap-16 items-start`}>
+          {/* Kontaktwege */}
+          <div>
+            <h2 className="font-display font-semibold text-2xl text-[#111216]">So erreichen Sie uns</h2>
+            <div className="mt-4">
+              <div className={row}>
+                <span className={icon}><Phone className="w-5 h-5" /></span>
+                <div className="min-w-0">
+                  <a href="tel:+43725521100" className="inline-block py-1 font-display font-semibold text-xl text-[#111216] hover:text-[#ab0310]">+43 7255 211 00</a>
+                  <p className="text-slate-600 flex items-center gap-1.5"><Clock className="w-4 h-4 text-slate-400" aria-hidden="true" /> Mo–Fr, 08:00–18:00 Uhr</p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-base font-bold text-[#111216] font-display">E-Mail Support</h2>
-                <p className="text-sm text-slate-500 mt-1">Schreiben Sie uns jederzeit – wir antworten in der Regel innerhalb von 24 Stunden.</p>
+              <div className={row}>
+                <span className={icon}><Mail className="w-5 h-5" /></span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <a href="mailto:support@it-market.at" className="inline-block py-1 font-display font-semibold text-xl text-[#111216] hover:text-[#ab0310] break-all">support@it-market.at</a>
+                    <button onClick={handleCopyEmail} className="grid place-items-center w-10 h-10 rounded-lg text-slate-500 hover:text-[#ab0310] hover:bg-black/[.04] cursor-pointer" aria-label="E-Mail-Adresse kopieren">
+                      {copiedEmail ? <Check className="w-4 h-4 text-[#ab0310]" /> : <Copy className="w-4 h-4" />}
+                    </button>
+                  </div>
+                  <p className="text-slate-600">Für Anfragen, Angebote und Fragen zu Ihrer Anlage.</p>
+                </div>
               </div>
-              <div className="pt-2">
-                <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-black/[.08] text-xs text-slate-800">
-                  <span>support@it-market.at</span>
-                  <button 
-                    onClick={handleCopyEmail}
-                    className="p-2.5 hover:bg-slate-100 rounded-lg text-slate-500 hover:text-[#ab0310] transition-colors cursor-pointer"
-                    aria-label="E-Mail-Adresse kopieren"
-                    title="E-Mail kopieren"
-                  >
-                    {copiedEmail ? <Check className="w-4 h-4 text-[#5b3df5]" /> : <Copy className="w-4 h-4" />}
-                  </button>
+              {onOpenCallback && (
+                <div className={row}>
+                  <span className={icon}><PhoneCall className="w-5 h-5" /></span>
+                  <div className="min-w-0">
+                    <p className="font-display font-semibold text-xl text-[#111216] py-1">Rückruf zur Wunschzeit</p>
+                    <p className="text-slate-600">Sie nennen uns die Zeit – wir rufen zurück. Kostenlos und unverbindlich.</p>
+                    <button onClick={onOpenCallback} className="mt-3 inline-flex items-center gap-1.5 py-2 font-display font-medium text-[15px] text-[#ab0310] hover:text-[#86020c] cursor-pointer">
+                      Rückruf anfordern <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+              <div className={row}>
+                <span className={icon}><MapPin className="w-5 h-5" /></span>
+                <div className="min-w-0">
+                  <p className="font-display font-semibold text-xl text-[#111216] py-1">IT-Service Rettenegger</p>
+                  <p className="text-slate-600">Sulzbachstraße 2, 4462 Reichraming</p>
+                  <p className="text-slate-600">Beratung und Montage im Bezirk Steyr-Land und Umgebung</p>
+                  <a href={MAPS} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 py-2 font-display font-medium text-[15px] text-[#ab0310] hover:text-[#86020c]">
+                    In Google Maps öffnen <ArrowRight className="w-4 h-4" />
+                  </a>
                 </div>
               </div>
             </div>
-            <a 
-              href="mailto:support@it-market.at" 
-              className="mt-6 inline-flex items-center justify-center gap-2 text-xs font-bold text-[#5b3df5] hover:text-[#5b3df5] bg-[#f0edff] hover:bg-[#f0edff] border border-transparent rounded-xl py-2.5 transition-all"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>E-Mail senden</span>
-            </a>
           </div>
 
-          {/* Telefon / Callback Card */}
-          <div className="bg-slate-50 border border-black/[.08] rounded-2xl p-6 flex flex-col justify-between hover:border-black/[.08] transition-all group">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5] group-hover:scale-110 transition-transform">
-                <PhoneCall className="w-6 h-6" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold text-[#111216] font-display">Rückruf-Service</h2>
-                <p className="text-sm text-slate-500 mt-1">Wünschen Sie eine telefonische Beratung? Wir rufen Sie gerne zum Wunschtermin zurück.</p>
-              </div>
-              <div className="bg-white p-3 rounded-xl border border-black/[.08] space-y-1 text-xs text-slate-700">
-                <div className="flex items-center gap-2 text-slate-500">
-                  <Clock className="w-3.5 h-3.5 text-[#5b3df5]" />
-                  <span>Mo – Fr: 08:00 – 18:00 Uhr</span>
-                </div>
-                <p className="text-sm text-slate-500">Kostenlos & unverbindlich</p>
-              </div>
-            </div>
-            <button 
-              onClick={onOpenCallback}
-              className="mt-6 inline-flex items-center justify-center gap-2 text-xs font-bold text-[#5b3df5] hover:text-[#5b3df5] bg-[#f0edff] hover:bg-[#f0edff] border border-transparent rounded-xl py-2.5 transition-all cursor-pointer"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>Rückruf anfordern</span>
-            </button>
-          </div>
-
-          {/* Standorte / Beratung Card */}
-          <div className="bg-slate-50 border border-black/[.08] rounded-2xl p-6 flex flex-col justify-between hover:border-black/[.08] transition-all group">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5] group-hover:scale-110 transition-transform">
-                <MapPin className="w-6 h-6" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold text-[#111216] font-display">Firmensitz & Zentrale</h2>
-                <p className="text-sm text-slate-500 mt-1">IT-Service Rettenegger Doris</p>
-              </div>
-              <div className="bg-white p-3 rounded-xl border border-black/[.08] space-y-1 text-xs text-slate-700">
-                <p className="font-semibold text-[#111216]">Sulzbachstraße 2</p>
-                <p className="text-slate-500">4462 Reichraming, Österreich</p>
-              </div>
-            </div>
-            <div className="mt-6 flex items-center gap-2 text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-black/[.08]">
-              <ShieldCheck className="w-4 h-4 text-[#5b3df5] shrink-0" />
-              <span className="text-sm">Beratung & Verkauf für B2B & Privatkunden</span>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Contact Form Section */}
-        <div className="bg-slate-50 border border-black/[.08] rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-
-          <div className="max-w-2xl mx-auto space-y-8 relative">
-            <div className="text-center space-y-2">
-              <h2 className="text-2xl font-bold text-[#111216] font-display">Nachricht senden</h2>
-              <p className="text-sm text-slate-500">Füllen Sie das Formular aus – wir melden uns umgehend bei Ihnen.</p>
-            </div>
-
+          {/* Formular */}
+          <div className="bg-white border border-black/[.08] rounded-[24px] p-6 sm:p-8 shadow-[0_30px_60px_-40px_rgba(17,18,22,.35)]">
             {submitted ? (
-              <div className="bg-[#f0edff] border border-transparent rounded-2xl p-8 text-center space-y-4 animate-fadeIn">
-                <div className="w-16 h-16 bg-[#f0edff] rounded-full flex items-center justify-center mx-auto text-[#5b3df5]">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-bold text-[#111216] font-display">Vielen Dank für Ihre Anfrage!</h3>
-                <p className="text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
-                  Ihre Nachricht wurde erfolgreich übermittelt. Wir bearbeiten Ihr Anliegen umgehend und melden uns per E-Mail oder Telefon bei Ihnen.
-                </p>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-[#ab0310] bg-white border border-black/[.08] rounded-xl px-5 py-2.5 transition-all cursor-pointer"
-                >
-                  <MessageSquare className="w-4 h-4 text-[#5b3df5]" />
-                  <span>Weitere Nachricht senden</span>
+              <div className="text-center py-8" role="status">
+                <span className="grid place-items-center w-16 h-16 rounded-full bg-[#fdf0f1] text-[#ab0310] mx-auto"><CheckCircle2 className="w-8 h-8" /></span>
+                <h2 className="font-display font-semibold text-2xl text-[#111216] mt-5">Danke – Ihre Nachricht ist angekommen.</h2>
+                <p className="text-slate-600 mt-2 max-w-md mx-auto">Wir melden uns persönlich per E-Mail oder Telefon bei Ihnen. Eine Bestätigung ist unterwegs in Ihr Postfach.</p>
+                <button onClick={() => setSubmitted(false)} className="mt-6 min-h-11 px-5 rounded-full border border-black/15 hover:border-[#ab0310]/40 font-semibold text-[#111216] cursor-pointer">
+                  Weitere Nachricht senden
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="grid sm:grid-cols-2 gap-4">
+                <h2 className="sm:col-span-2 font-display font-semibold text-2xl text-[#111216]">Nachricht schreiben</h2>
                 {errorMessage && (
-                  <div className="p-3.5 bg-red-500/10 border border-red-500/30 rounded-xl text-xs text-red-400">
-                    {errorMessage}
-                  </div>
+                  <p role="alert" className="sm:col-span-2 p-3.5 rounded-xl bg-[#fdf0f1] text-[#8a0a17] text-[15px]">{errorMessage}</p>
                 )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-1.5">
-                    <label htmlFor="cp-f1" className="text-sm font-bold text-slate-700 block">Ihr Name *</label>
-                    <input id="cp-f1" 
-                      type="text" 
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Max Mustermann"
-                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="cp-f2" className="text-sm font-bold text-slate-700 block">E-Mail-Adresse *</label>
-                    <input id="cp-f2" 
-                      type="email" 
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="max@beispiel.at"
-                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-1.5">
-                    <label htmlFor="cp-f3" className="text-sm font-bold text-slate-700 block">Telefonnummer (optional)</label>
-                    <input id="cp-f3" 
-                      type="tel" 
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+43 664 1234567"
-                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="cp-f4" className="text-sm font-bold text-slate-700 block">Thema / Betreff</label>
-                    <select id="cp-f4"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] outline-none focus:border-blue-500 transition-colors"
-                    >
-                      <option value="Allgemeine Anfrage">Allgemeine Anfrage</option>
-                      <option value="Produktberatung & Planung">Produktberatung & Planung</option>
-                      <option value="Kostenloses Angebot">Kostenloses Angebot</option>
-                      <option value="Technischer Support">Technischer Support</option>
-                      <option value="Rückrufwunsch">Rückrufwunsch</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="cp-f5" className="text-sm font-bold text-slate-700 block">Ihre Nachricht *</label>
-                  <textarea id="cp-f5" 
-                    rows={5}
-                    required
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Beschreiben Sie kurz Ihr Anliegen oder geplantes Projekt..."
-                    className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors resize-none"
-                  />
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-[#ab0310] hover:bg-[#86020c] text-white font-display font-semibold text-base rounded-[10px] min-h-12 py-3 transition-colors active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span>Wird gesendet...</span>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" />
-                        <span>Anfrage absenden</span>
-                      </>
-                    )}
+                <label htmlFor="cp-name" className={`${LABEL} sm:col-span-2`}>Name *
+                  <input id="cp-name" name="name" type="text" required autoComplete="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={INPUT} />
+                </label>
+                <label htmlFor="cp-email" className={LABEL}>E-Mail *
+                  <input id="cp-email" name="email" type="email" required autoComplete="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={INPUT} />
+                </label>
+                <label htmlFor="cp-phone" className={LABEL}><span>Telefon <span className="font-normal text-slate-500 text-sm">(optional)</span></span>
+                  <input id="cp-phone" name="telefon" type="tel" autoComplete="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className={INPUT} />
+                </label>
+                <label htmlFor="cp-topic" className={`${LABEL} sm:col-span-2`}>Worum geht es?
+                  <select id="cp-topic" name="thema" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} className={INPUT}>
+                    {TOPICS.map((t) => <option key={t}>{t}</option>)}
+                  </select>
+                </label>
+                <label htmlFor="cp-msg" className={`${LABEL} sm:col-span-2`}>Ihre Nachricht * <span className="font-normal text-sm text-slate-500">z. B. Haus, Garage, zwei Einfahrten</span>
+                  <textarea id="cp-msg" name="nachricht" rows={5} required value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className={`${INPUT} resize-y`} />
+                </label>
+                <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-1">
+                  <p className="text-sm text-slate-500 max-w-[40ch]">* Pflichtfelder. Ihre Angaben verwenden wir nur für diese Anfrage.</p>
+                  <button type="submit" disabled={isSubmitting} className="min-h-12 px-7 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                    {isSubmitting ? "Wird gesendet …" : <>Anfrage senden <ArrowRight className="w-4 h-4" /></>}
                   </button>
-                  <p className="text-sm text-slate-500 text-center mt-3">
-                    Ihre Daten werden vertraulich gemäß unserer Datenschutzerklärung behandelt.
-                  </p>
                 </div>
               </form>
             )}
           </div>
         </div>
-
-      </div>
+      </section>
     </div>
   );
 }

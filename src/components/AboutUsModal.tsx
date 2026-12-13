@@ -1,249 +1,123 @@
 import React from "react";
-import { 
-  ArrowLeft, 
-  ShieldCheck, 
-  Camera, 
-  Cpu, 
-  Wifi, 
-  HardDrive, 
-  PhoneCall, 
-  Mail, 
-  MapPin, 
-  User, 
-  Award, 
-  CheckCircle2, 
-  Headphones, 
-  Wrench, 
-  Users
-} from "lucide-react";
+import { Camera, Wifi, HardDrive, Home, Radio, Monitor, ShieldCheck, Lock, MessageCircle, UserRound, Phone, Mail, MapPin, ChevronRight, ArrowRight, Youtube } from "lucide-react";
 
 interface AboutUsProps {
   onBackToHome: () => void;
   onOpenCallback?: () => void;
 }
 
+const WRAP = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8";
+const H2 = "font-display font-semibold text-3xl sm:text-4xl text-[#111216] leading-tight";
+const LEAD = "text-lg text-slate-600 leading-relaxed max-w-[62ch] mt-3";
+
+const SERVICES = [
+  { icon: Camera, title: "IP-Kameras", text: "Videoüberwachung für Haus, Hof und Betrieb – Aufzeichnung lokal, ohne Cloud-Abo.", href: "/kategorie/kameras/" },
+  { icon: Wifi, title: "Netzwerk & WLAN", text: "Stabiles WLAN bis ins letzte Zimmer, PoE-Switches und Gateways.", href: "/kategorie/netzwerke/" },
+  { icon: HardDrive, title: "NAS & eigene Cloud", text: "Backups, Fotos und Kamera-Aufzeichnung auf dem eigenen Speicher.", href: "/kategorie/nas/" },
+  { icon: Home, title: "Smart Home", text: "Steckdosen, Licht, Türklingel und Wetterstation – nachrüstbar.", href: "/kategorie/smarthome/" },
+  { icon: Radio, title: "Hotspot & Richtfunk", text: "Gäste-WLAN für Betriebe und Funkbrücken zwischen Gebäuden.", href: "/kategorie/hotspot/" },
+  { icon: Monitor, title: "PC-Hardware", text: "Office- und Gaming-PCs, Aufrüstung und Hilfe bei PC-Problemen.", href: "/kategorie/pc-hardware/" },
+];
+
+const PRINCIPLES = [
+  { icon: UserRound, title: "Ein Ansprechpartner", text: "Von der ersten Beratung bis zur Wartung sprechen Sie mit denselben Menschen – ohne Hotline-Schleife." },
+  { icon: MessageCircle, title: "Kostenlose Erstberatung", text: "Wir schauen uns Ihr Vorhaben an und sagen ehrlich, was sinnvoll ist – und was nicht." },
+  { icon: ShieldCheck, title: "Markenhardware mit Garantie", text: "Wir verbauen nur Geräte, die wir selbst einsetzen würden, mit voller Herstellergarantie." },
+  { icon: Lock, title: "Ihre Daten bleiben bei Ihnen", text: "Wo es geht, speichern wir lokal statt in fremden Clouds – und achten bei Kameras auf den Datenschutz." },
+];
+
 export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsProps) {
   return (
-    <div className="bg-white text-[#111216] py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto space-y-12">
-        
-        {/* Back Button */}
-        <button
-          onClick={onBackToHome}
-          className="px-4 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-[#ab0310] rounded-xl border border-black/[.08] transition-all flex items-center gap-2 text-sm font-bold cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4 text-[#C8102E]" />
-          <span>Zurück zur Startseite</span>
-        </button>
-
-        {/* Hero Section */}
-        <div className="relative glow-dark text-white rounded-[28px] p-8 sm:p-12 overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#C8102E]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-chip text-white/90 text-sm font-medium">
-              <ShieldCheck className="w-4 h-4" />
-              IT Service Rettenegger — Ihr Fachbetrieb aus Oberösterreich
-            </div>
-            
-            <h1 className="text-3xl sm:text-5xl font-semibold text-white font-display leading-tight">
-              Sicherheit, Netzwerktechnik & moderne IT-Lösungen
+    <div className="bg-white">
+      {/* Kopf */}
+      <section className="bg-slate-50 border-b border-black/5">
+        <div className={`${WRAP} pt-8 pb-12 sm:pb-16 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-end`}>
+          <div>
+            <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-slate-500 mb-8">
+              <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome(); }} className="py-2 hover:text-[#ab0310] cursor-pointer">Start</a>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-300" aria-hidden="true" />
+              <span className="text-slate-800 font-medium">Über uns</span>
+            </nav>
+            <h1 className="font-display font-semibold text-4xl sm:text-5xl text-[#111216] leading-tight">
+              Ein Betrieb aus Reichraming – für Technik, die einfach funktioniert.
             </h1>
-            
-            <p className="text-sm sm:text-base text-[#d4d5dc] leading-relaxed">
-              Seit vielen Jahren steht <strong className="text-white">IT Service Rettenegger</strong> für kompetente Beratung, maßgeschneiderte Videoüberwachungssysteme, Hochleistungs-Netzwerke und verlässliche EDV-Dienstleistungen. Wir bieten Privathaushalten, Gewerbebetrieben und öffentlichen Einrichtungen individuelle Sicherheits- und IT-Konzepte.
-            </p>
-
-            <div className="flex flex-wrap gap-4 pt-2">
-              <div className="flex items-center gap-2 px-3.5 py-2 glass-chip rounded-full text-sm text-white/90 font-semibold">
-                <MapPin className="w-4 h-4 text-[#C8102E]" />
-                Reichraming, Oberösterreich
-              </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 glass-chip rounded-full text-sm text-white/90 font-semibold">
-                <Award className="w-4 h-4 text-[#ff8a95]" />
-                Geprüfte Premium-Qualität
-              </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 glass-chip rounded-full text-sm text-white/90 font-semibold">
-                <Headphones className="w-4 h-4 text-[#ff8a95]" />
-                Persönlicher Ansprechpartner
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Company Specs & Ownership */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-slate-50 border border-black/[.08] rounded-2xl p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#C8102E]">
-              <User className="w-5 h-5" />
-            </div>
-            <h2 className="text-sm font-bold text-[#111216]">Inhaberin</h2>
-            <p className="text-lg font-semibold text-[#111216]">Doris Rettenegger</p>
-            <p className="text-sm text-slate-500 leading-relaxed">
-              Leitung & Kundenservice mit Fokus auf kundennahe Beratung und vertrauensvolle Projektabwicklung.
+            <p className="text-lg text-slate-600 leading-relaxed max-w-[60ch] mt-5">
+              Hinter IT-MARKET steht IT-Service Rettenegger: Andreas und Doris Rettenegger. Wir planen, montieren und betreuen
+              Videoüberwachung, Netzwerke, NAS und Smart Home – für Privathaushalte und kleine Betriebe im Bezirk Steyr-Land.
             </p>
           </div>
-
-          <div className="bg-slate-50 border border-black/[.08] rounded-2xl p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5]">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <h2 className="text-sm font-bold text-[#111216]">Standort</h2>
-            <p className="text-lg font-semibold text-[#111216]">4462 Reichraming</p>
-            <p className="text-sm text-slate-500 leading-relaxed">
-              Sulzbachstraße 2, Österreich. Regional verwurzelt, österreichweit für Sie im Einsatz.
+          <div className="glow-dark text-white rounded-[24px] p-7 sm:p-8">
+            <p className="font-display font-semibold text-2xl">Andreas &amp; Doris Rettenegger</p>
+            <p className="text-[#d4d5dc] mt-2 leading-relaxed">
+              Persönliche Beratung statt Hotline. Auf YouTube zeigen wir unter „bewacht und vernetzt“, wie wir Kameras, WLAN und NAS einrichten.
             </p>
-          </div>
-
-          <div className="bg-slate-50 border border-black/[.08] rounded-2xl p-6 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5]">
-              <PhoneCall className="w-5 h-5" />
-            </div>
-            <h2 className="text-sm font-bold text-[#111216]">Direkter Kontakt</h2>
-            <p className="text-sm font-bold text-slate-800">+43 (0) 7255 - 211 00</p>
-            <p className="text-sm text-slate-500">support@it-market.at</p>
-            <p className="text-sm text-slate-500">www.it-market.at</p>
-          </div>
-        </div>
-
-        {/* Our Competencies / Services */}
-        <div className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-[#111216] font-display">
-              Unsere Kernkompetenzen
-            </h2>
-            <p className="text-sm sm:text-sm text-slate-500">
-              Alles aus einer Hand — von der Planung über die Hard- und Softwareauswahl bis zur Betriebsbereitschaft.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            {/* IP Kameras & Videoüberwachung */}
-            <div className="bg-slate-50 border border-black/[.08] hover:border-black/[.08] transition-all rounded-2xl p-6 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5]">
-                <Camera className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-semibold text-[#111216]">IP-Kameras & Videoüberwachung</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Moderne 4K UltraHD Netzwerkkameras mit farbiger Nachtsicht (ColorVu/DarkFighter), KI-Personen- und Fahrzeugerkennung.
-              </p>
-            </div>
-
-            {/* Netzwerke & Hotspots */}
-            <div className="bg-slate-50 border border-black/[.08] hover:border-black/[.08] transition-all rounded-2xl p-6 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#C8102E]">
-                <Wifi className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-semibold text-[#111216]">Netzwerk- & Hotspotlösungen</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Sichere WLAN-Gästenetze, professionelle Switches, Router und strukturiertes Gebäudenetzwerk für Betriebe & Gastronomie.
-              </p>
-            </div>
-
-            {/* NAS & Server Speicher */}
-            <div className="bg-slate-50 border border-black/[.08] hover:border-black/[.08] transition-all rounded-2xl p-6 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5]">
-                <HardDrive className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-semibold text-[#111216]">NAS & Videoaufzeichnung</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Zuverlässige NVR-Rekorder & NAS-Speichersysteme für langzeitige Videosequenzen, Redundanz und dezentrale Datensicherung.
-              </p>
-            </div>
-
-            {/* PC Hardware & IT Service */}
-            <div className="bg-slate-50 border border-black/[.08] hover:border-black/[.08] transition-all rounded-2xl p-6 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5]">
-                <Cpu className="w-6 h-6" />
-              </div>
-              <h3 className="text-base font-semibold text-[#111216]">PC-Hardware & IT Service</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">
-                Individuelle PC-Systemkonfiguration, EDV-Betreuung, System-Aufrüstung und schnelle Hilfe bei technischen Fragen.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        {/* Why Choose Us / Guarantees */}
-        <div className="bg-slate-50 border border-black/[.08] rounded-3xl p-8 space-y-6">
-          <h2 className="text-xl sm:text-2xl font-semibold text-[#111216] font-display">
-            Warum Kunden IT Service Rettenegger vertrauen
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
-            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/[.08]">
-              <CheckCircle2 className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-[#111216] block font-bold mb-0.5">Volle Herstellergarantie</strong>
-                <p className="text-slate-500 text-sm leading-relaxed">
-                  Wir verbauen ausschließlich zertifizierte Markenhardware mit voller Herstellergarantie.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/[.08]">
-              <CheckCircle2 className="w-5 h-5 text-[#5b3df5] shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-[#111216] block font-bold mb-0.5">DSGVO-konforme Lösungen</strong>
-                <p className="text-slate-500 text-sm leading-relaxed">
-                  Wir achten bei Kamera- und Netzwerkinstallationen konsequent auf Datenschutzgesetze und Privatsphäre-Einstellungen.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/[.08]">
-              <CheckCircle2 className="w-5 h-5 text-[#5b3df5] shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-[#111216] block font-bold mb-0.5">Unverbindliche Erstberatung</strong>
-                <p className="text-slate-500 text-sm leading-relaxed">
-                  Wir analysieren Ihr Objekt oder Netzwerk kostenlos und erstellen maßgeschneiderte Lösungsvorschläge.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-black/[.08]">
-              <CheckCircle2 className="w-5 h-5 text-[#5b3df5] shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-[#111216] block font-bold mb-0.5">Inhaberin-geführter Betrieb</strong>
-                <p className="text-slate-500 text-sm leading-relaxed">
-                  Direkte Ansprechpartner ohne verwickelte Hotline-Schleifen — schneller, persönlicher Service.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA Contact Section */}
-        <div className="glow-dark rounded-[28px] p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-2xl font-semibold font-display">Haben Sie Fragen zu unseren Produkten oder Projekten?</h3>
-            <p className="text-sm sm:text-base text-[#d4d5dc] max-w-xl">
-              Rufen Sie uns direkt an oder fordern Sie einen kostenlosen Rückruf an. Wir beraten Sie gerne!
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            {onOpenCallback && (
-              <button
-                onClick={onOpenCallback}
-                className="px-5 min-h-12 bg-[#ab0310] hover:bg-[#86020c] text-white font-display font-semibold rounded-[10px] text-sm transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
-                <PhoneCall className="w-4 h-4" />
-                <span>Rückruf anfordern</span>
-              </button>
-            )}
-            <a
-              href="mailto:support@it-market.at"
-              className="px-5 min-h-12 glass-chip hover:bg-white/20 text-white font-display font-semibold rounded-[10px] text-sm transition-colors flex items-center justify-center gap-2"
-            >
-              <Mail className="w-4 h-4" />
-              <span>E-Mail senden</span>
+            <a href="https://www.youtube.com/@BewachtVernetzt" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 glass-chip hover:bg-white/20 rounded-full px-4 min-h-11 font-semibold">
+              <Youtube className="w-4 h-4" /> Zum Kanal
             </a>
           </div>
         </div>
+      </section>
 
-      </div>
+      {/* Was wir machen */}
+      <section className="py-16 sm:py-24" aria-labelledby="about-services">
+        <div className={WRAP}>
+          <h2 id="about-services" className={H2}>Was wir machen</h2>
+          <p className={LEAD}>Alles aus einer Hand: Beratung, passende Hardware, saubere Montage und Hilfe, wenn später etwas nicht läuft.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+            {SERVICES.map((s) => (
+              <a key={s.title} href={s.href} className="group flex flex-col gap-2.5 bg-white border border-black/[.08] rounded-[20px] p-6 no-underline hover:border-[#ab0310]/40 hover:-translate-y-0.5 transition-all">
+                <span className="grid place-items-center w-[52px] h-[52px] rounded-[14px] bg-[#fdf0f1] text-[#ab0310]"><s.icon className="w-7 h-7" strokeWidth={1.6} /></span>
+                <h3 className="font-display font-semibold text-xl text-[#111216] mt-1">{s.title}</h3>
+                <p className="text-slate-600">{s.text}</p>
+                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 font-display font-medium text-[15px] text-[#ab0310]">Ansehen <ArrowRight className="w-4 h-4" /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* So arbeiten wir */}
+      <section className="py-16 sm:py-24 bg-slate-50" aria-labelledby="about-principles">
+        <div className={WRAP}>
+          <h2 id="about-principles" className={H2}>So arbeiten wir</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 mt-10">
+            {PRINCIPLES.map((p) => (
+              <div key={p.title} className="border-t-2 border-[#ab0310] pt-5">
+                <p.icon className="w-6 h-6 text-[#ab0310]" aria-hidden="true" />
+                <h3 className="font-display font-semibold text-xl text-[#111216] mt-3">{p.title}</h3>
+                <p className="text-slate-600 mt-2">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Kontakt */}
+      <section className="glow-dark text-white py-16 sm:py-24" aria-labelledby="about-contact">
+        <div className={`${WRAP} grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center`}>
+          <div>
+            <h2 id="about-contact" className="font-display font-semibold text-3xl sm:text-4xl leading-tight">Lernen wir uns kennen.</h2>
+            <p className="text-lg text-[#d4d5dc] leading-relaxed max-w-[52ch] mt-3">
+              Rufen Sie an oder lassen Sie sich zurückrufen – wir besprechen Ihr Vorhaben und kommen bei Bedarf vorbei.
+            </p>
+            <div className="flex flex-wrap gap-3 mt-7">
+              {onOpenCallback && (
+                <button onClick={onOpenCallback} className="bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold px-7 min-h-12 rounded-full inline-flex items-center gap-2 cursor-pointer">
+                  Rückruf anfordern <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
+              <a href="tel:+43725521100" className="glass-chip hover:bg-white/20 text-white font-semibold px-7 min-h-12 rounded-full inline-flex items-center gap-2">
+                <Phone className="w-4 h-4" /> +43 7255 211 00
+              </a>
+            </div>
+          </div>
+          <ul className="grid gap-4 text-[#e6e7ec]">
+            <li className="flex items-start gap-3"><MapPin className="w-5 h-5 text-[#ff8a95] shrink-0 mt-0.5" aria-hidden="true" /> IT-Service Rettenegger, Sulzbachstraße 2, 4462 Reichraming</li>
+            <li className="flex items-start gap-3"><Phone className="w-5 h-5 text-[#ff8a95] shrink-0 mt-0.5" aria-hidden="true" /> <a href="tel:+43725521100" className="hover:text-white">+43 7255 211 00</a> · Mo–Fr, 08:00–18:00 Uhr</li>
+            <li className="flex items-start gap-3"><Mail className="w-5 h-5 text-[#ff8a95] shrink-0 mt-0.5" aria-hidden="true" /> <a href="mailto:support@it-market.at" className="hover:text-white">support@it-market.at</a></li>
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }

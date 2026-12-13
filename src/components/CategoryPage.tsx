@@ -472,7 +472,7 @@ export default function CategoryPage({
                     className="relative aspect-[4/3] bg-[radial-gradient(70%_70%_at_50%_45%,#ffffff_0%,#f3f4f6_70%,#eaebef_100%)] border-b border-black/[.06] flex items-center justify-center p-6 overflow-hidden cursor-pointer">
                     {product.image && (product.image.startsWith("http") || product.image.startsWith("data:")) ? (
                       <img src={product.image} alt={product.imageAlt || product.name}
-                        className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                        className="max-h-full max-w-full object-contain mix-blend-multiply brightness-[1.03] transition-transform duration-500 group-hover:scale-105"
                         loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                     ) : (
                       <div className="w-28 h-28">

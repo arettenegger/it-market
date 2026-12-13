@@ -321,7 +321,7 @@ export function ContentBlock({ b, serviceOptions }: { b: Block; serviceOptions?:
               <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10">
                 {b.items.map((s, i) => (
                   <li key={s.tag} className="relative bg-white border border-black/[.08] rounded-[20px] p-6">
-                    <span className="inline-block text-sm font-medium text-[#5b3df5] bg-[#f0edff] rounded-full px-3 py-1">{s.tag}</span>
+                    <span className="inline-block text-sm font-medium text-[#ab0310] bg-[#fdf0f1] rounded-full px-3 py-1">{s.tag}</span>
                     <h3 className="font-display font-semibold text-xl text-[#111216] mt-4">{s.title}</h3>
                     <p className="text-slate-600 mt-2">{s.text}</p>
                     {s.ex && <p className="text-sm text-slate-500 mt-3">{s.ex}</p>}
@@ -335,7 +335,7 @@ export function ContentBlock({ b, serviceOptions }: { b: Block; serviceOptions?:
               <div className={`grid grid-cols-1 sm:grid-cols-2 ${b.items.length === 4 && !b.items[0].bullets ? "lg:grid-cols-4" : ""} gap-5 mt-10`}>
                 {b.items.map((c) => (
                   <div key={c.title} className="bg-white border border-black/[.08] rounded-[20px] p-6 flex flex-col gap-2">
-                    {c.icon && <span className="grid place-items-center w-12 h-12 rounded-[14px] bg-[#f0edff] text-[#5b3df5] mb-1"><c.icon className="w-6 h-6" strokeWidth={1.7} /></span>}
+                    {c.icon && <span className="grid place-items-center w-12 h-12 rounded-[14px] bg-[#fdf0f1] text-[#ab0310] mb-1"><c.icon className="w-6 h-6" strokeWidth={1.7} /></span>}
                     <h3 className="font-display font-semibold text-xl text-[#111216]">{c.title}</h3>
                     <p className="text-slate-600">{c.text}</p>
                     {c.bullets && (
@@ -399,7 +399,7 @@ export function CategoryFaq({ title, faq }: { title: string; faq: [string, strin
           {faq.map(([q, a]) => (
             <details key={q} className="group border-b border-black/10">
               <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer min-h-16 flex items-center justify-between gap-4 py-3 font-display font-medium text-lg text-[#111216]">
-                {q}<Plus className="w-5 h-5 shrink-0 text-[#5b3df5] transition-transform group-open:rotate-45" aria-hidden="true" />
+                {q}<Plus className="w-5 h-5 shrink-0 text-[#ab0310] transition-transform group-open:rotate-45" aria-hidden="true" />
               </summary>
               <p className="text-slate-600 pb-5 max-w-[70ch]">{a}</p>
             </details>
