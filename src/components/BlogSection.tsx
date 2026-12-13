@@ -704,7 +704,7 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
       <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-3">
         <div className="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider pb-2 border-b border-slate-100">
           <Send className="w-4 h-4 text-blue-600" />
-          <span>Ratgeber Newsletter</span>
+          <span>Blog-Newsletter</span>
         </div>
 
         <p className="text-xs text-slate-600 leading-relaxed">
@@ -751,9 +751,9 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
           <nav aria-label="Brotkrümel" className="text-sm text-slate-500 mb-6">
             <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome?.(); }} className="inline-block py-2 hover:text-[#ab0310]">Startseite</a>
             <span className="mx-2" aria-hidden="true">›</span>
-            <span aria-current="page" className="text-[#111216]">Ratgeber</span>
+            <span aria-current="page" className="text-[#111216]">Blog</span>
           </nav>
-          <h1 className="font-display font-semibold text-4xl sm:text-5xl text-[#111216] leading-tight">Ratgeber aus der Praxis</h1>
+          <h1 className="font-display font-semibold text-4xl sm:text-5xl text-[#111216] leading-tight">Blog: Tipps aus der Praxis</h1>
           <p className="text-lg text-slate-600 mt-3 max-w-[62ch]">Kameras, WLAN, NAS, Smart Home und PC – so erklärt, wie wir es auch beim Kunden vor Ort erklären.</p>
           <div className="mt-8 flex flex-col lg:flex-row lg:items-center gap-4">
             <label className="relative flex items-center w-full lg:w-[380px] h-12 rounded-full bg-black/[.06] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#ab0310]/25 transition-colors">
@@ -762,8 +762,8 @@ export default function BlogSection({ blogPosts, activeSlug, onOpenArticle, onCl
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Ratgeber durchsuchen, z. B. WLAN Garten"
-                aria-label="Ratgeber durchsuchen"
+                placeholder="Blog durchsuchen, z. B. WLAN Garten"
+                aria-label="Blog durchsuchen"
                 className="w-full h-full bg-transparent pl-11 pr-10 rounded-full outline-none text-[15px] text-[#111216] placeholder:text-slate-500"
               />
               {searchQuery && (

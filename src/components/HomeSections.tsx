@@ -333,7 +333,7 @@ export default function HomeSections({
           <div className={WRAP}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 id="rat-h" className={H2}>Ratgeber aus der Praxis</h2>
+                <h2 id="rat-h" className={H2}>Aus dem Blog</h2>
                 <p className={LEAD}>Erklärt so, wie wir es auch beim Kunden erklären.</p>
               </div>
               <a href="/blog" onClick={(e) => { e.preventDefault(); onOpenBlogPage(); }} className="border border-black/15 hover:border-[#ab0310]/40 rounded-full px-5 py-2.5 font-medium text-[#111216] no-underline">Alle Artikel</a>

@@ -415,13 +415,13 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
         if (prod.image && /^https?:\/\//.test(prod.image)) ogImage = prod.image;
       }
     } else if (currentPage === "blog") {
-      title = "Ratgeber & Technik-Magazin | IT-MARKET";
+      title = "Blog: Ratgeber zu Kameras, WLAN & NAS | IT-MARKET";
     } else if (currentPage === "blogPost") {
       const post = resolveBlogPost(blogPosts, activeBlogSlug);
       if (post) {
         // Artikel-Titel setzen; Doppel-Suffix "| IT-MARKET | IT-MARKET Ratgeber" vermeiden.
         const tBase = post.seoTitle && post.seoTitle.trim() ? post.seoTitle.trim() : post.title.trim();
-        title = /\|\s*IT-MARKET/i.test(tBase) ? tBase : `${tBase} | IT-MARKET Ratgeber`;
+        title = /\|\s*IT-MARKET/i.test(tBase) ? tBase : `${tBase} | IT-MARKET Blog`;
         description = post.metaDescription || post.excerpt || "";
         if (post.image && /^https?:\/\//.test(post.image)) ogImage = post.image;
       } else {
@@ -926,7 +926,7 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
               <h1 className="text-2xl font-black text-slate-900 mb-3">Artikel nicht gefunden</h1>
               <p className="text-slate-500 text-sm mb-8">Dieser Beitrag ist nicht mehr verfügbar oder der Link ist veraltet.</p>
               <button onClick={() => handleNavigatePage("blog")} className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-5 py-3 rounded-xl transition-all cursor-pointer">
-                Zur Ratgeber-Übersicht
+                Zur Blog-Übersicht
               </button>
             </div>
           ) : (
