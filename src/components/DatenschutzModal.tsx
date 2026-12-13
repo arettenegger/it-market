@@ -74,7 +74,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
               </div>
               <div className="bg-white border border-black/[.08] p-4 rounded-xl space-y-1 text-xs">
                 <span className="font-bold text-[#111216] flex items-center gap-1.5">
-                  <Database className="w-3.5 h-3.5 text-[#5b3df5]" />
+                  <Database className="w-3.5 h-3.5 text-[#ab0310]" />
                   Bestellungen & Konfiguration
                 </span>
                 <p className="text-slate-500 text-xs leading-relaxed">
@@ -143,10 +143,10 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
                 <strong>Datenübermittlung in die USA:</strong> Eine Übermittlung an Google LLC in den USA kann nicht ausgeschlossen werden. Diese erfolgt auf Grundlage der EU-Standardvertragsklauseln bzw. des EU-US Data Privacy Framework.
               </p>
               <p>
-                <strong>Widerruf:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie die Cookies in Ihrem Browser löschen (das Banner erscheint dann erneut) oder das Deaktivierungs-Add-on von Google installieren: <span className="text-[#5b3df5] break-all">https://tools.google.com/dlpage/gaoptout</span>.
+                <strong>Widerruf:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie die Cookies in Ihrem Browser löschen (das Banner erscheint dann erneut) oder das Deaktivierungs-Add-on von Google installieren: <span className="text-[#ab0310] break-all">https://tools.google.com/dlpage/gaoptout</span>.
               </p>
               <p>
-                Weitere Informationen zum Datenschutz bei Google: <span className="text-[#5b3df5] break-all">https://policies.google.com/privacy</span>.
+                Weitere Informationen zum Datenschutz bei Google: <span className="text-[#ab0310] break-all">https://policies.google.com/privacy</span>.
               </p>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function DatenschutzModal({ onBackToHome }: DatenschutzProps) {
               6. YouTube-Videos
             </h2>
             <p className="text-xs text-slate-700 leading-relaxed">
-              Auf der Startseite zeigen wir Videos unseres YouTube-Kanals „bewacht und vernetzt“. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Die Videos werden erst geladen, wenn Sie auf „Abspielen“ klicken. Vorher besteht keine Verbindung zu YouTube. Mit dem Klick wird das Video über den erweiterten Datenschutzmodus (youtube-nocookie.com) geladen; dabei werden Daten wie Ihre IP-Adresse an YouTube bzw. Google übertragen, möglicherweise auch in die USA. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#5b3df5] underline">policies.google.com/privacy</a>.
+              Auf der Startseite zeigen wir Videos unseres YouTube-Kanals „bewacht und vernetzt“. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Die Videos werden erst geladen, wenn Sie auf „Abspielen“ klicken. Vorher besteht keine Verbindung zu YouTube. Mit dem Klick wird das Video über den erweiterten Datenschutzmodus (youtube-nocookie.com) geladen; dabei werden Daten wie Ihre IP-Adresse an YouTube bzw. Google übertragen, möglicherweise auch in die USA. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#ab0310] underline">policies.google.com/privacy</a>.
             </p>
           </div>
 
