@@ -1,5 +1,5 @@
 // Lieferanten-Check: liest Verfügbarkeit, Preis und Bearbeitungszeit von Lieferanten-Produktseiten
-// (memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com).
+// (memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com, ai-de.ugreen.com).
 // Quelle sind die strukturierten Produktdaten (schema.org JSON-LD), die die Shops auf jeder
 // Produktseite für Suchmaschinen ausliefert – kein Auslesen von sichtbarem Text.
 
@@ -9,6 +9,8 @@ export const SUPPLIERS = {
   "notebooksbilliger.de": { name: "notebooksbilliger", defaultHandling: [1, 2] },
   "reolink.com": { name: "Reolink", defaultHandling: [2, 4] },
   "eu.store.ui.com": { name: "Ubiquiti Store", defaultHandling: [1, 3] },
+  // Shopify-Shop ohne Produktdaten im HTML: Abfrage über die öffentliche Produkt-Schnittstelle (/products/<name>.js)
+  "ai-de.ugreen.com": { name: "UGREEN", defaultHandling: [1, 3], kind: "shopify" },
 };
 const UA = "IT-MARKET Verfuegbarkeitscheck (+https://it-market.at; support@it-market.at)";
 
@@ -93,10 +95,49 @@ export function parseProductPage(html, supplier = null, url = "") {
   return { ok: false, error: "Keine Produktdaten auf der Seite gefunden" };
 }
 
+/** Shopify-Produkt (Antwort von /products/<name>.js) auswerten. Variante aus ?variant=<id>, sonst die erste. */
+export function parseShopifyProduct(j, supplier = null, url = "") {
+  if (!j || !Array.isArray(j.variants) || !j.variants.length) return { ok: false, error: "Keine Produktdaten gefunden" };
+  let wanted = "";
+  try { wanted = new URL(url).searchParams.get("variant") || ""; } catch { /* ohne Link */ }
+  const v = (wanted && j.variants.find((x) => String(x.id) === wanted)) || j.variants[0];
+  const available = !!v.available;
+  const availability = available ? "InStock" : "OutOfStock";
+  const price = Number.isFinite(Number(v.price)) ? Number(v.price) / 100 : null; // Shopify liefert Cent
+  const [hMin, hMax] = available && supplier?.defaultHandling ? supplier.defaultHandling : [null, null];
+  return {
+    ok: true,
+    name: `${j.title || ""}${j.variants.length > 1 && v.title ? ` – ${v.title}` : ""}`,
+    sku: String(v.sku || ""),
+    availability,
+    label: LABELS[availability],
+    available,
+    orderable: available,
+    price,
+    priceNet: false,
+    handlingMin: hMin,
+    handlingMax: hMax,
+  };
+}
+
 /** Ruft eine Produktseite ab und wertet sie aus. */
 export async function fetchSupplier(url) {
   const supplier = supplierOf(url);
   if (!supplier) return { ok: false, error: "Kein unterstützter Lieferanten-Link" };
+  if (supplier.kind === "shopify") {
+    try {
+      const u = new URL(url);
+      const m = u.pathname.match(/\/products\/([^/?#]+)/);
+      if (!m) return { ok: false, error: "Link führt nicht zu einer Produktseite (/products/…)" };
+      const api = `${u.origin}/products/${m[1].replace(/\.js$/, "")}.js`;
+      const res = await fetch(api, { headers: { "User-Agent": UA, "Accept": "application/json" }, signal: AbortSignal.timeout(20000) });
+      if (res.status === 404 || res.status === 410) return { ok: false, gone: true, error: `Seite nicht gefunden (${res.status})` };
+      if (!res.ok) return { ok: false, error: `Abruf fehlgeschlagen (HTTP ${res.status})` };
+      return parseShopifyProduct(await res.json(), supplier, url);
+    } catch (e) {
+      return { ok: false, error: `Abruf fehlgeschlagen (${e?.name === "TimeoutError" ? "Zeitüberschreitung" : String(e?.message || e).slice(0, 120)})` };
+    }
+  }
   try {
     const res = await fetch(url, {
       headers: { "User-Agent": UA, "Accept": "text/html", "Accept-Language": "de-DE,de;q=0.9" },

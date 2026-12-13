@@ -2942,7 +2942,7 @@ export default function AdminPanel({
                       {/* Lieferanten-Link (memorypc.de) */}
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                          Lieferanten-Link <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">memorypc · notebooksbilliger · Reolink · Ubiquiti</span>
+                          Lieferanten-Link <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">memorypc · notebooksbilliger · Reolink · Ubiquiti · UGREEN</span>
                         </label>
                         <input
                           type="url"
@@ -2952,8 +2952,8 @@ export default function AdminPanel({
                           className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all font-mono text-xs"
                         />
                         <span className="text-[10px] text-slate-500 block mt-1">
-                          {formSupplierUrl.trim() && !/^https:\/\/((www\.)?(memorypc\.de|notebooksbilliger\.de|reolink\.com)|eu\.store\.ui\.com)\//.test(formSupplierUrl.trim())
-                            ? "⚠️ Geprüft werden nur Links zu memorypc.de, notebooksbilliger.de, reolink.com und eu.store.ui.com."
+                          {formSupplierUrl.trim() && !/^https:\/\/((www\.)?(memorypc\.de|notebooksbilliger\.de|reolink\.com)|eu\.store\.ui\.com|ai-de\.ugreen\.com)\//.test(formSupplierUrl.trim())
+                            ? "⚠️ Geprüft werden nur Links zu memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com und ai-de.ugreen.com."
                             : "Wenn gesetzt: Verfügbarkeit und Lieferzeit werden 2× täglich automatisch vom Lieferanten übernommen (überschreibt „Lagerstatus“ und „Lieferzeit“). Bei Änderungen von Verfügbarkeit oder Preis kommt eine E-Mail."}
                         </span>
                         {editingProduct && supplierStatus?.items?.[editingProduct.id] && (() => { const st = supplierStatus.items[editingProduct.id]; return (
