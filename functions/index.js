@@ -177,7 +177,7 @@ export const mailOnNewsletterConfirm = onDocumentUpdated({ ...OPTS, document: "n
 });
 
 // ---------------------------------------------------------------------------
-// Lieferanten-Check memorypc.de
+// Lieferanten-Check (memorypc.de, notebooksbilliger.de)
 // Produkte mit "Lieferanten-Link" (Feld supplierUrl) werden 2× täglich geprüft.
 // Ergebnis: shop_data/supplier_status (für den Admin), Verfügbarkeit + Lieferzeit
 // direkt am Produkt (löst über den Auto-Rebuild eine neue Website-Version aus)
@@ -188,7 +188,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { onDocumentWritten } from "firebase-functions/v2/firestore";
 import { getFirestore } from "firebase-admin/firestore";
 import { getApp } from "firebase-admin/app";
-import { fetchSupplier, isSupplierUrl, productPatch, describeChanges } from "./supplier.js";
+import { fetchSupplier, isSupplierUrl, supplierOf, productPatch, describeChanges } from "./supplier.js";
 
 // Aufschlag auf die Bearbeitungszeit des Lieferanten (Versand zu uns / zum Kunden), z. B. "2-3".
 const SUPPLIER_EXTRA_DAYS = defineString("SUPPLIER_EXTRA_DAYS", { default: "2-3" });
@@ -216,7 +216,7 @@ async function runSupplierCheck(reason) {
     const prev = prevItems[p.id];
     const lines = describeChanges(prev, r, euro);
     items[p.id] = {
-      name: String(p.name || "").slice(0, 200), url: p.supplierUrl, checkedAt: now,
+      name: String(p.name || "").slice(0, 200), url: p.supplierUrl, supplier: supplierOf(p.supplierUrl)?.name || "", checkedAt: now,
       ok: r.ok, error: r.ok ? null : r.error,
       availability: r.ok ? r.availability : prev?.availability ?? null,
       label: r.ok ? r.label : prev?.label ?? null,
@@ -226,7 +226,7 @@ async function runSupplierCheck(reason) {
       handlingMax: r.ok ? r.handlingMax : prev?.handlingMax ?? null,
       changedAt: lines.length ? now : prev?.changedAt ?? null,
     };
-    if (lines.length) changes.push({ name: p.name, lines, url: p.supplierUrl });
+    if (lines.length) changes.push({ name: p.name, lines, url: p.supplierUrl, supplier: supplierOf(p.supplierUrl)?.name || "Lieferant" });
     const patch = productPatch(r, exMin, extraMax);
     if (patch && Object.entries(patch).some(([k, v]) => p[k] !== v)) patches[p.id] = patch;
   }
@@ -245,13 +245,13 @@ async function runSupplierCheck(reason) {
   if (changes.length) {
     const mail = {
       badge: "Lieferant",
-      title: `memorypc.de: ${changes.length} ${changes.length === 1 ? "Änderung" : "Änderungen"}`,
+      title: `Lieferanten-Check: ${changes.length} ${changes.length === 1 ? "Änderung" : "Änderungen"}`,
       intro: "Beim automatischen Lieferanten-Check hat sich Folgendes geändert. Verfügbarkeit und Lieferzeit im Shop sind bereits angepasst – Preise änderst du bei Bedarf selbst im Admin.",
-      name: "memorypc.de",
-      rows: changes.map((c) => [c.name, c.lines.join("\n")]),
-      cta: [{ href: "https://it-market.at/?admin=1", label: "Im Admin öffnen", primary: true }, ...changes.slice(0, 2).map((c) => ({ href: c.url, label: "Bei memorypc ansehen" }))],
+      name: "Lieferanten-Check",
+      rows: changes.map((c) => [`${c.name}\n(${c.supplier})`, c.lines.join("\n")]),
+      cta: [{ href: "https://it-market.at/?admin=1", label: "Im Admin öffnen", primary: true }, ...changes.slice(0, 2).map((c) => ({ href: c.url, label: `Bei ${c.supplier} ansehen` }))],
       date: fmtDate(now),
-      subject: `[IT-MARKET] memorypc.de: ${changes.map((c) => c.name).slice(0, 2).join(", ")}${changes.length > 2 ? " …" : ""}`,
+      subject: `[IT-MARKET] Lieferant: ${changes.map((c) => c.name).slice(0, 2).join(", ")}${changes.length > 2 ? " …" : ""}`,
     };
     await transporter().sendMail({
       from: { name: "IT-MARKET Website", address: MAIL_FROM.value() },

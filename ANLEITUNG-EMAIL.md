@@ -80,16 +80,18 @@ node preview.js
 
 erzeugt `preview-angebot.html`, `preview-rueckruf.html` usw. zum Ansehen im Browser.
 
-## Lieferanten-Check memorypc.de
+## Lieferanten-Check (memorypc.de, notebooksbilliger.de)
 
 Produkte mit einem **Lieferanten-Link** (Feld im Admin unter „Artikelnummer“) werden
-täglich um 06:15 und 14:15 Uhr automatisch bei memorypc.de geprüft
+täglich um 06:15 und 14:15 Uhr automatisch beim Lieferanten geprüft
+(unterstützt: memorypc.de und notebooksbilliger.de)
 (Funktion `supplierCheckScheduled`). Zusätzlich gibt es im Admin über der
-Produktliste den Button **„memorypc jetzt prüfen“** (Funktion `supplierCheckOnRequest`).
+Produktliste den Button **„Lieferanten jetzt prüfen“** (Funktion `supplierCheckOnRequest`).
 
 Was passiert:
 - Verfügbarkeit und Lieferzeit des Produkts werden automatisch gesetzt
-  (Bearbeitungszeit bei memorypc + 2–3 Werktage Versand; änderbar über
+  (Bearbeitungszeit beim Lieferanten + 2–3 Werktage Versand; notebooksbilliger gibt
+  keine Bearbeitungszeit an – dort werden bei „Auf Lager“ 1–2 Tage angenommen; änderbar über
   `SUPPLIER_EXTRA_DAYS` in `functions/.env`, z. B. `SUPPLIER_EXTRA_DAYS=3-4`).
 - Ändert sich Verfügbarkeit oder Preis, kommt eine E-Mail an `MAIL_TO`.
 - Der Stand jeder Prüfung liegt in Firestore unter `shop_data/supplier_status`.

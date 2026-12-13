@@ -1,18 +1,30 @@
-// Lieferanten-Check: liest Verfügbarkeit, Preis und Bearbeitungszeit von memorypc.de-Produktseiten.
-// Quelle sind die strukturierten Produktdaten (schema.org JSON-LD), die memorypc.de auf jeder
+// Lieferanten-Check: liest Verfügbarkeit, Preis und Bearbeitungszeit von Lieferanten-Produktseiten
+// (memorypc.de, notebooksbilliger.de).
+// Quelle sind die strukturierten Produktdaten (schema.org JSON-LD), die die Shops auf jeder
 // Produktseite für Suchmaschinen ausliefert – kein Auslesen von sichtbarem Text.
 
-export const SUPPLIER_HOSTS = ["memorypc.de", "www.memorypc.de"];
+// Unterstützte Lieferanten. defaultHandling: Bearbeitungszeit in Werktagen, wenn die Seite keine angibt.
+export const SUPPLIERS = {
+  "memorypc.de": { name: "memorypc", defaultHandling: null },
+  "notebooksbilliger.de": { name: "notebooksbilliger", defaultHandling: [1, 2] },
+};
 const UA = "IT-MARKET Verfuegbarkeitscheck (+https://it-market.at; support@it-market.at)";
+
+/** Lieferant zu einem Link (oder null). */
+export function supplierOf(url) {
+  try {
+    const u = new URL(String(url || "").trim());
+    if (u.protocol !== "https:") return null;
+    const host = u.hostname.replace(/^www\./, "");
+    return SUPPLIERS[host] ? { key: host, ...SUPPLIERS[host] } : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Nur Links zu erlaubten Lieferanten (Schutz gegen beliebige Abrufe). */
 export function isSupplierUrl(url) {
-  try {
-    const u = new URL(String(url || "").trim());
-    return u.protocol === "https:" && SUPPLIER_HOSTS.includes(u.hostname);
-  } catch {
-    return false;
-  }
+  return !!supplierOf(url);
 }
 
 const AVAILABLE = ["InStock", "LimitedAvailability", "OnlineOnly", "InStoreOnly"];
@@ -24,11 +36,12 @@ const LABELS = {
 };
 
 /** Wertet das HTML einer Produktseite aus. */
-export function parseProductPage(html) {
+export function parseProductPage(html, supplier = null) {
   const blocks = [...String(html).matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   for (const b of blocks) {
     let data;
-    try { data = JSON.parse(b[1].trim()); } catch { continue; }
+    // Manche Shops liefern Zeilenumbrüche/Tabs ungeschützt in Texten aus – vor dem Einlesen entschärfen.
+    try { data = JSON.parse(b[1].replace(/[\u0000-\u001F]+/g, " ").trim()); } catch { continue; }
     const list = (Array.isArray(data) ? data : [data]).flatMap((d) => (d && d["@graph"]) ? d["@graph"] : [d]);
     const product = list.find((d) => d && (d["@type"] === "Product" || (Array.isArray(d["@type"]) && d["@type"].includes("Product"))));
     if (!product) continue;
@@ -36,17 +49,22 @@ export function parseProductPage(html) {
     const availability = String(offer.availability || "").split("/").pop() || "";
     const ht = offer?.shippingDetails?.deliveryTime?.handlingTime || {};
     const price = Number(offer.price ?? offer.lowPrice);
+    let hMin = Number.isFinite(Number(ht.minValue)) ? Number(ht.minValue) : null;
+    let hMax = Number.isFinite(Number(ht.maxValue)) ? Number(ht.maxValue) : null;
+    if (hMin == null && hMax == null && supplier?.defaultHandling && AVAILABLE.includes(availability)) [hMin, hMax] = supplier.defaultHandling;
+    // Sichtbarer Verfügbarkeitstext (z. B. notebooksbilliger: „Sofort ab Lager / Express“)
+    const vis = String(html).match(/js-availability-text[^>]*>\s*<span[^>]*>\s*([^<]{2,80}?)\s*<\/span>/i);
     return {
       ok: true,
       name: String(product.name || ""),
       sku: String(product.sku || product.mpn || ""),
       availability,
-      label: LABELS[availability] || availability || "unbekannt",
+      label: (vis && vis[1].replace(/\s+/g, " ").trim()) || LABELS[availability] || availability || "unbekannt",
       available: AVAILABLE.includes(availability),
       orderable: ORDERABLE.includes(availability),
       price: Number.isFinite(price) ? price : null,
-      handlingMin: Number.isFinite(Number(ht.minValue)) ? Number(ht.minValue) : null,
-      handlingMax: Number.isFinite(Number(ht.maxValue)) ? Number(ht.maxValue) : null,
+      handlingMin: hMin,
+      handlingMax: hMax,
     };
   }
   return { ok: false, error: "Keine Produktdaten auf der Seite gefunden" };
@@ -54,7 +72,8 @@ export function parseProductPage(html) {
 
 /** Ruft eine Produktseite ab und wertet sie aus. */
 export async function fetchSupplier(url) {
-  if (!isSupplierUrl(url)) return { ok: false, error: "Kein memorypc.de-Link" };
+  const supplier = supplierOf(url);
+  if (!supplier) return { ok: false, error: "Kein unterstützter Lieferanten-Link" };
   try {
     const res = await fetch(url, {
       headers: { "User-Agent": UA, "Accept": "text/html", "Accept-Language": "de-DE,de;q=0.9" },
@@ -63,7 +82,7 @@ export async function fetchSupplier(url) {
     });
     if (res.status === 404 || res.status === 410) return { ok: false, gone: true, error: `Seite nicht gefunden (${res.status})` };
     if (!res.ok) return { ok: false, error: `Abruf fehlgeschlagen (HTTP ${res.status})` };
-    return parseProductPage(await res.text());
+    return parseProductPage(await res.text(), supplier);
   } catch (e) {
     return { ok: false, error: `Abruf fehlgeschlagen (${e?.name === "TimeoutError" ? "Zeitüberschreitung" : String(e?.message || e).slice(0, 120)})` };
   }
