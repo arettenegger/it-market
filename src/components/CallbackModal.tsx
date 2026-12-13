@@ -105,7 +105,7 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
 
             {/* Simulated Countdown tracker */}
             <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 max-w-xs mx-auto mb-6">
-              <span className="text-[10px] text-slate-500 font-bold block">Durchschnittliche Wartezeit</span>
+              <span className="text-xs text-slate-500 font-bold block">Durchschnittliche Wartezeit</span>
               <span className="text-2xl font-semibold text-blue-600 mt-1 block">~ 12 Minuten</span>
             </div>
 
@@ -136,8 +136,8 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 mb-1">Ihr Name *</label>
-                <input
+                <label htmlFor="cb-f1" className="block text-xs font-semibold text-slate-500 mb-1">Ihr Name *</label>
+                <input id="cb-f1"
                   type="text"
                   required
                   autoComplete="name"
@@ -149,8 +149,8 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 mb-1">E-Mail-Adresse *</label>
-                <input
+                <label htmlFor="cb-f2" className="block text-xs font-semibold text-slate-500 mb-1">E-Mail-Adresse *</label>
+                <input id="cb-f2"
                   type="email"
                   required
                   autoComplete="email"
@@ -162,8 +162,8 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-500 mb-1">Telefonnummer *</label>
-                <input
+                <label htmlFor="cb-f3" className="block text-xs font-semibold text-slate-500 mb-1">Telefonnummer *</label>
+                <input id="cb-f3"
                   type="tel"
                   required
                   autoComplete="tel"
@@ -177,8 +177,8 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
               {/* Grid 2 Columns */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1">Bereich</label>
-                  <select
+                  <label htmlFor="cb-f4" className="block text-xs font-semibold text-slate-500 mb-1">Bereich</label>
+                  <select id="cb-f4"
                     value={formData.sector}
                     onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:border-blue-500 focus:bg-white outline-none transition-all"
@@ -188,8 +188,8 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1">Rückrufzeit</label>
-                  <select
+                  <label htmlFor="cb-f5" className="block text-xs font-semibold text-slate-500 mb-1">Rückrufzeit</label>
+                  <select id="cb-f5"
                     value={formData.time}
                     onChange={(e) => setFormData({ ...formData, time: e.target.value })}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:border-blue-500 focus:bg-white outline-none transition-all"
@@ -201,7 +201,7 @@ export default function CallbackModal({ isOpen, onClose, initialTopic }: Callbac
                 </div>
               </div>
 
-              <div className="bg-slate-50 border border-slate-100 p-3.5 rounded-2xl flex items-start gap-2.5 text-[10px] text-slate-500 leading-normal">
+              <div className="bg-slate-50 border border-slate-100 p-3.5 rounded-2xl flex items-start gap-2.5 text-xs text-slate-500 leading-normal">
                 <Sparkles className="w-4 h-4 text-blue-500 flex-shrink-0 animate-pulse" />
                 <span>Wir erstellen für Sie ein kostenloses Montage- und Positionierungskonzept basierend auf Ihren Angaben.</span>
               </div>

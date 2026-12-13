@@ -122,7 +122,7 @@ export default function HomeSections({
         ].map((t) => (
           <button key={t.h} onClick={t.act} className={`group relative overflow-hidden text-left rounded-[28px] p-7 sm:p-9 bg-gradient-to-br ${t.cls} border border-black/5 hover:-translate-y-0.5 transition-transform cursor-pointer`}>
             <span className="inline-block text-sm font-medium bg-white/80 border border-black/5 rounded-full px-3 py-1">{t.pill}</span>
-            <h3 className="font-display font-semibold text-2xl sm:text-[28px] text-[#111216] mt-4">{t.h}</h3>
+            <h2 className="font-display font-semibold text-2xl sm:text-[28px] text-[#111216] mt-4">{t.h}</h2>
             <p className="text-slate-600 text-[17px] mt-2 max-w-[42ch]">{t.p}</p>
             <span className="inline-flex items-center gap-1.5 mt-5 font-display font-medium text-[#ab0310]">{t.go} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
             <t.icon className="absolute -right-4 -bottom-6 w-40 h-40 text-[#111216]/[.06]" aria-hidden="true" strokeWidth={1.2} />
@@ -234,7 +234,7 @@ export default function HomeSections({
                       <span className="text-sm text-slate-500">{p.category}</span>
                       <a href={href} onClick={open} className="no-underline"><h3 className="font-display font-medium text-[17px] leading-snug text-[#111216] group-hover:text-[#ab0310] line-clamp-2">{p.name}</h3></a>
                       <div className="font-display font-semibold text-[22px] text-[#111216] mt-auto pt-2 whitespace-nowrap">
-                        {formatPrice(p.price)} €{p.oldPrice && p.oldPrice > p.price ? <s className="font-sans font-normal text-[15px] text-slate-400 ml-1.5">{formatPrice(p.oldPrice)} €</s> : null}
+                        {formatPrice(p.price)} €{p.oldPrice && p.oldPrice > p.price ? <s className="font-sans font-normal text-[15px] text-slate-500 ml-1.5">{formatPrice(p.oldPrice)} €</s> : null}
                       </div>
                       <small className="text-[13px] text-slate-500">inkl. MwSt., zzgl. Versand · {p.shippingStatus || "5–7 Werktage"}</small>
                       <div className="grid gap-2 mt-3">
@@ -318,7 +318,7 @@ export default function HomeSections({
                   </div>
                   <figcaption className="p-5">
                     <h3 className="font-display font-semibold text-lg text-[#111216] leading-snug">{v.title}</h3>
-                    {playing !== v.id && <p className="text-sm text-slate-500 mt-1.5">Mit Klick wird das Video von YouTube geladen. <a href="/datenschutz" className="underline hover:text-[#ab0310]">Datenschutz</a></p>}
+                    {playing !== v.id && <p className="text-sm text-slate-500 mt-1.5">Mit Klick wird das Video von YouTube geladen. <a href="/datenschutz" className="inline-block py-1.5 underline hover:text-[#ab0310]">Datenschutz</a></p>}
                   </figcaption>
                 </figure>
               ))}

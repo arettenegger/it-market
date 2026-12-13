@@ -34,7 +34,7 @@ import { DEFAULT_CONFIGURATOR_DATA, REVIEWS, CATEGORIES } from "./data";
 import { initAnalytics, trackPageView } from "./lib/analytics";
 import { descriptionToPlain } from "./components/ProductDescription";
 import { recordPageView } from "./lib/pageStats";
-import { ShoppingBag, ChevronRight, Shield, Check, Settings, CheckCircle2, ShieldCheck, Mail } from "lucide-react";
+import { ShoppingBag, ChevronRight, Shield, Check, CheckCircle2, ShieldCheck, Mail } from "lucide-react";
 
 enum OperationType {
   CREATE = 'create',
@@ -830,6 +830,8 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-blue-600/10 selection:text-blue-600 flex flex-col justify-between">
       
+      <a href="#inhalt" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#111216] focus:text-white focus:px-4 focus:py-3 focus:rounded-xl focus:font-semibold">Zum Inhalt springen</a>
+
       {/* Sticky Header with integrated Search, Cart and Callback triggers */}
       <Header
         cart={cart}
@@ -849,7 +851,7 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
       />
 
       {/* Main Page Content */}
-      <main className="flex-grow">
+      <main id="inhalt" tabIndex={-1} className="flex-grow focus:outline-none">
         <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-slate-400 text-sm">Lädt…</div>}>
         {currentPage === "category" ? (
           <CategoryPage
@@ -1018,7 +1020,7 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
               </span>
             </div>
             <div className="flex flex-col text-left">
-              <span className="text-[10px] text-slate-400 font-bold uppercase leading-none">Mein Warenkorb</span>
+              <span className="text-xs text-slate-400 font-bold uppercase leading-none">Mein Warenkorb</span>
               <span className="text-sm font-extrabold font-mono mt-1 text-blue-400">{formatPrice(cartTotalPrice)} €</span>
             </div>
           </div>
@@ -1033,15 +1035,6 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
         </div>
       )}
 
-      {/* Floating Admin Button for Hostinger / Static Deployments */}
-      <button
-        onClick={() => setIsAdminOpen(true)}
-        className="fixed bottom-6 left-6 z-30 bg-slate-900 text-white hover:bg-slate-800 p-3.5 rounded-full shadow-2xl border border-slate-700 flex items-center justify-center group cursor-pointer transition-all hover:scale-105 active:scale-95"
-        title="Admin-Bereich öffnen (Ctrl+Shift+A)"
-        aria-label="Admin Panel öffnen"
-      >
-        <Settings className="w-5 h-5 text-orange-400 group-hover:rotate-45 transition-transform" />
-      </button>
 
       {/* Double Opt-In Confirmation Modal */}
       {doiConfirmedInfo && (

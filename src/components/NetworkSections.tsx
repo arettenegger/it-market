@@ -224,19 +224,19 @@ export default function NetworkSections({ onOpenCallback }: NetworkSectionsProps
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-800">
             <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80">
               <span className="block text-xl font-extrabold text-cyan-400 font-mono">10G - 100G</span>
-              <span className="text-[11px] text-slate-400 font-medium">Glasfaser & Kupfer Backbones</span>
+              <span className="text-xs text-slate-400 font-medium">Glasfaser & Kupfer Backbones</span>
             </div>
             <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80">
               <span className="block text-xl font-extrabold text-blue-400 font-mono">99.99%</span>
-              <span className="text-[11px] text-slate-400 font-medium">Uptime mit Redundanz</span>
+              <span className="text-xs text-slate-400 font-medium">Uptime mit Redundanz</span>
             </div>
             <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80">
               <span className="block text-xl font-extrabold text-emerald-400 font-mono">Zero-Trust</span>
-              <span className="text-[11px] text-slate-400 font-medium">DSGVO & DPI Sicherheit</span>
+              <span className="text-xs text-slate-400 font-medium">DSGVO & DPI Sicherheit</span>
             </div>
             <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80">
               <span className="block text-xl font-extrabold text-amber-400 font-mono">Wi-Fi 7</span>
-              <span className="text-[11px] text-slate-400 font-medium">High-Density Access Points</span>
+              <span className="text-xs text-slate-400 font-medium">High-Density Access Points</span>
             </div>
           </div>
         </div>
@@ -269,7 +269,7 @@ export default function NetworkSections({ onOpenCallback }: NetworkSectionsProps
                     <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${srv.color} flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform`}>
                       <IconComponent className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                       Profi-Standard
                     </span>
                   </div>
@@ -392,7 +392,7 @@ export default function NetworkSections({ onOpenCallback }: NetworkSectionsProps
               <span className="text-xs font-extrabold text-cyan-400 uppercase tracking-wider">
                 Empfohlenes Netzwerkequipment
               </span>
-              <span className="text-[10px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded font-extrabold">
+              <span className="text-xs bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded font-extrabold">
                 Ca. {currentRec.estimatedSetupTime} Installation
               </span>
             </div>
@@ -403,22 +403,22 @@ export default function NetworkSections({ onOpenCallback }: NetworkSectionsProps
 
             <div className="space-y-3 text-xs">
               <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                <span className="text-slate-400 font-medium block text-[10px] uppercase">Switch-Hardware:</span>
+                <span className="text-slate-400 font-medium block text-xs uppercase">Switch-Hardware:</span>
                 <span className="text-white font-bold">{currentRec.switchRec}</span>
               </div>
 
               <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                <span className="text-slate-400 font-medium block text-[10px] uppercase">WLAN & Access Points:</span>
+                <span className="text-slate-400 font-medium block text-xs uppercase">WLAN & Access Points:</span>
                 <span className="text-white font-bold">{currentRec.apRec}</span>
               </div>
 
               <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                <span className="text-slate-400 font-medium block text-[10px] uppercase">Firewall & Security:</span>
+                <span className="text-slate-400 font-medium block text-xs uppercase">Firewall & Security:</span>
                 <span className="text-white font-bold">{currentRec.firewallRec}</span>
               </div>
 
               <div className="p-3 bg-slate-900 rounded-xl border border-slate-800">
-                <span className="text-slate-400 font-medium block text-[10px] uppercase">Verkabelungsstandard:</span>
+                <span className="text-slate-400 font-medium block text-xs uppercase">Verkabelungsstandard:</span>
                 <span className="text-white font-bold">{currentRec.cablingRec}</span>
               </div>
             </div>

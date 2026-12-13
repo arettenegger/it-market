@@ -349,7 +349,7 @@ export function ContentBlock({ b, serviceOptions }: { b: Block; serviceOptions?:
             )}
 
             {b.kind === "table" && (
-              <div className="mt-10 overflow-x-auto rounded-[20px] border border-black/[.08] bg-white">
+              <div tabIndex={0} role="region" aria-label={b.title ? `Tabelle: ${b.title}` : "Vergleichstabelle"} className="mt-10 overflow-x-auto rounded-[20px] border border-black/[.08] bg-white focus-visible:outline-2 focus-visible:outline-[#ab0310]">
                 <table className="w-full min-w-[640px] text-left text-[15px]">
                   <thead>
                     <tr className="bg-slate-50">
@@ -440,7 +440,7 @@ export function TrustStrip({ items }: { items?: [React.ElementType, string, stri
         <div key={t} className="flex gap-4 items-start">
           <span className="grid place-items-center w-11 h-11 rounded-xl bg-[#ab0310]/[.08] text-[#ab0310] shrink-0"><Icon className="w-5 h-5" /></span>
           <div>
-            <h3 className="font-display font-medium text-[17px] text-[#111216]">{t}</h3>
+            <h2 className="font-display font-medium text-[17px] text-[#111216]">{t}</h2>
             <p className="text-slate-600 mt-1">{d}</p>
           </div>
         </div>

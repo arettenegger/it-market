@@ -203,7 +203,7 @@ export default function CartDrawer({
                   </div>
                   <div className="text-left">
                     <span className="text-xs font-bold text-slate-900 block leading-none">Anfrage eingegangen</span>
-                    <span className="text-[10px] text-slate-500 mt-1 block">SSL-verschlüsselt übertragen</span>
+                    <span className="text-xs text-slate-500 mt-1 block">SSL-verschlüsselt übertragen</span>
                   </div>
                 </div>
 
@@ -221,7 +221,7 @@ export default function CartDrawer({
                     <span className={`text-xs font-bold block leading-none ${checkoutProgress >= 2 ? "text-slate-900" : "text-slate-500"}`}>
                       Preiskalkulation & Rabatte
                     </span>
-                    <span className="text-[10px] text-slate-500 mt-1 block">
+                    <span className="text-xs text-slate-500 mt-1 block">
                       {promoApplied ? "Gutschein Nex10 berücksichtigt" : "Mengenrabatte werden berechnet"}
                     </span>
                   </div>
@@ -238,7 +238,7 @@ export default function CartDrawer({
                     <span className={`text-xs font-bold block leading-none ${checkoutProgress >= 3 ? "text-slate-900" : "text-slate-500"}`}>
                       Angebot per E-Mail
                     </span>
-                    <span className="text-[10px] text-slate-500 mt-1 block">
+                    <span className="text-xs text-slate-500 mt-1 block">
                       Gesendet an {formData.email || "Ihre Adresse"}
                     </span>
                   </div>
@@ -297,8 +297,8 @@ export default function CartDrawer({
 
               {/* Name */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 mb-1.5">Vollständiger Name *</label>
-                <input
+                <label htmlFor="cart-f1" className="block text-xs font-bold text-slate-500 mb-1.5">Vollständiger Name *</label>
+                <input id="cart-f1"
                   type="text"
                   name="name"
                   required
@@ -311,10 +311,10 @@ export default function CartDrawer({
 
               {/* Email */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 mb-1.5">E-Mail Adresse *</label>
+                <label htmlFor="cart-f2" className="block text-xs font-bold text-slate-500 mb-1.5">E-Mail Adresse *</label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-500" />
-                  <input
+                  <input id="cart-f2"
                     type="email"
                     name="email"
                     required
@@ -328,10 +328,10 @@ export default function CartDrawer({
 
               {/* Phone */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 mb-1.5">Telefonnummer (optional)</label>
+                <label htmlFor="cart-f3" className="block text-xs font-bold text-slate-500 mb-1.5">Telefonnummer (optional)</label>
                 <div className="relative">
                   <Phone className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-500" />
-                  <input
+                  <input id="cart-f3"
                     type="tel"
                     name="phone"
                     value={formData.phone}
@@ -344,8 +344,8 @@ export default function CartDrawer({
 
               {/* Notes */}
               <div>
-                <label className="block text-xs font-bold text-slate-500 mb-1.5">Anmerkungen & Sonderwünsche (optional)</label>
-                <textarea
+                <label htmlFor="cart-f4" className="block text-xs font-bold text-slate-500 mb-1.5">Anmerkungen & Sonderwünsche (optional)</label>
+                <textarea id="cart-f4"
                   name="notes"
                   rows={3}
                   value={formData.notes}
@@ -441,10 +441,10 @@ export default function CartDrawer({
                         </div>
 
                         <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                          <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-medium">
+                          <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-medium">
                             Farbe: {item.selectedColor}
                           </span>
-                          <span className="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded font-medium">
+                          <span className="text-xs text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded font-medium">
                             {item.product.shippingStatus || "5-7 Werktage"}
                           </span>
                         </div>
@@ -525,7 +525,7 @@ export default function CartDrawer({
                     </span>
                   </div>
                   {shippingCost > 0 && (
-                    <p className="text-[10px] text-slate-500">Fügen Sie noch Artikel ab 150€ hinzu für kostenlose Lieferung im Angebot.</p>
+                    <p className="text-xs text-slate-500">Fügen Sie noch Artikel ab 150€ hinzu für kostenlose Lieferung im Angebot.</p>
                   )}
                   <div className="flex justify-between border-t border-slate-200 pt-3 text-sm font-semibold text-slate-900">
                     <span>Kalkulierter Wert:</span>
@@ -534,7 +534,7 @@ export default function CartDrawer({
                 </div>
 
                 {/* Trusted badges */}
-                <div className="flex justify-between items-center bg-white p-3 rounded-xl border border-slate-100 text-[10px] text-slate-500 font-semibold">
+                <div className="flex justify-between items-center bg-white p-3 rounded-xl border border-slate-100 text-xs text-slate-500 font-semibold">
                   <div className="flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 text-blue-500" />
                     <span>Angebot in 24 Std.</span>

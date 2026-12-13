@@ -35,8 +35,8 @@ export default function Logo({
 
   const subtitleSizes = {
     sm: "text-[8px]",
-    md: "text-[9px] sm:text-[10px]",
-    lg: "text-[10px] sm:text-[11px]"
+    md: "text-[9px] sm:text-xs",
+    lg: "text-xs sm:text-xs"
   };
 
   return (

@@ -30,7 +30,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
         {/* Back Button */}
         <button
           onClick={onBackToHome}
-          className="px-4 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-[#ab0310] rounded-xl border border-black/[.08] transition-all flex items-center gap-2 text-xs font-bold cursor-pointer"
+          className="px-4 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-[#ab0310] rounded-xl border border-black/[.08] transition-all flex items-center gap-2 text-sm font-bold cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 text-[#C8102E]" />
           <span>Zurück zur Startseite</span>
@@ -76,9 +76,9 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
             <div className="w-10 h-10 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#C8102E]">
               <User className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-[#111216]">Inhaberin</h3>
+            <h2 className="text-sm font-bold text-[#111216]">Inhaberin</h2>
             <p className="text-lg font-semibold text-[#111216]">Doris Rettenegger</p>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-sm text-slate-500 leading-relaxed">
               Leitung & Kundenservice mit Fokus auf kundennahe Beratung und vertrauensvolle Projektabwicklung.
             </p>
           </div>
@@ -87,9 +87,9 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
             <div className="w-10 h-10 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5]">
               <MapPin className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-[#111216]">Standort</h3>
+            <h2 className="text-sm font-bold text-[#111216]">Standort</h2>
             <p className="text-lg font-semibold text-[#111216]">4462 Reichraming</p>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-sm text-slate-500 leading-relaxed">
               Sulzbachstraße 2, Österreich. Regional verwurzelt, österreichweit für Sie im Einsatz.
             </p>
           </div>
@@ -98,10 +98,10 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
             <div className="w-10 h-10 rounded-xl bg-[#f0edff] border border-transparent flex items-center justify-center text-[#5b3df5]">
               <PhoneCall className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-[#111216]">Direkter Kontakt</h3>
+            <h2 className="text-sm font-bold text-[#111216]">Direkter Kontakt</h2>
             <p className="text-sm font-bold text-slate-800">+43 (0) 7255 - 211 00</p>
-            <p className="text-xs text-slate-500">support@it-market.at</p>
-            <p className="text-xs text-slate-500">www.it-market.at</p>
+            <p className="text-sm text-slate-500">support@it-market.at</p>
+            <p className="text-sm text-slate-500">www.it-market.at</p>
           </div>
         </div>
 
@@ -111,7 +111,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
             <h2 className="text-2xl sm:text-3xl font-semibold text-[#111216] font-display">
               Unsere Kernkompetenzen
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500">
+            <p className="text-sm sm:text-sm text-slate-500">
               Alles aus einer Hand — von der Planung über die Hard- und Softwareauswahl bis zur Betriebsbereitschaft.
             </p>
           </div>
@@ -124,7 +124,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
                 <Camera className="w-6 h-6" />
               </div>
               <h3 className="text-base font-semibold text-[#111216]">IP-Kameras & Videoüberwachung</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-500 leading-relaxed">
                 Moderne 4K UltraHD Netzwerkkameras mit farbiger Nachtsicht (ColorVu/DarkFighter), KI-Personen- und Fahrzeugerkennung.
               </p>
             </div>
@@ -135,7 +135,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
                 <Wifi className="w-6 h-6" />
               </div>
               <h3 className="text-base font-semibold text-[#111216]">Netzwerk- & Hotspotlösungen</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-500 leading-relaxed">
                 Sichere WLAN-Gästenetze, professionelle Switches, Router und strukturiertes Gebäudenetzwerk für Betriebe & Gastronomie.
               </p>
             </div>
@@ -146,7 +146,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
                 <HardDrive className="w-6 h-6" />
               </div>
               <h3 className="text-base font-semibold text-[#111216]">NAS & Videoaufzeichnung</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-500 leading-relaxed">
                 Zuverlässige NVR-Rekorder & NAS-Speichersysteme für langzeitige Videosequenzen, Redundanz und dezentrale Datensicherung.
               </p>
             </div>
@@ -157,7 +157,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
                 <Cpu className="w-6 h-6" />
               </div>
               <h3 className="text-base font-semibold text-[#111216]">PC-Hardware & IT Service</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-500 leading-relaxed">
                 Individuelle PC-Systemkonfiguration, EDV-Betreuung, System-Aufrüstung und schnelle Hilfe bei technischen Fragen.
               </p>
             </div>
@@ -176,7 +176,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
               <CheckCircle2 className="w-5 h-5 text-[#C8102E] shrink-0 mt-0.5" />
               <div>
                 <strong className="text-[#111216] block font-bold mb-0.5">Volle Herstellergarantie</strong>
-                <p className="text-slate-500 text-[11px] leading-relaxed">
+                <p className="text-slate-500 text-sm leading-relaxed">
                   Wir verbauen ausschließlich zertifizierte Markenhardware mit voller Herstellergarantie.
                 </p>
               </div>
@@ -186,7 +186,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
               <CheckCircle2 className="w-5 h-5 text-[#5b3df5] shrink-0 mt-0.5" />
               <div>
                 <strong className="text-[#111216] block font-bold mb-0.5">DSGVO-konforme Lösungen</strong>
-                <p className="text-slate-500 text-[11px] leading-relaxed">
+                <p className="text-slate-500 text-sm leading-relaxed">
                   Wir achten bei Kamera- und Netzwerkinstallationen konsequent auf Datenschutzgesetze und Privatsphäre-Einstellungen.
                 </p>
               </div>
@@ -196,7 +196,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
               <CheckCircle2 className="w-5 h-5 text-[#5b3df5] shrink-0 mt-0.5" />
               <div>
                 <strong className="text-[#111216] block font-bold mb-0.5">Unverbindliche Erstberatung</strong>
-                <p className="text-slate-500 text-[11px] leading-relaxed">
+                <p className="text-slate-500 text-sm leading-relaxed">
                   Wir analysieren Ihr Objekt oder Netzwerk kostenlos und erstellen maßgeschneiderte Lösungsvorschläge.
                 </p>
               </div>
@@ -206,7 +206,7 @@ export default function AboutUsModal({ onBackToHome, onOpenCallback }: AboutUsPr
               <CheckCircle2 className="w-5 h-5 text-[#5b3df5] shrink-0 mt-0.5" />
               <div>
                 <strong className="text-[#111216] block font-bold mb-0.5">Inhaberin-geführter Betrieb</strong>
-                <p className="text-slate-500 text-[11px] leading-relaxed">
+                <p className="text-slate-500 text-sm leading-relaxed">
                   Direkte Ansprechpartner ohne verwickelte Hotline-Schleifen — schneller, persönlicher Service.
                 </p>
               </div>

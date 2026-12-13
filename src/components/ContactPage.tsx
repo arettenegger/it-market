@@ -74,12 +74,12 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
         <div className="flex items-center justify-between">
           <button 
             onClick={onBackToHome}
-            className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#ab0310] bg-slate-50 hover:bg-slate-100 border border-black/[.08] rounded-xl px-4 py-2.5 transition-all cursor-pointer group"
+            className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-[#ab0310] bg-slate-50 hover:bg-slate-100 border border-black/[.08] rounded-xl px-4 py-2.5 transition-all cursor-pointer group"
           >
             <ArrowLeft className="w-4 h-4 text-blue-500 group-hover:-translate-x-1 transition-transform" />
             <span>Zurück zur Startseite</span>
           </button>
-          <span className="text-xs text-slate-500">Kontakt & Beratung</span>
+          <span className="text-sm text-slate-500">Kontakt & Beratung</span>
         </div>
 
         {/* Hero Section */}
@@ -106,8 +106,8 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
                 <Mail className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#111216] font-display">E-Mail Support</h3>
-                <p className="text-xs text-slate-500 mt-1">Schreiben Sie uns jederzeit – wir antworten in der Regel innerhalb von 24 Stunden.</p>
+                <h2 className="text-base font-bold text-[#111216] font-display">E-Mail Support</h2>
+                <p className="text-sm text-slate-500 mt-1">Schreiben Sie uns jederzeit – wir antworten in der Regel innerhalb von 24 Stunden.</p>
               </div>
               <div className="pt-2">
                 <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-black/[.08] text-xs text-slate-800">
@@ -139,15 +139,15 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
                 <PhoneCall className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#111216] font-display">Rückruf-Service</h3>
-                <p className="text-xs text-slate-500 mt-1">Wünschen Sie eine telefonische Beratung? Wir rufen Sie gerne zum Wunschtermin zurück.</p>
+                <h2 className="text-base font-bold text-[#111216] font-display">Rückruf-Service</h2>
+                <p className="text-sm text-slate-500 mt-1">Wünschen Sie eine telefonische Beratung? Wir rufen Sie gerne zum Wunschtermin zurück.</p>
               </div>
               <div className="bg-white p-3 rounded-xl border border-black/[.08] space-y-1 text-xs text-slate-700">
                 <div className="flex items-center gap-2 text-slate-500">
                   <Clock className="w-3.5 h-3.5 text-[#5b3df5]" />
                   <span>Mo – Fr: 08:00 – 18:00 Uhr</span>
                 </div>
-                <p className="text-[11px] text-slate-500">Kostenlos & unverbindlich</p>
+                <p className="text-sm text-slate-500">Kostenlos & unverbindlich</p>
               </div>
             </div>
             <button 
@@ -166,8 +166,8 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
                 <MapPin className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-[#111216] font-display">Firmensitz & Zentrale</h3>
-                <p className="text-xs text-slate-500 mt-1">IT-Service Rettenegger Doris</p>
+                <h2 className="text-base font-bold text-[#111216] font-display">Firmensitz & Zentrale</h2>
+                <p className="text-sm text-slate-500 mt-1">IT-Service Rettenegger Doris</p>
               </div>
               <div className="bg-white p-3 rounded-xl border border-black/[.08] space-y-1 text-xs text-slate-700">
                 <p className="font-semibold text-[#111216]">Sulzbachstraße 2</p>
@@ -176,7 +176,7 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
             </div>
             <div className="mt-6 flex items-center gap-2 text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-black/[.08]">
               <ShieldCheck className="w-4 h-4 text-[#5b3df5] shrink-0" />
-              <span className="text-[11px]">Beratung & Verkauf für B2B & Privatkunden</span>
+              <span className="text-sm">Beratung & Verkauf für B2B & Privatkunden</span>
             </div>
           </div>
 
@@ -189,7 +189,7 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
           <div className="max-w-2xl mx-auto space-y-8 relative">
             <div className="text-center space-y-2">
               <h2 className="text-2xl font-bold text-[#111216] font-display">Nachricht senden</h2>
-              <p className="text-xs text-slate-500">Füllen Sie das Formular aus – wir melden uns umgehend bei Ihnen.</p>
+              <p className="text-sm text-slate-500">Füllen Sie das Formular aus – wir melden uns umgehend bei Ihnen.</p>
             </div>
 
             {submitted ? (
@@ -198,7 +198,7 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-bold text-[#111216] font-display">Vielen Dank für Ihre Anfrage!</h3>
-                <p className="text-xs text-slate-700 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
                   Ihre Nachricht wurde erfolgreich übermittelt. Wir bearbeiten Ihr Anliegen umgehend und melden uns per E-Mail oder Telefon bei Ihnen.
                 </p>
                 <button
@@ -219,48 +219,48 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 block">Ihr Name *</label>
-                    <input 
+                    <label htmlFor="cp-f1" className="text-sm font-bold text-slate-700 block">Ihr Name *</label>
+                    <input id="cp-f1" 
                       type="text" 
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Max Mustermann"
-                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-xs text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 block">E-Mail-Adresse *</label>
-                    <input 
+                    <label htmlFor="cp-f2" className="text-sm font-bold text-slate-700 block">E-Mail-Adresse *</label>
+                    <input id="cp-f2" 
                       type="email" 
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="max@beispiel.at"
-                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-xs text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 block">Telefonnummer (optional)</label>
-                    <input 
+                    <label htmlFor="cp-f3" className="text-sm font-bold text-slate-700 block">Telefonnummer (optional)</label>
+                    <input id="cp-f3" 
                       type="tel" 
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+43 664 1234567"
-                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-xs text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700 block">Thema / Betreff</label>
-                    <select
+                    <label htmlFor="cp-f4" className="text-sm font-bold text-slate-700 block">Thema / Betreff</label>
+                    <select id="cp-f4"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-xs text-[#111216] outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] outline-none focus:border-blue-500 transition-colors"
                     >
                       <option value="Allgemeine Anfrage">Allgemeine Anfrage</option>
                       <option value="Produktberatung & Planung">Produktberatung & Planung</option>
@@ -272,14 +272,14 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700 block">Ihre Nachricht *</label>
-                  <textarea 
+                  <label htmlFor="cp-f5" className="text-sm font-bold text-slate-700 block">Ihre Nachricht *</label>
+                  <textarea id="cp-f5" 
                     rows={5}
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Beschreiben Sie kurz Ihr Anliegen oder geplantes Projekt..."
-                    className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-xs text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors resize-none"
+                    className="w-full bg-white border border-black/[.08] rounded-xl px-4 py-3 text-base sm:text-sm text-[#111216] placeholder-slate-400 outline-none focus:border-blue-500 transition-colors resize-none"
                   />
                 </div>
 
@@ -298,7 +298,7 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
                       </>
                     )}
                   </button>
-                  <p className="text-[10px] text-slate-500 text-center mt-3">
+                  <p className="text-sm text-slate-500 text-center mt-3">
                     Ihre Daten werden vertraulich gemäß unserer Datenschutzerklärung behandelt.
                   </p>
                 </div>

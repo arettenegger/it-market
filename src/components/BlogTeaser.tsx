@@ -67,7 +67,7 @@ export default function BlogTeaser({ blogPosts, onOpenBlogPage, onOpenArticle }:
                   loading="lazy" decoding="async" referrerPolicy="no-referrer"
                 />
                 <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-white text-xs font-bold uppercase tracking-wider">
                     {post.category}
                   </span>
                 </div>
