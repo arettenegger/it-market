@@ -80,11 +80,12 @@ node preview.js
 
 erzeugt `preview-angebot.html`, `preview-rueckruf.html` usw. zum Ansehen im Browser.
 
-## Lieferanten-Check (memorypc, notebooksbilliger, Reolink, Ubiquiti Store, UGREEN)
+## Lieferanten-Check (memorypc, notebooksbilliger, Reolink, Ubiquiti Store, UGREEN, QNAP)
 
 Produkte mit einem **Lieferanten-Link** (Feld im Admin unter „Artikelnummer“) werden
 täglich um 06:15 und 14:15 Uhr automatisch beim Lieferanten geprüft
-(unterstützt: memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com, ai-de.ugreen.com)
+(unterstützt: memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com, ai-de.ugreen.com,
+eustore.qnap.com)
 (Funktion `supplierCheckScheduled`). Zusätzlich gibt es im Admin über der
 Produktliste den Button **„Lieferanten jetzt prüfen“** (Funktion `supplierCheckOnRequest`).
 
@@ -94,7 +95,8 @@ Was passiert:
   keine Bearbeitungszeit an – dort werden bei „Auf Lager“ 1–2 Tage angenommen,
   bei Reolink 2–4 und beim Ubiquiti Store 1–3 Tage. Ubiquiti-Preise sind netto;
   beim Ubiquiti Store wird die Variante aus `?variant=` im Link geprüft, sonst die EU-Version;
-  bei UGREEN (Shopify) die Variante aus `?variant=<Nummer>`, sonst die erste, 1–3 Tage angenommen; änderbar über
+  bei UGREEN (Shopify) die Variante aus `?variant=<Nummer>`, sonst die erste, 1–3 Tage angenommen;
+  beim QNAP eStore sind die Preise netto, 1–3 Tage angenommen; änderbar über
   `SUPPLIER_EXTRA_DAYS` in `functions/.env`, z. B. `SUPPLIER_EXTRA_DAYS=3-4`).
 - Ändert sich Verfügbarkeit oder Preis, kommt eine E-Mail an `MAIL_TO`.
 - Der Stand jeder Prüfung liegt in Firestore unter `shop_data/supplier_status`.

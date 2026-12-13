@@ -1,5 +1,5 @@
 // Lieferanten-Check: liest Verfügbarkeit, Preis und Bearbeitungszeit von Lieferanten-Produktseiten
-// (memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com, ai-de.ugreen.com).
+// (memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com, ai-de.ugreen.com, eustore.qnap.com).
 // Quelle sind die strukturierten Produktdaten (schema.org JSON-LD), die die Shops auf jeder
 // Produktseite für Suchmaschinen ausliefert – kein Auslesen von sichtbarem Text.
 
@@ -11,6 +11,8 @@ export const SUPPLIERS = {
   "eu.store.ui.com": { name: "Ubiquiti Store", defaultHandling: [1, 3] },
   // Shopify-Shop ohne Produktdaten im HTML: Abfrage über die öffentliche Produkt-Schnittstelle (/products/<name>.js)
   "ai-de.ugreen.com": { name: "UGREEN", defaultHandling: [1, 3], kind: "shopify" },
+  // QNAP EU-Shop (Magento): der Preis in den Produktdaten ist netto, die Seite zeigt brutto je nach Land
+  "eustore.qnap.com": { name: "QNAP eStore", defaultHandling: [1, 3], priceNet: true },
 };
 const UA = "IT-MARKET Verfuegbarkeitscheck (+https://it-market.at; support@it-market.at)";
 
@@ -87,7 +89,7 @@ export function parseProductPage(html, supplier = null, url = "") {
       available: AVAILABLE.includes(availability),
       orderable: ORDERABLE.includes(availability),
       price,
-      priceNet: net,
+      priceNet: net || !!supplier?.priceNet,
       handlingMin: hMin,
       handlingMax: hMax,
     };
