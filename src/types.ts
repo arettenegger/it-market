@@ -37,6 +37,10 @@ export interface Product {
   updatedAt?: string;
   /** Wann Preis/UVP zuletzt geändert oder bestätigt wurden (ISO). Nur im Admin sichtbar. */
   priceUpdatedAt?: string;
+  /** Lieferanten-Link (memorypc.de). Wenn gesetzt, setzt der Lieferanten-Check Verfügbarkeit und Lieferzeit automatisch. */
+  supplierUrl?: string;
+  /** Vom Lieferanten-Check gesetzt: beim Lieferanten sofort lieferbar (auf Lager). */
+  supplierAvailable?: boolean;
 }
 
 // SEO-Daten für Unterseiten (Startseite, Kategorien, Blog, Kontakt …)

@@ -195,6 +195,7 @@ async function fetchMainConfig() {
         seoTitle: fval(f.seoTitle) || "",
         category: fval(f.category) || "",
         inStock: fval(f.inStock) !== false,
+        supplierAvailable: fval(f.supplierAvailable) === true,
         updatedAt: fval(f.updatedAt) || "",
         // Fuer die Markdown-Fassungen (KI-Agenten)
         brand: fval(f.brand) || "",
@@ -237,7 +238,9 @@ async function fetchMainConfig() {
         .filter((p) => p && p.name)
         // Große Base64-Bilder (data:) nicht in den Seed packen – sie würden jede Seite
         // massiv aufblähen. http-URLs bleiben; data:-Bilder lädt der Client aus Firestore nach.
-        .map((p) => (typeof p.image === "string" && p.image.startsWith("data:") ? { ...p, image: "" } : p)),
+        .map((p) => (typeof p.image === "string" && p.image.startsWith("data:") ? { ...p, image: "" } : p))
+        // Interne Felder nicht in den Seitenquelltext schreiben (Artikelnummer, Lieferanten-Link, Preis-Datum).
+        .map(({ articleNumber, supplierUrl, priceUpdatedAt, ...p }) => p),
       categories: (doc?.fields?.categories?.arrayValue?.values || []).map(fvalDeep).filter(Boolean),
       pageSeo,
       heroImages: fvalDeep(doc?.fields?.heroImages) || {},
@@ -270,7 +273,7 @@ function productLdJson(p, canonical) {
       "@type": "Offer", url: canonical, priceCurrency: "EUR",
       price: Number(p.price || 0).toFixed(2),
       itemCondition: "https://schema.org/NewCondition",
-      availability: p.inStock ? "https://schema.org/BackOrder" : "https://schema.org/OutOfStock",
+      availability: p.inStock && p.supplierAvailable ? "https://schema.org/InStock" : p.inStock ? "https://schema.org/BackOrder" : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: "IT-MARKET" },
     },
   };

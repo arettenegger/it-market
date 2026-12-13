@@ -157,7 +157,7 @@ export default function ProductPage({
       priceCurrency: "EUR",
       price: Number(product.price || 0).toFixed(2),
       itemCondition: "https://schema.org/NewCondition",
-      availability: product.inStock ? "https://schema.org/BackOrder" : "https://schema.org/OutOfStock",
+      availability: product.inStock && product.supplierAvailable ? "https://schema.org/InStock" : product.inStock ? "https://schema.org/BackOrder" : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: "IT-MARKET" },
     },
   };
@@ -262,8 +262,10 @@ export default function ProductPage({
               </div>
               <p className="text-sm text-slate-500 mt-1">inkl. 20 % MwSt., zzgl. Versand</p>
               <p className="flex items-center gap-2 text-sm text-slate-700 mt-3">
-                <span className={`w-2 h-2 rounded-full ${product.inStock ? "bg-amber-500" : "bg-slate-400"}`} aria-hidden="true" />
-                {product.inStock ? `Auf Bestellung · ${product.shippingStatus || "5–7 Werktage"}` : "Auf Anfrage"}
+                <span className={`w-2 h-2 rounded-full ${product.inStock && product.supplierAvailable ? "bg-emerald-500" : product.inStock ? "bg-amber-500" : "bg-slate-400"}`} aria-hidden="true" />
+                {product.inStock && product.supplierAvailable
+                  ? `Lieferbar · ca. ${product.shippingStatus || "5–7 Werktage"}`
+                  : product.inStock ? `Auf Bestellung · ${product.shippingStatus || "5–7 Werktage"}` : "Derzeit nicht lieferbar – gerne Alternative auf Anfrage"}
               </p>
 
               {isNasDevice && (
