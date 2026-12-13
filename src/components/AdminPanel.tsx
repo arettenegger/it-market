@@ -2822,7 +2822,7 @@ export default function AdminPanel({
                                   <>
                                     <span>•</span>
                                     <span className={`font-medium ${!st ? "text-slate-500" : !st.ok ? "text-rose-400" : st.available ? "text-emerald-400" : "text-amber-400"}`} title={st ? `Geprüft: ${new Date(st.checkedAt).toLocaleString("de-AT")}${st.error ? " – " + st.error : ""}` : "Noch nicht geprüft"}>
-                                      {st?.supplier || (/notebooksbilliger/.test(prod.supplierUrl) ? "notebooksbilliger" : "memorypc")}: {!st ? "noch nicht geprüft" : !st.ok ? "Fehler" : `${st.label}${st.price != null ? ` · ${st.price} €` : ""}`}
+                                      {st?.supplier || "Lieferant"}: {!st ? "noch nicht geprüft" : !st.ok ? "Fehler" : `${st.label}${st.price != null ? ` · ${st.price} €${st.priceNet ? " netto" : ""}` : ""}`}
                                     </span>
                                   </>
                                 ); })()}
@@ -2942,23 +2942,23 @@ export default function AdminPanel({
                       {/* Lieferanten-Link (memorypc.de) */}
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                          Lieferanten-Link <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">memorypc · notebooksbilliger</span>
+                          Lieferanten-Link <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">memorypc · notebooksbilliger · Reolink · Ubiquiti</span>
                         </label>
                         <input
                           type="url"
                           value={formSupplierUrl}
                           onChange={(e) => setFormSupplierUrl(e.target.value)}
-                          placeholder="https://www.memorypc.de/p/… oder https://www.notebooksbilliger.de/…"
+                          placeholder="Link zur Produktseite beim Lieferanten"
                           className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-[#C8102E] transition-all font-mono text-xs"
                         />
                         <span className="text-[10px] text-slate-500 block mt-1">
-                          {formSupplierUrl.trim() && !/^https:\/\/(www\.)?(memorypc|notebooksbilliger)\.de\//.test(formSupplierUrl.trim())
-                            ? "⚠️ Nur Links zu memorypc.de und notebooksbilliger.de werden geprüft."
+                          {formSupplierUrl.trim() && !/^https:\/\/((www\.)?(memorypc\.de|notebooksbilliger\.de|reolink\.com)|eu\.store\.ui\.com)\//.test(formSupplierUrl.trim())
+                            ? "⚠️ Geprüft werden nur Links zu memorypc.de, notebooksbilliger.de, reolink.com und eu.store.ui.com."
                             : "Wenn gesetzt: Verfügbarkeit und Lieferzeit werden 2× täglich automatisch vom Lieferanten übernommen (überschreibt „Lagerstatus“ und „Lieferzeit“). Bei Änderungen von Verfügbarkeit oder Preis kommt eine E-Mail."}
                         </span>
                         {editingProduct && supplierStatus?.items?.[editingProduct.id] && (() => { const st = supplierStatus.items[editingProduct.id]; return (
                           <span className={`text-[11px] block mt-1.5 ${st.ok ? (st.available ? "text-emerald-400" : "text-amber-400") : "text-rose-400"}`}>
-                            Letzte Prüfung: {st.ok ? `${st.label}${st.price != null ? ` · ${st.price} €` : ""}${st.handlingMin != null ? ` · versandbereit in ${st.handlingMin}–${st.handlingMax} Tagen` : ""}` : st.error} · {new Date(st.checkedAt).toLocaleString("de-AT", { dateStyle: "short", timeStyle: "short" })}
+                            Letzte Prüfung: {st.supplier ? `${st.supplier}: ` : ""}{st.ok ? `${st.label}${st.price != null ? ` · ${st.price} €${st.priceNet ? " netto" : ""}` : ""}${st.handlingMin != null ? ` · versandbereit in ${st.handlingMin}–${st.handlingMax} Tagen` : ""}` : st.error} · {new Date(st.checkedAt).toLocaleString("de-AT", { dateStyle: "short", timeStyle: "short" })}
                           </span>
                         ); })()}
                       </div>

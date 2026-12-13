@@ -177,7 +177,7 @@ export const mailOnNewsletterConfirm = onDocumentUpdated({ ...OPTS, document: "n
 });
 
 // ---------------------------------------------------------------------------
-// Lieferanten-Check (memorypc.de, notebooksbilliger.de)
+// Lieferanten-Check (memorypc.de, notebooksbilliger.de, reolink.com, eu.store.ui.com)
 // Produkte mit "Lieferanten-Link" (Feld supplierUrl) werden 2× täglich geprüft.
 // Ergebnis: shop_data/supplier_status (für den Admin), Verfügbarkeit + Lieferzeit
 // direkt am Produkt (löst über den Auto-Rebuild eine neue Website-Version aus)
@@ -222,6 +222,7 @@ async function runSupplierCheck(reason) {
       label: r.ok ? r.label : prev?.label ?? null,
       available: r.ok ? r.available : prev?.available ?? null,
       price: r.ok ? r.price : prev?.price ?? null,
+      priceNet: r.ok ? !!r.priceNet : prev?.priceNet ?? false,
       handlingMin: r.ok ? r.handlingMin : prev?.handlingMin ?? null,
       handlingMax: r.ok ? r.handlingMax : prev?.handlingMax ?? null,
       changedAt: lines.length ? now : prev?.changedAt ?? null,
