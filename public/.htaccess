@@ -63,9 +63,11 @@ RewriteRule ^blog/netzwerk-optimierung-f-r-kleinbetriebe-der-komplette-guide-202
 RewriteRule ^blog/wlan-f-r-garten-terrasse-stabiles-internet-auf-der-terrasse-einrichten/?$ /blog/wlan-garten-terrasse/ [R=301,L]
 
 # --- 301: Alte Adressen (vorherige Website) -> neue Seiten ---
-RewriteRule ^index\.php$ / [R=301,L]
-RewriteRule ^home/?$ / [R=301,L,NC]
-RewriteRule ^netzwerke?/?$ /kategorie/netzwerke/ [R=301,L]
+# QSD: alte WooCommerce-Parameter (z. B. ?add-to-cart=…) nicht mitnehmen
+RewriteRule ^index\.php$ / [R=301,L,QSD]
+RewriteRule ^home/?$ / [R=301,L,NC,QSD]
+RewriteRule ^netzwerke?/?$ /kategorie/netzwerke/ [R=301,L,QSD]
+RewriteRule ^spezialist-fur-netzwerktechnik-und-it-sicherheit/?$ /kategorie/netzwerke/ [R=301,L,QSD]
 RewriteRule ^pc-hilfe/?$ /kategorie/pc-hardware/ [R=301,L]
 RewriteRule ^notebook/?$ /kategorie/pc-hardware/ [R=301,L]
 RewriteRule ^wie-man-die-richtigen-smart-home-geraete-auswaehlt/?$ /kategorie/smarthome/ [R=301,L]
