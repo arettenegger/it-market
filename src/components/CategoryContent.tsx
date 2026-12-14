@@ -276,7 +276,6 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
           ],
         },
       },
-      { kind: "services", id: "service", soft: true, title: "Service, Einrichtung & Reparatur", lead: "Zu jedem Fertig-PC dazubuchbar oder als eigener Auftrag – für PCs und Laptops, egal wo gekauft. Alle Leistungen mit Festpreisen auf unserer PC-Service-Seite." },
     ],
     faqTitle: "",
     faq: [],

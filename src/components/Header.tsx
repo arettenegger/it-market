@@ -452,16 +452,22 @@ export default function Header({
                   <a key={c.cat} href={"/kategorie/" + categoryIdFromName(c.cat)} onClick={(e) => { e.preventDefault(); onSelectCategory?.(c.cat); }}
                     aria-current={active ? "page" : undefined}
                     className={`group/cat inline-flex items-center gap-2 whitespace-nowrap px-3 xl:px-3.5 h-9 lg:h-10 rounded-full text-sm xl:text-[15px] font-medium no-underline transition-colors ${active ? "text-[#ab0310] bg-[#fdf0f1]" : "text-[#111216] hover:bg-black/[.05]"}`}>
-                    <c.icon className={`w-4 h-4 lg:w-[18px] lg:h-[18px] shrink-0 transition-colors ${active ? "text-[#ab0310]" : "text-slate-500 group-hover/cat:text-[#ab0310]"}`} strokeWidth={1.8} aria-hidden="true" />
+                    <c.icon className={`w-4 h-4 lg:w-[18px] lg:h-[18px] shrink-0 lg:max-xl:hidden transition-colors ${active ? "text-[#ab0310]" : "text-slate-500 group-hover/cat:text-[#ab0310]"}`} strokeWidth={1.8} aria-hidden="true" />
                     {c.label}
                   </a>
                 );
               })}
               <span className="w-px h-5 bg-black/10 mx-1.5 shrink-0" aria-hidden="true" />
+              <a href="/pc-service/" onClick={(e) => { e.preventDefault(); setIsMobileMenuOpen(false); onNavigatePage?.("service"); }}
+                aria-current={currentPage === "service" ? "page" : undefined}
+                className={`group/cat inline-flex items-center gap-2 whitespace-nowrap px-3 xl:px-3.5 h-9 lg:h-10 rounded-full text-sm xl:text-[15px] font-medium no-underline transition-colors ${currentPage === "service" ? "text-[#ab0310] bg-[#fdf0f1]" : "text-[#111216] hover:bg-black/[.05]"}`}>
+                <Wrench className={`w-4 h-4 lg:w-[18px] lg:h-[18px] shrink-0 lg:max-xl:hidden transition-colors ${currentPage === "service" ? "text-[#ab0310]" : "text-slate-500 group-hover/cat:text-[#ab0310]"}`} strokeWidth={1.8} aria-hidden="true" />
+                PC-Service
+              </a>
               <a href="/blog" onClick={(e) => { e.preventDefault(); setIsMobileMenuOpen(false); onNavigatePage ? onNavigatePage("blog") : scrollToSection("ratgeber"); }}
                 aria-current={currentPage === "blog" ? "page" : undefined}
                 className={`group/cat inline-flex items-center gap-2 whitespace-nowrap px-3 xl:px-3.5 h-9 lg:h-10 rounded-full text-sm xl:text-[15px] font-medium no-underline transition-colors ${currentPage === "blog" ? "text-[#ab0310] bg-[#fdf0f1]" : "text-[#111216] hover:bg-black/[.05]"}`}>
-                <BookOpen className={`w-4 h-4 lg:w-[18px] lg:h-[18px] shrink-0 transition-colors ${currentPage === "blog" ? "text-[#ab0310]" : "text-slate-500 group-hover/cat:text-[#ab0310]"}`} strokeWidth={1.8} aria-hidden="true" />
+                <BookOpen className={`w-4 h-4 lg:w-[18px] lg:h-[18px] shrink-0 lg:max-xl:hidden transition-colors ${currentPage === "blog" ? "text-[#ab0310]" : "text-slate-500 group-hover/cat:text-[#ab0310]"}`} strokeWidth={1.8} aria-hidden="true" />
                 Blog
               </a>
             </nav>
