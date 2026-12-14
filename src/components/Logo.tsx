@@ -44,7 +44,7 @@ export default function Logo({
       {logoImage && !imgError ? (
         <img
           src={logoImage}
-          alt="Logo"
+          alt="IT-MARKET"
           className={`${sizeHeights[size]} w-auto object-contain shrink-0 rounded-lg`}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}

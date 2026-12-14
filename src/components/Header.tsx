@@ -302,12 +302,14 @@ export default function Header({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center gap-4 h-[68px] md:h-[76px] lg:h-20">
             {/* Logo */}
-            <div
-              onClick={() => handleNavClick("hero")}
-              className="flex items-center cursor-pointer group py-1 shrink-0"
+            <a
+              href="/"
+              aria-label="IT-MARKET – zur Startseite"
+              onClick={(e) => { e.preventDefault(); handleNavClick("hero"); }}
+              className="flex items-center cursor-pointer group py-1 shrink-0 no-underline"
             >
               <Logo variant="dark" size="lg" showSubtitle={false} showText={false} logoImage="/logo-it-market.webp" className="[&_img]:!h-12 md:[&_img]:!h-14 lg:[&_img]:!h-16 [&_img]:!rounded-none" />
-            </div>
+            </a>
 
             {/* Hauptnavigation (Redesign): Leistungen, Produkte-Menü, Berater, Ratgeber, Über uns, Kontakt */}
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-auto" aria-label="Hauptnavigation">
