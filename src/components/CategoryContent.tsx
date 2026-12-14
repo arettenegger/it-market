@@ -382,12 +382,18 @@ const SERVICE_GROUPS: { title: string; icon: React.ElementType; match: RegExp }[
   { title: "Diagnose & Reparatur", icon: Wrench, match: /diagnose|reparatur|viren|reinigung|optimierung/i },
   { title: "Installation & Aufrüstung", icon: Cpu, match: /windows|neuinstallation|ssd|ram|aufrüstung|zusammenstellung|neubau/i },
   { title: "Daten & Sicherheit", icon: ShieldCheck, match: /daten|backup|sicherheit/i },
+  { title: "E-Mail & Microsoft 365", icon: Mail, match: /mail|microsoft\s*365|office\s*365|\bm365\b|spam|outlook|exchange|domain/i },
   { title: "Vor Ort & Fernhilfe", icon: MapPin, match: /fernwartung|vor-ort|vor ort|einweisung|anfahrt/i },
 ];
-const UNIT_RE = /\s*\((?:pro|je)\s+(stunde|std\.?)\)/i;
+// Einheit aus dem Namen, z. B. „(pro Stunde)“ → „/ Std.“, „(pro Arbeitsplatz)“ → „/ Arbeitsplatz“
+const UNIT_RE = /\s*\((?:pro|je)\s+([^)]{2,30})\)/i;
+// Reihenfolge der Zuordnung: E-Mail-Themen zuerst, damit z. B. „Spamfilter … Sicherheit“ zu E-Mail kommt
+const MATCH_ORDER = ["E-Mail & Microsoft 365", "Diagnose & Reparatur", "Installation & Aufrüstung", "Daten & Sicherheit", "Vor Ort & Fernhilfe"];
 
 function serviceLabel(name: string) {
-  const unit = UNIT_RE.test(name) ? "Std." : "";
+  const m = name.match(UNIT_RE);
+  const raw = m ? m[1].trim() : "";
+  const unit = !raw ? "" : /^(stunde|std\.?)$/i.test(raw) ? "Std." : raw;
   return { title: name.replace(UNIT_RE, "").trim(), unit };
 }
 function servicePrice(price: number, unit: string) {
@@ -399,8 +405,9 @@ function servicePrice(price: number, unit: string) {
 function ServiceList({ options }: { options: ConfiguratorOption[] }) {
   const groups = SERVICE_GROUPS.map((g) => ({ ...g, items: [] as ConfiguratorOption[] }));
   const rest: ConfiguratorOption[] = [];
+  const ordered = MATCH_ORDER.map((t) => groups.find((g) => g.title === t)).filter(Boolean) as typeof groups;
   for (const o of options) {
-    const g = groups.find((x) => x.match.test(o.name));
+    const g = ordered.find((x) => x.match.test(o.name));
     (g ? g.items : rest).push(o);
   }
   const all = [...groups.filter((g) => g.items.length), ...(rest.length ? [{ title: "Weitere Leistungen", icon: Plus, match: /./, items: rest }] : [])];
