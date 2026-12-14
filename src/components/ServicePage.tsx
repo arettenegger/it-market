@@ -111,7 +111,7 @@ export default function ServicePage({ services, onBackToHome }: { services: Conf
   const quick = [
     diag && { label: "Fehlerdiagnose", value: euro(diag.price) },
     remote && { label: "Fernwartung", value: `${euro(remote.price)} / Std.` },
-    onsite && { label: "Vor-Ort-Pauschale", value: euro(onsite.price) },
+    onsite && { label: "Vor Ort", value: euro(onsite.price) },
   ].filter(Boolean) as { label: string; value: string }[];
 
   const ssd = find(services, /ssd/i);
@@ -173,21 +173,21 @@ export default function ServicePage({ services, onBackToHome }: { services: Conf
                 className="block w-full aspect-[1280/714] object-cover rounded-[28px] shadow-[0_40px_80px_-48px_rgba(17,18,22,.55)]" />
             </picture>
             {quick.length > 0 && (
-              <div className="absolute -bottom-6 -left-6 w-[300px] bg-white/95 backdrop-blur border border-black/[.08] rounded-[20px] p-5 shadow-[0_30px_60px_-30px_rgba(17,18,22,.45)]">
-                <p className="font-display font-semibold text-[#111216]">Preise auf einen Blick</p>
-                <ul className="mt-1.5">
+              // Schmale Preisleiste unter dem Foto: überlappt nur den unteren Rand (Werkbank), nicht das Motiv
+              <div className="relative -mt-9 mx-6 bg-white border border-black/[.08] rounded-[18px] shadow-[0_24px_50px_-28px_rgba(17,18,22,.45)]">
+                <ul className="grid grid-cols-3 divide-x divide-black/[.07]" aria-label="Preise auf einen Blick">
                   {quick.map((q) => (
-                    <li key={q.label} className="flex items-baseline justify-between gap-4 py-2 border-b border-black/[.06] last:border-b-0 text-[15px]">
-                      <span className="text-slate-700">{q.label}</span>
-                      <span className="font-display font-semibold text-[#ab0310] whitespace-nowrap tabular-nums">{q.value}</span>
+                    <li key={q.label} className="px-4 py-3.5 text-center">
+                      <span className="block text-[13px] text-slate-600 leading-tight">{q.label}</span>
+                      <span className="block mt-1 font-display font-semibold text-lg text-[#ab0310] whitespace-nowrap tabular-nums">{q.value}</span>
                     </li>
                   ))}
                 </ul>
-                <a href="#preise" className="mt-1 inline-flex items-center gap-1.5 py-2 text-[15px] font-semibold text-[#ab0310] hover:text-[#86020c] no-underline">
-                  Alle Leistungen &amp; Preise <ArrowRight className="w-4 h-4" />
-                </a>
               </div>
             )}
+            <a href="#preise" className="mt-3 flex justify-end items-center gap-1.5 py-2 mr-6 text-[15px] font-semibold text-[#ab0310] hover:text-[#86020c] no-underline">
+              Alle Leistungen &amp; Preise <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
