@@ -14,10 +14,10 @@ const PHONE = "+43 7255 211 00";
 const PHONE_HREF = "tel:+43725521100";
 const SITE = "https://it-market.at";
 
-const PLACES = ["Reichraming", "Losenstein", "Ternberg", "Großraming", "Weyer", "Garsten", "Steyr", "Sierning", "Dietach", "Wolfern", "Bad Hall", "Kronstorf"];
+const PLACES = ["Steyr", "Reichraming", "Losenstein", "Ternberg", "Großraming", "Weyer", "Garsten", "Sierning", "Dietach", "Wolfern", "Bad Hall", "Kronstorf"];
 
 const TRUST = [
-  { icon: Laptop, title: "Alle Marken", text: "PCs und Laptops – egal, wo Sie sie gekauft haben." },
+  { icon: Laptop, title: "Alle Marken", text: "PCs, Laptops und Notebooks – egal, wo Sie sie gekauft haben." },
   { icon: Tag, title: "Feste Preise", text: "Sie sehen vorab, was eine Leistung kostet." },
   { icon: MapPin, title: "Vor Ort", text: "Bei Ihnen zu Hause oder im Betrieb im Bezirk Steyr-Land." },
   { icon: Headphones, title: "Fernwartung", text: "Kleine Probleme oft in Minuten per Fernzugriff gelöst." },
@@ -25,12 +25,12 @@ const TRUST = [
 
 // Einstieg über das Problem: verlinkt auf den passenden Themenblock der Preisliste
 const PROBLEMS = [
-  { icon: PowerOff, title: "PC startet nicht oder zeigt Bluescreen", group: "Diagnose & Reparatur" },
-  { icon: Gauge, title: "PC oder Laptop ist sehr langsam", group: "Installation & Aufrüstung" },
-  { icon: Bug, title: "Viren, Werbefenster, seltsames Verhalten", group: "Diagnose & Reparatur" },
-  { icon: HardDrive, title: "Daten weg oder Festplatte defekt", group: "Daten & Sicherheit" },
-  { icon: MailWarning, title: "E-Mail geht nicht oder Umzug nötig", group: "E-Mail & Microsoft 365" },
-  { icon: MonitorSmartphone, title: "Neuen PC einrichten, Daten übertragen", group: "Installation & Aufrüstung" },
+  { icon: PowerOff, title: "PC startet nicht oder zeigt Bluescreen", short: "PC startet nicht", group: "Diagnose & Reparatur" },
+  { icon: Gauge, title: "PC oder Laptop ist sehr langsam – aufrüsten?", short: "Langsam – aufrüsten", group: "Installation & Aufrüstung" },
+  { icon: Bug, title: "Viren, Werbefenster, seltsames Verhalten", short: "Viren & Werbung", group: "Diagnose & Reparatur" },
+  { icon: HardDrive, title: "Datenrettung: Daten weg, Festplatte defekt", short: "Datenrettung", group: "Daten & Sicherheit" },
+  { icon: MailWarning, title: "E-Mail geht nicht oder Umzug nötig", short: "E-Mail & Microsoft 365", group: "E-Mail & Microsoft 365" },
+  { icon: MonitorSmartphone, title: "Windows neu installieren, PC einrichten", short: "Windows neu installieren", group: "Installation & Aufrüstung" },
 ];
 
 const STEPS = [
@@ -47,14 +47,18 @@ function buildFaq(services: ConfiguratorOption[]): [string, string][] {
   const onsite = find(services, /vor-ort|vor ort|anfahrt/i);
   const remote = find(services, /fernwartung/i);
   const rescue = find(services, /datenrettung/i);
-  const faq: [string, string][] = [
-    ["Reparieren Sie auch Geräte, die nicht bei Ihnen gekauft wurden?", "Ja. Wir helfen bei PCs und Laptops aller Marken – egal, wo Sie sie gekauft haben."],
-  ];
-  if (diag) faq.push([`Was kostet eine Fehlerdiagnose?`, `Die Fehlerdiagnose kostet ${euro(diag.price)}.${diag.spec ? " " + diag.spec : ""}`]);
-  faq.push(["Kommen Sie auch zu mir nach Hause oder in den Betrieb?", `Ja, im Bezirk Steyr-Land und in Steyr.${onsite ? ` Dafür verrechnen wir die Vor-Ort-Pauschale von ${euro(onsite.price)}${onsite.spec ? ` (${onsite.spec.replace(/\.$/, "")})` : ""}.` : ""}`]);
+  // „ab“-Preis nur aus echten Festpreisen (keine Stundensätze, keine Anfahrt)
+  const fixed = services.filter((o) => o.price > 0 && !/\((pro|je) |pauschale|anfahrt/i.test(o.name)).map((o) => o.price);
+  const faq: [string, string][] = [];
+  if (fixed.length) faq.push(["Was kostet eine PC- oder Laptop-Reparatur?", `Das hängt vom Fehler ab. Für die häufigsten Arbeiten gibt es Festpreise ab ${euro(Math.min(...fixed))} – alle Preise stehen oben in der Liste.${diag ? ` Ist die Ursache unklar, starten wir mit einer Fehlerdiagnose um ${euro(diag.price)}.` : ""} Ersatzteile kommen dazu, Sie erfahren den Preis vorher.`]);
+  faq.push(["Reparieren Sie auch Geräte, die nicht bei Ihnen gekauft wurden?", "Ja. Wir reparieren PCs, Laptops und Notebooks aller Marken – egal, wo Sie sie gekauft haben."]);
+  faq.push(["Kommen Sie auch zu mir nach Hause oder in den Betrieb?", `Ja, in Steyr und im ganzen Bezirk Steyr-Land.${onsite ? ` Dafür verrechnen wir die Vor-Ort-Pauschale von ${euro(onsite.price)}${onsite.spec ? ` (${onsite.spec.replace(/\.$/, "")})` : ""}.` : ""}`]);
   if (remote) faq.push(["Geht es auch ohne Termin vor Ort?", `Viele Probleme lösen wir per Fernwartung – Sie brauchen nur eine Internetverbindung. Fernwartung kostet ${euro(remote.price)} pro Stunde${/15-?Min/i.test(remote.spec || "") ? ", abgerechnet im 15-Minuten-Takt" : ""}.`]);
-  faq.push(["Was passiert, wenn sich eine Reparatur nicht lohnt?", "Dann sagen wir es Ihnen ehrlich, bevor Kosten für die Reparatur entstehen – und zeigen Alternativen, etwa Aufrüsten oder ein passendes neues Gerät."]);
+  faq.push(["Lohnt sich die Reparatur bei einem älteren PC oder Laptop?", "Oft ja – eine SSD oder mehr Arbeitsspeicher machen ältere Geräte wieder spürbar schneller. Lohnt es sich nicht, sagen wir es Ihnen ehrlich, bevor Kosten für die Reparatur entstehen, und zeigen Alternativen wie ein passendes neues Gerät."]);
   if (rescue) faq.push(["Können Sie meine Daten retten?", `Häufig ja: Bei gelöschten oder formatierten Datenträgern versuchen wir es per Software (${euro(rescue.price)}). Bei mechanischen Schäden vermitteln wir an ein Speziallabor.`]);
+  const win = find(services, /windows|neuinstall/i);
+  const transfer = find(services, /daten.*(übertrag|migration)|alt auf neu/i);
+  if (win) faq.push(["Was kostet es, Windows neu zu installieren?", `Die Windows-Neuinstallation inklusive Einrichtung kostet ${euro(win.price)}.${transfer ? ` Ihre Dateien sichern wir auf Wunsch vorher und spielen sie danach wieder auf (${euro(transfer.price)}).` : ""}`]);
   faq.push(["Welche Teile verrechnen Sie extra?", "Ersatzteile wie SSD, Arbeitsspeicher oder Netzteil kommen zum Preis der Leistung dazu. Sie erfahren den Preis vorher."]);
   return faq;
 }
@@ -64,8 +68,8 @@ function jsonLd(services: ConfiguratorOption[], faq: [string, string][]) {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${SITE}/pc-service/#service`,
-    name: "PC-Reparatur & IT-Service",
-    serviceType: "Computerreparatur und IT-Service",
+    name: "PC- & Laptop-Reparatur in Steyr und Steyr-Land",
+    serviceType: ["Computerreparatur", "Laptop-Reparatur", "Datenrettung", "IT-Service"],
     url: `${SITE}/pc-service/`,
     provider: { "@id": `${SITE}/#localbusiness` },
     areaServed: [{ "@type": "AdministrativeArea", name: "Bezirk Steyr-Land" }, ...PLACES.map((n) => ({ "@type": "City", name: n }))],
@@ -105,21 +109,21 @@ export default function ServicePage({ services, onBackToHome }: { services: Conf
 
       {/* Hero */}
       <section className="bg-slate-50 border-b border-black/5">
-        <div className={`${WRAP} pt-8 pb-12 sm:pb-16 grid lg:grid-cols-[1.35fr_1fr] gap-10 items-center`}>
+        <div className={`${WRAP} pt-6 pb-8 sm:pb-10 grid lg:grid-cols-[1.35fr_1fr] gap-8 items-center`}>
           <div>
-            <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-slate-500 mb-8">
+            <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm text-slate-500 mb-5">
               <a href="/" onClick={(e) => { e.preventDefault(); onBackToHome(); }} className="py-2 hover:text-[#ab0310] cursor-pointer">Start</a>
               <ChevronRight className="w-3.5 h-3.5 text-slate-300" aria-hidden="true" />
               <span className="text-slate-800 font-medium">PC-Service</span>
             </nav>
             <h1 className="font-display font-semibold text-4xl sm:text-5xl text-[#111216] leading-[1.1]">
-              PC-Reparatur &amp; IT-Service im Bezirk Steyr-Land
+              PC- &amp; Laptop-Reparatur in Steyr und Steyr-Land
             </h1>
-            <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-[58ch] mt-5">
-              Wir reparieren, rüsten auf und richten ein – für PCs und Laptops aller Marken. Persönlich aus Reichraming,
-              vor Ort bei Ihnen oder per Fernwartung. Mit festen Preisen statt Überraschungen.
+            <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-[58ch] mt-4">
+              Computer-Reparatur, Datenrettung, Aufrüstung und Windows-Neuinstallation – für PCs und Laptops aller Marken.
+              Persönlich aus Reichraming, vor Ort bei Ihnen oder per Fernwartung. Mit festen Preisen statt Überraschungen.
             </p>
-            <div className="flex flex-wrap gap-3 mt-8">
+            <div className="flex flex-wrap gap-3 mt-6">
               <a href="/kontakt/?leistung=PC-Service" className="group/cta inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold no-underline shadow-[0_12px_28px_-12px_rgba(171,3,16,.8)] transition-[background-color,translate] hover:-translate-y-0.5">
                 Service anfragen <ArrowRight className="w-4 h-4 transition-transform group-hover/cta:translate-x-1" />
               </a>
@@ -127,9 +131,16 @@ export default function ServicePage({ services, onBackToHome }: { services: Conf
                 <Phone className="w-4 h-4 text-[#ab0310]" /> {PHONE}
               </a>
             </div>
+            <ul className="mt-6 grid grid-cols-2 sm:flex sm:flex-wrap gap-x-6 gap-y-2.5" aria-label="Darauf können Sie sich verlassen">
+              {TRUST.map((t) => (
+                <li key={t.title} title={t.text} className="flex items-center gap-2 text-[15px] font-semibold text-[#111216]">
+                  <t.icon className="w-[18px] h-[18px] text-[#ab0310] shrink-0" strokeWidth={1.9} aria-hidden="true" /> {t.title}
+                </li>
+              ))}
+            </ul>
           </div>
           {quick.length > 0 && (
-            <div className="bg-white border border-black/[.08] rounded-[24px] p-6 sm:p-7 shadow-[0_30px_60px_-40px_rgba(17,18,22,.35)]">
+            <div className="hidden lg:block bg-white border border-black/[.08] rounded-[24px] p-6 sm:p-7 shadow-[0_30px_60px_-40px_rgba(17,18,22,.35)]">
               <p className="font-display font-semibold text-lg text-[#111216]">Preise auf einen Blick</p>
               <ul className="mt-3">
                 {quick.map((q) => (
@@ -147,51 +158,26 @@ export default function ServicePage({ services, onBackToHome }: { services: Conf
         </div>
       </section>
 
-      {/* Vertrauenspunkte */}
-      <section aria-label="Darauf können Sie sich verlassen" className="border-b border-black/5">
-        <ul className={`${WRAP} grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 py-10`}>
-          {TRUST.map((t) => (
-            <li key={t.title} className="flex items-start gap-3.5">
-              <span className="grid place-items-center w-11 h-11 rounded-xl bg-[#fdf0f1] text-[#ab0310] shrink-0"><t.icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" /></span>
-              <span>
-                <span className="block font-display font-semibold text-[17px] text-[#111216]">{t.title}</span>
-                <span className="block text-[15px] text-slate-600 leading-relaxed">{t.text}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Einstieg über das Problem */}
-      <section className="py-16 sm:py-20" aria-labelledby="sv-problems">
-        <div className={WRAP}>
-          <h2 id="sv-problems" className={H2}>Wobei können wir helfen?</h2>
-          <p className={LEAD}>Wählen Sie Ihr Anliegen – Sie landen direkt bei den passenden Leistungen und Preisen.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
-            {PROBLEMS.map((p) => (
-              <a key={p.title} href={`#${slugId(p.group)}`} className="reveal-up group flex items-center gap-4 bg-white border border-black/[.08] rounded-[18px] p-5 no-underline transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#ab0310]/25 hover:shadow-[0_24px_50px_-32px_rgba(17,18,22,.45)]">
-                <span className="grid place-items-center w-11 h-11 rounded-xl bg-slate-100 text-slate-700 shrink-0 transition-colors group-hover:bg-[#ab0310] group-hover:text-white"><p.icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" /></span>
-                <span className="flex-1 font-semibold text-[#111216] leading-snug">{p.title}</span>
-                <ArrowRight className="w-4 h-4 text-[#ab0310] shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Leistungen & Preise */}
       {services.length > 0 && (
-        <section id="preise" className="scroll-mt-32 py-16 sm:py-20 bg-slate-50" aria-labelledby="sv-prices">
+        <section id="preise" className="scroll-mt-32 pt-10 pb-16 sm:pt-12 sm:pb-20 bg-white" aria-labelledby="sv-prices">
           <div className={WRAP}>
-            <h2 id="sv-prices" className={H2}>Leistungen &amp; Preise</h2>
-            <p className={LEAD}>Feste Preise für die häufigsten Arbeiten. Ersatzteile werden extra verrechnet, wo angegeben – Sie erfahren den Preis vorher.</p>
+            <h2 id="sv-prices" className={H2}>PC-Reparatur: Leistungen &amp; Preise</h2>
+            <p className={LEAD}>Feste Preise für die häufigsten Arbeiten – wählen Sie Ihr Anliegen oder sehen Sie die ganze Liste. Ersatzteile kommen dazu, Sie erfahren den Preis vorher.</p>
+            <nav aria-label="Direkt zu Ihrem Anliegen" className="mt-6 flex gap-2 overflow-x-auto sm:flex-wrap -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 [scrollbar-width:none]">
+              {PROBLEMS.map((p) => (
+                <a key={p.title} href={`#${slugId(p.group)}`} className="shrink-0 inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-slate-50 border border-black/[.08] text-[15px] text-[#111216] no-underline whitespace-nowrap transition-colors hover:border-[#ab0310]/40 hover:text-[#ab0310]">
+                  <p.icon className="w-4 h-4 text-[#ab0310]" strokeWidth={1.9} aria-hidden="true" /> {p.short}
+                </a>
+              ))}
+            </nav>
             <ServiceList options={services} showCta={false} />
           </div>
         </section>
       )}
 
       {/* Ablauf */}
-      <section className="py-16 sm:py-20" aria-labelledby="sv-steps">
+      <section className="py-16 sm:py-20 bg-slate-50" aria-labelledby="sv-steps">
         <div className={WRAP}>
           <h2 id="sv-steps" className={H2}>So einfach geht’s</h2>
           <ol className="grid md:grid-cols-3 gap-6 mt-10">
@@ -207,11 +193,31 @@ export default function ServicePage({ services, onBackToHome }: { services: Conf
         </div>
       </section>
 
+      {/* Erklärtext (SEO): Leistungen in ganzen Sätzen statt Keyword-Liste */}
+      <section className="py-16 sm:py-20" aria-labelledby="sv-about">
+        <div className={`${WRAP} grid lg:grid-cols-2 gap-8 lg:gap-16`}>
+          <h2 id="sv-about" className={H2}>Computer-Reparatur ohne Hotline-Warteschleife</h2>
+          <div className="text-slate-600 text-lg leading-relaxed space-y-4 max-w-[62ch]">
+            <p>
+              Ob der Laptop nicht mehr startet, Windows ständig abstürzt oder der alte PC einfach zu langsam geworden ist:
+              Bei uns sprechen Sie direkt mit den Leuten, die Ihr Gerät auch reparieren. Wir finden den Fehler, sagen Ihnen
+              vorab, was die Reparatur kostet, und legen erst nach Ihrem OK los.
+            </p>
+            <p>
+              Neben der klassischen PC- und Laptop-Reparatur übernehmen wir das Aufrüsten mit SSD und Arbeitsspeicher,
+              die Neuinstallation von Windows, Virenentfernung, Datenrettung bei gelöschten oder formatierten Datenträgern
+              sowie die Einrichtung von E-Mail und Microsoft 365 – für Privatkunden ebenso wie für kleine Betriebe in Steyr
+              und im Bezirk Steyr-Land.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Einzugsgebiet */}
       <section className="py-16 sm:py-20 bg-slate-50" aria-labelledby="sv-area">
         <div className={`${WRAP} grid lg:grid-cols-[1fr_1.2fr] gap-10 items-start`}>
           <div>
-            <h2 id="sv-area" className={H2}>Vor Ort im Bezirk Steyr-Land</h2>
+            <h2 id="sv-area" className={H2}>Computer-Service vor Ort in Steyr und Steyr-Land</h2>
             <p className={LEAD}>
               Wir sitzen in Reichraming und kommen zu Ihnen nach Hause oder in den Betrieb – im ganzen Bezirk Steyr-Land und in Steyr.
               {onsite ? ` Die Vor-Ort-Pauschale beträgt ${euro(onsite.price)}.` : ""}
@@ -232,7 +238,7 @@ export default function ServicePage({ services, onBackToHome }: { services: Conf
       <section className="py-16 sm:py-20" aria-labelledby="sv-faq">
         <div className={`${WRAP} grid lg:grid-cols-[1fr_1.7fr] gap-8 lg:gap-16`}>
           <div>
-            <h2 id="sv-faq" className={H2}>Häufige Fragen</h2>
+            <h2 id="sv-faq" className={H2}>Häufige Fragen zur PC-Reparatur</h2>
             <p className={LEAD}>Ihre Frage ist nicht dabei? Rufen Sie uns an – wir beraten Sie gern.</p>
           </div>
           <div>

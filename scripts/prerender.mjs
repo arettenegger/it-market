@@ -43,7 +43,7 @@ const routes = [
   { path: "/kategorie/nas", title: "NAS-Systeme & Netzwerkspeicher | IT-MARKET", description: "NAS-Systeme für sichere lokale Speicherung & Backups. Unverbindliches Angebot per E-Mail bei IT-MARKET anfordern.", priority: "0.9" },
   { path: "/kategorie/pc-hardware", title: "PC- & Server-Hardware | IT-MARKET", description: "Profi-Mainboards, Workstation-Komponenten & Server-Hardware. Unverbindliches Angebot per E-Mail bei IT-MARKET anfordern.", priority: "0.9" },
   { path: "/kategorie/smarthome", title: "Smart-Home & Alarmanlagen | IT-MARKET", description: "Smarte Sensoren, Alarmanlagen & Türschlösser. Unverbindliches Angebot per E-Mail bei IT-MARKET anfordern.", priority: "0.9" },
-  { path: "/pc-service", title: "PC-Reparatur & IT-Service Steyr-Land – Preise | IT-MARKET", description: "PC- und Laptop-Reparatur, Windows-Neuinstallation, Datenrettung, E-Mail & Microsoft 365 – mit Festpreisen. Vor Ort im Bezirk Steyr-Land oder per Fernwartung.", priority: "0.9" },
+  { path: "/pc-service", title: "PC- & Laptop-Reparatur Steyr & Steyr-Land | IT-MARKET", description: "PC- und Laptop-Reparatur in Steyr & Steyr-Land: Windows neu installieren, Datenrettung, Microsoft 365 – Festpreise, vor Ort oder per Fernwartung.", priority: "0.9" },
   { path: "/kontakt", title: "Kontakt & Beratung | IT-MARKET", description: "Kontaktieren Sie IT-MARKET für eine kostenlose, unverbindliche Beratung zu Sicherheit, Netzwerk & IT-Hardware.", priority: "0.6" },
   { path: "/ueber-uns", title: "Über uns | IT-MARKET", description: "IT-MARKET: Ihr Partner für IP-Kameras, Netzwerk, NAS, Hotspot & Smart-Home aus der Region.", priority: "0.5" },
   { path: "/impressum", title: "Impressum | IT-MARKET", description: "Impressum und Anbieterkennzeichnung von IT-MARKET (it-market.at).", priority: "0.3" },
@@ -508,7 +508,7 @@ function staticBody(path, title, description) {
   const h1 = esc(title.replace(/\s*\|.*$/, ""));
   const contact = `<p>${BIZ.street}<br>${BIZ.city}, ${BIZ.country}<br>Telefon: <a href="tel:${BIZ.phoneHref}">${BIZ.phone}</a><br>E-Mail: <a href="mailto:${BIZ.email}">${BIZ.email}</a><br>${BIZ.hours}</p>`;
   const extra = {
-    "/pc-service": `<p>PC- und Laptop-Reparatur, Aufrüstung, Datenrettung, E-Mail &amp; Microsoft 365 – vor Ort im Bezirk Steyr-Land oder per Fernwartung.</p>${contact}`,
+    "/pc-service": `<p>PC- und Laptop-Reparatur in Steyr und Steyr-Land: Aufrüstung, Datenrettung, E-Mail &amp; Microsoft 365 – vor Ort oder per Fernwartung.</p>${contact}`,
     "/kontakt": `${contact}<p>Kostenlose Erstberatung: telefonisch, per E-Mail oder über das Formular auf dieser Seite.</p>`,
     "/ueber-uns": `<p>IT-Service Rettenegger aus Reichraming (Bezirk Steyr-Land) betreut Privatkunden und kleine Betriebe: Videoüberwachung, WLAN &amp; Netzwerk, NAS, Smart Home, Hotspot-Lösungen und PC-Service – persönlich und vor Ort.</p>${contact}`,
     "/impressum": `<p>Anbieter: IT-Service Rettenegger (IT-MARKET)</p>${contact}`,
@@ -616,6 +616,10 @@ async function withSsr(path, seedJson, fallback) {
 
 try {
   const base = readFileSync(join(DIST, "index.html"), "utf8");
+  // Die statische Shop-FAQ (FAQPage) im Template gehört nur zur Startseite, wo sie sichtbar ist.
+  // Auf anderen Seiten wäre sie unsichtbar bzw. ein zweites FAQPage neben der seiteneigenen FAQ.
+  const baseNoFaq = base.replace(/\s*<script type="application\/ld\+json">\s*\{\s*"@context":\s*"https:\/\/schema\.org",\s*"@type":\s*"FAQPage"[\s\S]*?<\/script>/, "");
+  if (baseNoFaq === base) console.warn("Prerender: statische FAQPage im Template nicht gefunden");
   const { pageSeo, products, blogPosts, seed } = await fetchMainConfig();
   // Seed pro Seite schlank halten: gemeinsame Daten (Kategorien/SEO/Hero) überall,
   // Produkte nur die auf der Seite gezeigten (Kategorie bzw. Bestseller).
@@ -660,7 +664,7 @@ try {
     else pageSeed = [];
     // Blog-Teaser nur dort einbetten, wo Artikel gezeigt werden (Home + Uebersicht).
     const pageBlog = (r.home || r.path === "/blog") ? blogTeasers : [];
-    const html = renderHtml(base, {
+    const html = renderHtml(r.home ? base : baseNoFaq, {
       title, description, canonical,
       keywords: (liveCat && liveCat.keywords && liveCat.keywords.trim()) || override.keywords || "",
       bodyHtml: await withSsr(r.home ? "/" : r.path + "/", makeSeedJson(pageSeed, pageBlog), bodyHtml),
@@ -710,7 +714,7 @@ try {
     const override = pageSeo[path] || {};
     const title = override.title || p.seoTitle || `${p.name} kaufen & Angebot anfordern | IT-MARKET`;
     const description = override.description || p.metaDescription || `${p.name} bei IT-MARKET Österreich – ${stripTags(p.description).slice(0, 130)}`;
-    const html = renderHtml(base, {
+    const html = renderHtml(baseNoFaq, {
       title, description, canonical,
       keywords: override.keywords || "",
       jsonLd: [productLdJson(p, canonical), breadcrumbLdJson(p)],
@@ -750,7 +754,7 @@ try {
     const title = /\|\s*IT-MARKET/i.test(titleBase) ? titleBase : `${titleBase} | IT-MARKET Ratgeber`;
     const description = override.description || post.metaDescription || post.excerpt || "";
     const keywords = override.keywords || (post.tags || []).join(", ");
-    const html = renderHtml(base, {
+    const html = renderHtml(baseNoFaq, {
       title, description, canonical, keywords,
       jsonLd: [blogPostLdJson(post, canonical), blogBreadcrumbLdJson(post), extractArticleFaqSchema(post.content)].filter(Boolean),
       bodyHtml: await withSsr(path + "/", makeSeedJson([], blogSeedFor(slug)), blogPostBody(post)),
@@ -814,7 +818,7 @@ try {
     "",
     "## Unternehmen",
     "",
-    `- [PC-Reparatur & IT-Service mit Preisen](${SITE}/pc-service/index.md)`,
+    `- [PC- & Laptop-Reparatur Steyr mit Preisen](${SITE}/pc-service/index.md)`,
     `- [Über uns](${SITE}/ueber-uns/index.md)`,
     `- [Kontakt](${SITE}/kontakt/index.md)`,
     `- [Impressum](${SITE}/impressum/)`,

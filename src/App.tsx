@@ -436,8 +436,8 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
     } else if (currentPage === "about") {
       title = "Über uns | IT-MARKET";
     } else if (currentPage === "service") {
-      title = "PC-Reparatur & IT-Service Steyr-Land – Preise | IT-MARKET";
-      description = "PC- und Laptop-Reparatur, Windows-Neuinstallation, Datenrettung, E-Mail & Microsoft 365 – mit Festpreisen. Vor Ort im Bezirk Steyr-Land oder per Fernwartung.";
+      title = "PC- & Laptop-Reparatur Steyr & Steyr-Land | IT-MARKET";
+      description = "PC- und Laptop-Reparatur in Steyr & Steyr-Land: Windows neu installieren, Datenrettung, Microsoft 365 – Festpreise, vor Ort oder per Fernwartung.";
     } else if (currentPage === "impressum") {
       title = "Impressum | IT-MARKET";
     } else if (currentPage === "datenschutz") {
