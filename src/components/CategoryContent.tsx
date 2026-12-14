@@ -408,16 +408,17 @@ function ServiceList({ options }: { options: ConfiguratorOption[] }) {
     <>
       <div className="grid lg:grid-cols-2 gap-5 mt-10 items-start">
         {all.map((g) => (
-          <div key={g.title} className="bg-white border border-black/[.08] rounded-[22px] p-5 sm:p-6">
+          <div key={g.title} className="reveal-up">
+          <div className="group h-full bg-white border border-black/[.08] rounded-[22px] p-5 sm:p-6 transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#ab0310]/25 hover:shadow-[0_28px_60px_-34px_rgba(17,18,22,.45)]">
             <div className="flex items-center gap-3 mb-2">
-              <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#fdf0f1] text-[#ab0310] shrink-0"><g.icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" /></span>
+              <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#fdf0f1] text-[#ab0310] shrink-0 transition-[background-color,color,rotate,scale] duration-300 group-hover:bg-[#ab0310] group-hover:text-white group-hover:-rotate-6 group-hover:scale-110"><g.icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="font-display font-semibold text-xl text-[#111216]">{g.title}</h3>
             </div>
             <ul>
               {g.items.map((o) => {
                 const { title, unit } = serviceLabel(o.name);
                 return (
-                  <li key={o.id} className="py-3.5 border-b border-black/[.06] last:border-b-0 last:pb-0">
+                  <li key={o.id} className="group/row -mx-3 px-3 py-3.5 rounded-xl border-b border-black/[.06] last:border-b-0 transition-colors hover:bg-[#fdf0f1]/45">
                     <div className="flex items-baseline justify-between gap-4">
                       <span className="font-semibold text-[#111216]">{title}</span>
                       <span className="shrink-0 whitespace-nowrap font-display font-semibold text-[#ab0310] tabular-nums">{servicePrice(o.price, unit)}</span>
@@ -425,7 +426,7 @@ function ServiceList({ options }: { options: ConfiguratorOption[] }) {
                     <div className="flex items-end justify-between gap-4 mt-1">
                       {o.spec ? <p className="text-[15px] text-slate-600 leading-relaxed max-w-[56ch]">{o.spec}</p> : <span />}
                       <a href={`/kontakt/?leistung=${encodeURIComponent(title)}`} className="shrink-0 inline-flex items-center gap-1 py-1.5 text-sm font-semibold text-[#ab0310] hover:text-[#86020c] no-underline" aria-label={`${title} anfragen`}>
-                        Anfragen <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        Anfragen <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/row:translate-x-1" aria-hidden="true" />
                       </a>
                     </div>
                   </li>
@@ -433,16 +434,17 @@ function ServiceList({ options }: { options: ConfiguratorOption[] }) {
               })}
             </ul>
           </div>
+          </div>
         ))}
       </div>
-      <div className="glow-dark relative overflow-hidden text-white rounded-[24px] mt-8 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="reveal-up glow-dark relative overflow-hidden text-white rounded-[24px] mt-8 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <p className="font-display font-semibold text-2xl leading-snug">PC macht Probleme oder soll schneller werden?</p>
           <p className="text-[#d4d5dc] mt-1.5 max-w-[56ch]">Beschreiben Sie kurz, worum es geht – wir melden uns meist innerhalb eines Werktags. Vor Ort im Bezirk Steyr-Land oder per Fernwartung.</p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">
-          <a href="/kontakt/" className="inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold no-underline">
-            Service anfragen <ArrowRight className="w-4 h-4" />
+          <a href="/kontakt/" className="group/cta inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold no-underline shadow-[0_12px_28px_-12px_rgba(171,3,16,.8)] transition-[background-color,translate] hover:-translate-y-0.5">
+            Service anfragen <ArrowRight className="w-4 h-4 transition-transform group-hover/cta:translate-x-1" />
           </a>
           <a href="tel:+43725521100" className="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full glass-chip hover:bg-white/20 text-white font-semibold no-underline">
             <Phone className="w-4 h-4" /> +43 7255 211 00

@@ -219,3 +219,20 @@ h1, h2, h3, .font-display { text-wrap-style: balance; letter-spacing: -0.01em; }
 @media (max-width: 639px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px; }
 }
+
+/* Sanftes Hereingleiten beim Scrollen (nur Browser mit Scroll-Animationen, nur ohne „Bewegung reduzieren“).
+   Ohne Unterstützung bleibt alles sofort sichtbar. */
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 28px; scale: .97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-up {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+    .reveal-up:nth-child(even) { animation-range: entry 12% entry 52%; }
+  }
+}
