@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { storeLead } from "../lib/storeLead";
 import { Mail, Phone, MapPin, Clock, CheckCircle2, PhoneCall, Copy, Check, ChevronRight, ArrowRight } from "lucide-react";
 
@@ -19,6 +19,14 @@ export default function ContactPage({ onBackToHome, onOpenCallback }: ContactPag
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  // Vorbelegung aus Links wie /kontakt/?leistung=Windows-Neuinstallation
+  useEffect(() => {
+    try {
+      const l = new URLSearchParams(window.location.search).get("leistung");
+      if (l) setFormData((f) => ({ ...f, subject: "PC / Sonstiges", message: f.message || `Anfrage zu: ${l.slice(0, 120)}\n\n` }));
+    } catch { /* ohne Vorbelegung */ }
+  }, []);
 
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText("support@it-market.at");
