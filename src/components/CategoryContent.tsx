@@ -276,7 +276,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
           ],
         },
       },
-      { kind: "services", id: "service", soft: true, title: "Service, Einrichtung & Reparatur", lead: "Zu jedem Fertig-PC dazubuchbar oder als eigener Auftrag – für PCs und Laptops, egal wo gekauft. Teile werden extra verrechnet, wo angegeben." },
+      { kind: "services", id: "service", soft: true, title: "Service, Einrichtung & Reparatur", lead: "Zu jedem Fertig-PC dazubuchbar oder als eigener Auftrag – für PCs und Laptops, egal wo gekauft. Alle Leistungen mit Festpreisen auf unserer PC-Service-Seite." },
     ],
     faqTitle: "",
     faq: [],
@@ -369,7 +369,7 @@ export function ContentBlock({ b, serviceOptions }: { b: Block; serviceOptions?:
               </div>
             )}
 
-            {b.kind === "services" && serviceOptions && <ServiceList options={serviceOptions} />}
+            {b.kind === "services" && serviceOptions && <ServiceTeaser options={serviceOptions} />}
           </>
         )}
       </div>
@@ -402,7 +402,7 @@ function servicePrice(price: number, unit: string) {
   return unit ? `${n} / ${unit}` : n;
 }
 
-function ServiceList({ options }: { options: ConfiguratorOption[] }) {
+export function groupServices(options: ConfiguratorOption[]) {
   const groups = SERVICE_GROUPS.map((g) => ({ ...g, items: [] as ConfiguratorOption[] }));
   const rest: ConfiguratorOption[] = [];
   const ordered = MATCH_ORDER.map((t) => groups.find((g) => g.title === t)).filter(Boolean) as typeof groups;
@@ -410,12 +410,46 @@ function ServiceList({ options }: { options: ConfiguratorOption[] }) {
     const g = ordered.find((x) => x.match.test(o.name));
     (g ? g.items : rest).push(o);
   }
-  const all = [...groups.filter((g) => g.items.length), ...(rest.length ? [{ title: "Weitere Leistungen", icon: Plus, match: /./, items: rest }] : [])];
+  return [...groups.filter((g) => g.items.length), ...(rest.length ? [{ title: "Weitere Leistungen", icon: Plus, match: /./, items: rest }] : [])];
+}
+
+/** Kurzfassung für die PC-Hardware-Seite: Themen mit „ab“-Preis und Link zur Service-Seite. */
+function ServiceTeaser({ options }: { options: ConfiguratorOption[] }) {
+  const groups = groupServices(options);
+  return (
+    <>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+        {groups.map((g) => {
+          const prices = g.items.map((o) => o.price).filter((n) => n > 0);
+          const min = prices.length ? Math.min(...prices) : 0;
+          return (
+            <a key={g.title} href={`/pc-service/#${slugId(g.title)}`} className="reveal-up group flex items-center gap-4 bg-white border border-black/[.08] rounded-[18px] p-5 no-underline transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#ab0310]/25 hover:shadow-[0_24px_50px_-32px_rgba(17,18,22,.45)]">
+              <span className="grid place-items-center w-11 h-11 rounded-xl bg-[#fdf0f1] text-[#ab0310] shrink-0 transition-colors group-hover:bg-[#ab0310] group-hover:text-white"><g.icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" /></span>
+              <span className="flex-1 min-w-0">
+                <span className="block font-display font-semibold text-[17px] text-[#111216]">{g.title}</span>
+                <span className="block text-sm text-slate-600">{g.items.length} Leistungen{min ? <> · ab <span className="whitespace-nowrap">{min} €</span></> : null}</span>
+              </span>
+              <ArrowRight className="w-4 h-4 text-[#ab0310] shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </a>
+          );
+        })}
+      </div>
+      <a href="/pc-service/" className="mt-6 inline-flex items-center gap-2 min-h-12 px-6 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold no-underline">
+        Alle Leistungen &amp; Preise <ArrowRight className="w-4 h-4" />
+      </a>
+    </>
+  );
+}
+
+export const slugId = (t: string) => t.toLowerCase().replace(/&/g, "und").replace(/[äöüß]/g, (c) => ({ ä: "ae", ö: "oe", ü: "ue", ß: "ss" }[c] as string)).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export function ServiceList({ options, showCta = true }: { options: ConfiguratorOption[]; showCta?: boolean }) {
+  const all = groupServices(options);
   return (
     <>
       <div className="grid lg:grid-cols-2 gap-5 mt-10 items-start">
         {all.map((g) => (
-          <div key={g.title} className="reveal-up">
+          <div key={g.title} id={slugId(g.title)} className="reveal-up scroll-mt-40">
           <div className="group h-full bg-white border border-black/[.08] rounded-[22px] p-5 sm:p-6 transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#ab0310]/25 hover:shadow-[0_28px_60px_-34px_rgba(17,18,22,.45)]">
             <div className="flex items-center gap-3 mb-2">
               <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#fdf0f1] text-[#ab0310] shrink-0 transition-[background-color,color,rotate,scale] duration-300 group-hover:bg-[#ab0310] group-hover:text-white group-hover:-rotate-6 group-hover:scale-110"><g.icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" /></span>
@@ -444,7 +478,7 @@ function ServiceList({ options }: { options: ConfiguratorOption[] }) {
           </div>
         ))}
       </div>
-      <div className="reveal-up glow-dark relative overflow-hidden text-white rounded-[24px] mt-8 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      {showCta && <div className="reveal-up glow-dark relative overflow-hidden text-white rounded-[24px] mt-8 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <p className="font-display font-semibold text-2xl leading-snug">PC macht Probleme oder soll schneller werden?</p>
           <p className="text-[#d4d5dc] mt-1.5 max-w-[56ch]">Beschreiben Sie kurz, worum es geht – wir melden uns meist innerhalb eines Werktags. Vor Ort im Bezirk Steyr-Land oder per Fernwartung.</p>
@@ -457,7 +491,7 @@ function ServiceList({ options }: { options: ConfiguratorOption[] }) {
             <Phone className="w-4 h-4" /> +43 7255 211 00
           </a>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

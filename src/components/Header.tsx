@@ -28,7 +28,8 @@ import {
   LayoutGrid,
   BookOpen,
   Users,
-  ArrowRight
+  ArrowRight,
+  Wrench
 } from "lucide-react";
 import { Product, CartItem, formatPrice } from "../types";
 import { categoryIdFromName } from "../lib/slug";
@@ -43,7 +44,7 @@ interface HeaderProps {
   products: Product[];
   onOpenAdmin: () => void;
   currentPage?: string;
-  onNavigatePage?: (page: "home" | "blog" | "category" | "impressum" | "datenschutz" | "about" | "kontakt", sectionId?: string) => void;
+  onNavigatePage?: (page: "home" | "blog" | "category" | "impressum" | "datenschutz" | "about" | "kontakt" | "service", sectionId?: string) => void;
   onSelectCategory?: (categoryName: string) => void;
   selectedCategory?: string | null;
   activeCategoryId?: string;
@@ -221,6 +222,7 @@ export default function Header({
   const MOBILE_LINKS: { label: string; icon: typeof Camera; href: string; active: boolean; go: () => void }[] = [
     { label: "Leistungen", icon: LayoutGrid, href: "/#kategorien", active: false, go: () => goHome("kategorien") },
     { label: "Kamera-Berater", icon: Sparkles, href: "/#konfigurator", active: false, go: () => goHome("konfigurator") },
+    { label: "PC-Reparatur & Service", icon: Wrench, href: "/pc-service/", active: currentPage === "service", go: () => { setIsMobileMenuOpen(false); onNavigatePage?.("service"); } },
     { label: "Blog", icon: BookOpen, href: "/blog", active: currentPage === "blog", go: () => { setIsMobileMenuOpen(false); onNavigatePage ? onNavigatePage("blog") : scrollToSection("ratgeber"); } },
     { label: "Über uns", icon: Users, href: "/ueber-uns", active: currentPage === "about", go: () => { setIsMobileMenuOpen(false); onNavigatePage?.("about"); } },
     { label: "Kontakt", icon: Mail, href: "/kontakt", active: currentPage === "kontakt", go: () => { setIsMobileMenuOpen(false); onNavigatePage?.("kontakt"); } },
