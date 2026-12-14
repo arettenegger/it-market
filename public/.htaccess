@@ -63,9 +63,31 @@ RewriteRule ^blog/netzwerk-optimierung-f-r-kleinbetriebe-der-komplette-guide-202
 RewriteRule ^blog/wlan-f-r-garten-terrasse-stabiles-internet-auf-der-terrasse-einrichten/?$ /blog/wlan-garten-terrasse/ [R=301,L]
 
 # --- 301: Alte Adressen (vorherige Website) -> neue Seiten ---
-RewriteRule ^index\.php$ / [R=301,L]
-RewriteRule ^home/?$ / [R=301,L,NC]
-RewriteRule ^netzwerke?/?$ /kategorie/netzwerke/ [R=301,L]
+# QSD: alte WooCommerce-Parameter (z. B. ?add-to-cart=…) nicht mitnehmen
+RewriteRule ^index\.php$ / [R=301,L,QSD]
+RewriteRule ^home/?$ / [R=301,L,NC,QSD]
+RewriteRule ^netzwerke?/?$ /kategorie/netzwerke/ [R=301,L,QSD]
+RewriteRule ^spezialist-fur-netzwerktechnik-und-it-sicherheit/?$ /kategorie/netzwerke/ [R=301,L,QSD]
+RewriteRule ^ip-kameras/?$ /kategorie/kameras/ [R=301,L,NC,QSD]
+RewriteRule ^category/netzwerk/?$ /kategorie/netzwerke/ [R=301,L,QSD]
+RewriteRule ^category/docker/?$ /kategorie/nas/ [R=301,L,QSD]
+RewriteRule ^usw-24/?$ /produkt/unifi-switch-24/ [R=301,L,QSD]
+RewriteRule ^(10-schritte-zur-behebung-von-netzwerkproblemen|so-verwalten-sie-ihre-netzwerkgeraete-effizient|wifi-6-vs-wifi-5-der-geschwindigkeitsvergleich)/?$ /kategorie/netzwerke/ [R=301,L,QSD]
+RewriteRule ^pc-dienstleistungen/?$ /pc-service/ [R=301,L,NC,QSD]
+RewriteRule ^terminplanung/?$ /kontakt/ [R=301,L,NC,QSD]
+RewriteRule ^shop/?$ / [R=301,L,NC,QSD]
+RewriteRule ^heimnetzwerke-blog/?$ /blog/ [R=301,L,QSD]
+RewriteRule ^category/smart-home/?$ /kategorie/smarthome/ [R=301,L,QSD]
+RewriteRule ^(nas-systeme|nas-einrichten-in-5-einfachen-schritten-konfigurieren|asustor-as6704t4-gen)/?$ /kategorie/nas/ [R=301,L,NC,QSD]
+RewriteRule ^(switch-aktive-komponenten|was-ist-ein-computernetzwerk)/?$ /kategorie/netzwerke/ [R=301,L,QSD]
+RewriteRule ^(netzwerk-segmentierung-leicht-gemacht|vlan-vs-subnetz-welche-loesung-ist-besser)/?$ /blog/heimnetzwerk-sichern-iot/ [R=301,L,QSD]
+RewriteRule ^ist-ihre-ip-kamera-sicher-so-schuetzen-sie-sich-wirklich/?$ /blog/smart-home-sicherheit-ip-kameras/ [R=301,L,QSD]
+# bewusst weiter 404 (kein passender Nachfolger): proxmox-vs-vmware-…, 10-zoll-serverschrank-mit-glastuer, smarte-zentrale-duplicate
+
+# --- 410: Platzhalter-Produkte/-Artikel aus der ersten App-Version (gab es nie wirklich) ---
+# Sonst liefert der SPA-Fallback unten HTTP 200 mit "nicht gefunden" (Soft 404).
+RewriteRule ^produkt/(pro-server-mainboard-dual-10gbe|poe-komplettsystem-pro|v-lock-pro-smart-doorlock|v-vault-home-nas-2-bay-4tb|dome-360-gen2-kamera|ptz-orbit-ultra-360|v-switch-poe-8-port-gigabit|pro-bullet-4k-ip-kamera|it-market-custom-workstation-pro)/?$ - [G]
+RewriteRule ^blog/rechtliche-grundlagen-videoueberwachung-privat/?$ - [G]
 RewriteRule ^pc-hilfe/?$ /kategorie/pc-hardware/ [R=301,L]
 RewriteRule ^notebook/?$ /kategorie/pc-hardware/ [R=301,L]
 RewriteRule ^wie-man-die-richtigen-smart-home-geraete-auswaehlt/?$ /kategorie/smarthome/ [R=301,L]
