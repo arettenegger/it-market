@@ -43,6 +43,7 @@ const routes = [
   { path: "/kategorie/nas", title: "NAS-Systeme & Netzwerkspeicher | IT-MARKET", description: "NAS-Systeme für sichere lokale Speicherung & Backups. Unverbindliches Angebot per E-Mail bei IT-MARKET anfordern.", priority: "0.9" },
   { path: "/kategorie/pc-hardware", title: "PC- & Server-Hardware | IT-MARKET", description: "Profi-Mainboards, Workstation-Komponenten & Server-Hardware. Unverbindliches Angebot per E-Mail bei IT-MARKET anfordern.", priority: "0.9" },
   { path: "/kategorie/smarthome", title: "Smart-Home & Alarmanlagen | IT-MARKET", description: "Smarte Sensoren, Alarmanlagen & Türschlösser. Unverbindliches Angebot per E-Mail bei IT-MARKET anfordern.", priority: "0.9" },
+  { path: "/pc-service", title: "PC-Reparatur & IT-Service Steyr-Land – Preise | IT-MARKET", description: "PC- und Laptop-Reparatur, Windows-Neuinstallation, Datenrettung, E-Mail & Microsoft 365 – mit Festpreisen. Vor Ort im Bezirk Steyr-Land oder per Fernwartung.", priority: "0.9" },
   { path: "/kontakt", title: "Kontakt & Beratung | IT-MARKET", description: "Kontaktieren Sie IT-MARKET für eine kostenlose, unverbindliche Beratung zu Sicherheit, Netzwerk & IT-Hardware.", priority: "0.6" },
   { path: "/ueber-uns", title: "Über uns | IT-MARKET", description: "IT-MARKET: Ihr Partner für IP-Kameras, Netzwerk, NAS, Hotspot & Smart-Home aus der Region.", priority: "0.5" },
   { path: "/impressum", title: "Impressum | IT-MARKET", description: "Impressum und Anbieterkennzeichnung von IT-MARKET (it-market.at).", priority: "0.3" },
@@ -245,6 +246,10 @@ async function fetchMainConfig() {
       pageSeo,
       heroImages: fvalDeep(doc?.fields?.heroImages) || {},
       homeSeo: fvalDeep(doc?.fields?.homeSeo) || {},
+      // Service-Preisliste (PC-Service-Seite, PC-Hardware) – nur öffentliche Felder
+      serviceOptions: ((fvalDeep(doc?.fields?.configuratorData) || {}).serviceOptions || [])
+        .filter((o) => o && o.name)
+        .map((o) => ({ id: String(o.id || o.name), name: String(o.name), price: Number(o.price) || 0, spec: String(o.spec || "") })),
       // Vollständige Blogartikel (inkl. content) – pro Seite wird daraus der passende
       // Ausschnitt eingebettet (Artikelseite: dieser Artikel; Übersicht/Home: Teaser).
       blogPostsFull: (doc?.fields?.blogPosts?.arrayValue?.values || [])
@@ -378,7 +383,7 @@ const BIZ = {
   hours: "Mo – Fr 08:00 – 18:00 Uhr",
 };
 const SITE_NAV = `<header><nav aria-label="Hauptnavigation"><a href="/"><strong>IT-MARKET</strong></a> · ${Object.keys({
-  kameras: 1, netzwerke: 1, nas: 1, hotspot: 1, smarthome: 1, "pc-hardware": 1 }).map((id) => `<a href="/kategorie/${id}/">${esc(CATEGORY_NAMES[id] || id)}</a>`).join(" · ")} · <a href="/blog/">Blog</a> · <a href="/ueber-uns/">Über uns</a> · <a href="/kontakt/">Kontakt</a></nav></header>`;
+  kameras: 1, netzwerke: 1, nas: 1, hotspot: 1, smarthome: 1, "pc-hardware": 1 }).map((id) => `<a href="/kategorie/${id}/">${esc(CATEGORY_NAMES[id] || id)}</a>`).join(" · ")} · <a href="/blog/">Blog</a> · <a href="/pc-service/">PC-Service</a> · <a href="/ueber-uns/">Über uns</a> · <a href="/kontakt/">Kontakt</a></nav></header>`;
 const SITE_FOOTER = `<footer><p><strong>${BIZ.name}</strong><br>${BIZ.street}, ${BIZ.city}, ${BIZ.country}<br>Telefon: <a href="tel:${BIZ.phoneHref}">${BIZ.phone}</a> · E-Mail: <a href="mailto:${BIZ.email}">${BIZ.email}</a><br>${BIZ.hours}</p><nav aria-label="Rechtliches"><a href="/ueber-uns/">Über uns</a> · <a href="/kontakt/">Kontakt</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></nav></footer>`;
 const WRAP_OPEN = `<div style="max-width:64rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,Arial,sans-serif;line-height:1.6">${SITE_NAV}<main>`;
 const WRAP_CLOSE = `</main>${SITE_FOOTER}</div>`;
@@ -503,6 +508,7 @@ function staticBody(path, title, description) {
   const h1 = esc(title.replace(/\s*\|.*$/, ""));
   const contact = `<p>${BIZ.street}<br>${BIZ.city}, ${BIZ.country}<br>Telefon: <a href="tel:${BIZ.phoneHref}">${BIZ.phone}</a><br>E-Mail: <a href="mailto:${BIZ.email}">${BIZ.email}</a><br>${BIZ.hours}</p>`;
   const extra = {
+    "/pc-service": `<p>PC- und Laptop-Reparatur, Aufrüstung, Datenrettung, E-Mail &amp; Microsoft 365 – vor Ort im Bezirk Steyr-Land oder per Fernwartung.</p>${contact}`,
     "/kontakt": `${contact}<p>Kostenlose Erstberatung: telefonisch, per E-Mail oder über das Formular auf dieser Seite.</p>`,
     "/ueber-uns": `<p>IT-Service Rettenegger aus Reichraming (Bezirk Steyr-Land) betreut Privatkunden und kleine Betriebe: Videoüberwachung, WLAN &amp; Netzwerk, NAS, Smart Home, Hotspot-Lösungen und PC-Service – persönlich und vor Ort.</p>${contact}`,
     "/impressum": `<p>Anbieter: IT-Service Rettenegger (IT-MARKET)</p>${contact}`,
@@ -613,7 +619,8 @@ try {
   const { pageSeo, products, blogPosts, seed } = await fetchMainConfig();
   // Seed pro Seite schlank halten: gemeinsame Daten (Kategorien/SEO/Hero) überall,
   // Produkte nur die auf der Seite gezeigten (Kategorie bzw. Bestseller).
-  const seedCommon = seed ? { categories: seed.categories, pageSeo: seed.pageSeo, heroImages: seed.heroImages, homeSeo: seed.homeSeo } : null;
+  const seedCommon = seed ? { categories: seed.categories, pageSeo: seed.pageSeo, heroImages: seed.heroImages, homeSeo: seed.homeSeo, serviceOptions: seed.serviceOptions } : null;
+  const serviceOptions = (seed && seed.serviceOptions) || [];
   const seedProducts = seed ? seed.products : [];
   const homeSeo = (seed && seed.homeSeo) || {};
   const liveCatById = (catId) => (seed ? seed.categories.find((c) => categoryIdFromName(c.name) === catId) : null);
@@ -674,6 +681,9 @@ try {
       } else if (catId) {
         const list = productsInCategory(products, catId);
         parts.push(list.length ? "## Produkte\n\n" + list.map((p) => `- [${p.name}](${SITE}/produkt/${productSlug(p)}/) – ${mdPrice(p)}`).join("\n") : "Produkte auf Anfrage.");
+      } else if (r.path === "/pc-service") {
+        if (serviceOptions.length) parts.push("## Leistungen & Preise\n\n" + serviceOptions.map((o) => `- **${o.name}**: ${o.price ? `${Number(o.price).toFixed(2).replace(".", ",")} €` : "auf Anfrage"}${o.spec ? ` – ${o.spec}` : ""}`).join("\n"));
+        parts.push(`Vor Ort im Bezirk Steyr-Land und in Steyr, in der Werkstatt in Reichraming oder per Fernwartung. Anfrage: [Kontakt](${SITE}/kontakt/) · Telefon ${BIZ.phone}`);
       } else if (r.path === "/blog") {
         const posts = (blogPosts || []).filter((b) => isBlogLive(b));
         if (posts.length) parts.push(posts.map((b) => `- [${b.title}](${SITE}/blog/${blogSlug(b)}/)${b.excerpt ? ` – ${b.excerpt}` : ""}`).join("\n"));
@@ -804,6 +814,7 @@ try {
     "",
     "## Unternehmen",
     "",
+    `- [PC-Reparatur & IT-Service mit Preisen](${SITE}/pc-service/index.md)`,
     `- [Über uns](${SITE}/ueber-uns/index.md)`,
     `- [Kontakt](${SITE}/kontakt/index.md)`,
     `- [Impressum](${SITE}/impressum/)`,

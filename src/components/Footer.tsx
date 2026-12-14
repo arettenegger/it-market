@@ -4,7 +4,7 @@ import { categoryIdFromName } from "../lib/slug";
 
 interface FooterProps {
   scrollToSection: (id: string) => void;
-  onNavigatePage?: (page: "home" | "blog" | "category" | "impressum" | "datenschutz" | "about" | "kontakt", sectionId?: string) => void;
+  onNavigatePage?: (page: "home" | "blog" | "category" | "impressum" | "datenschutz" | "about" | "kontakt" | "service", sectionId?: string) => void;
   onSelectCategory?: (categoryName: string) => void;
   onOpenAdmin?: () => void;
   onOpenImpressum?: () => void;
@@ -105,6 +105,7 @@ export default function Footer({
             <h3 className="font-display font-medium text-white text-base mb-3">Service</h3>
             <ul className="grid gap-0.5">
               <li><a href="/#kategorien" onClick={(e) => go(e, () => handleLinkClick("kategorien"))} className={link}>Beratung &amp; Montage</a></li>
+              <li><a href="/pc-service/" onClick={(e) => go(e, () => onNavigatePage?.("service"))} className={link}>PC-Reparatur &amp; Service</a></li>
               <li><a href="/#konfigurator" onClick={(e) => go(e, () => handleLinkClick("konfigurator"))} className={link}>Kamera-Berater</a></li>
               <li><a href="/blog" onClick={(e) => go(e, () => handleLinkClick("ratgeber"))} className={link}>Blog</a></li>
               <li><a href="/ueber-uns" onClick={(e) => go(e, () => (onOpenAbout ? onOpenAbout() : onNavigatePage?.("about")))} className={link}>Über uns</a></li>

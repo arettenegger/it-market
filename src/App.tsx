@@ -26,6 +26,7 @@ const DatenschutzModal = lazy(() => import("./components/DatenschutzModal"));
 const AboutUsModal = lazy(() => import("./components/AboutUsModal"));
 const ContactPage = lazy(() => import("./components/ContactPage"));
 const ProductPage = lazy(() => import("./components/ProductPage"));
+const ServicePage = lazy(() => import("./components/ServicePage"));
 import { Product, CartItem, BlogPost, ConfiguratorData, Review, Category, PageSeo, HomeVideo, DEFAULT_HOME_VIDEOS, formatPrice, registerCategorySpecLabels } from "./types";
 import { productSlug, resolveProduct, categoryIdFromName, blogSlug, resolveBlogPost } from "./lib/slug";
 import { setWebMcpProducts } from "./lib/webmcp";
@@ -80,7 +81,7 @@ function handleFirestoreError(error: unknown, operationType: OperationType, path
   throw new Error(JSON.stringify(errInfo));
 }
 
-type PageKey = "home" | "blog" | "blogPost" | "category" | "product" | "impressum" | "datenschutz" | "about" | "kontakt";
+type PageKey = "home" | "blog" | "blogPost" | "category" | "product" | "impressum" | "datenschutz" | "about" | "kontakt" | "service";
 
 // URL <-> Ansicht (echte Adressen für SEO & Deep-Links)
 function buildPath(page: PageKey, categoryId?: string, slug?: string): string {
@@ -92,6 +93,7 @@ function buildPath(page: PageKey, categoryId?: string, slug?: string): string {
     case "product": return "/produkt/" + (slug || "") + "/";
     case "kontakt": return "/kontakt/";
     case "about": return "/ueber-uns/";
+    case "service": return "/pc-service/";
     case "impressum": return "/impressum/";
     case "datenschutz": return "/datenschutz/";
     default: return "/";
@@ -110,6 +112,7 @@ function parsePath(pathname: string): { page: PageKey; categoryId?: string; prod
   }
   if (p === "/kontakt") return { page: "kontakt" };
   if (p === "/ueber-uns") return { page: "about" };
+  if (p === "/pc-service") return { page: "service" };
   if (p === "/impressum") return { page: "impressum" };
   if (p === "/datenschutz") return { page: "datenschutz" };
   if (p.startsWith("/produkt/")) {
@@ -126,7 +129,7 @@ const INITIAL_ROUTE = parsePath(typeof window !== "undefined" ? window.location.
 // Seed-Daten aus dem vorgerenderten HTML (<script id="__APP_DATA__">). Damit kann die App
 // Produkte/Kategorien/SEO sofort rendern – auch bevor/ohne dass Firestore lädt (Soft-404-Fix).
 type HomeSeo = { seoTitle?: string; metaDescription?: string; h1?: string };
-const CLIENT_SEED: { products?: Product[]; blogPosts?: BlogPost[]; categories?: Category[]; pageSeo?: Record<string, PageSeo>; heroImages?: Record<string, string>; homeSeo?: HomeSeo } = (() => {
+const CLIENT_SEED: { products?: Product[]; blogPosts?: BlogPost[]; categories?: Category[]; pageSeo?: Record<string, PageSeo>; heroImages?: Record<string, string>; homeSeo?: HomeSeo; serviceOptions?: ConfiguratorData["serviceOptions"] } = (() => {
   try {
     if (typeof document === "undefined") return {};
     const el = document.getElementById("__APP_DATA__");
@@ -181,7 +184,7 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
   useEffect(() => { setWebMcpProducts(products); }, [products]);
   // Frei benennbare Spec-Feld-Bezeichnungen je Kategorie registrieren (für getSpecLabels).
   useEffect(() => { registerCategorySpecLabels(categories); }, [categories]);
-  const [configuratorData, setConfiguratorData] = useState<ConfiguratorData>(DEFAULT_CONFIGURATOR_DATA);
+  const [configuratorData, setConfiguratorData] = useState<ConfiguratorData>(() => (APP_SEED.serviceOptions && APP_SEED.serviceOptions.length ? { ...DEFAULT_CONFIGURATOR_DATA, serviceOptions: APP_SEED.serviceOptions } : DEFAULT_CONFIGURATOR_DATA));
   const [logoImage, setLogoImage] = useState<string>("");
   const [pageSeo, setPageSeo] = useState<Record<string, PageSeo>>(() => APP_SEED.pageSeo || {});
   const [homeSeo, setHomeSeo] = useState<HomeSeo>(() => APP_SEED.homeSeo || {});
@@ -432,6 +435,9 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
       title = "Kontakt & Beratung | IT-MARKET";
     } else if (currentPage === "about") {
       title = "Über uns | IT-MARKET";
+    } else if (currentPage === "service") {
+      title = "PC-Reparatur & IT-Service Steyr-Land – Preise | IT-MARKET";
+      description = "PC- und Laptop-Reparatur, Windows-Neuinstallation, Datenrettung, E-Mail & Microsoft 365 – mit Festpreisen. Vor Ort im Bezirk Steyr-Land oder per Fernwartung.";
     } else if (currentPage === "impressum") {
       title = "Impressum | IT-MARKET";
     } else if (currentPage === "datenschutz") {
@@ -895,6 +901,8 @@ export default function App({ ssrPath, ssrSeed }: { ssrPath?: string; ssrSeed?: 
           <DatenschutzModal onBackToHome={() => handleNavigatePage("home")} />
         ) : currentPage === "about" ? (
           <AboutUsModal onBackToHome={() => handleNavigatePage("home")} onOpenCallback={() => handleOpenCallbackWithTopic("Über uns - Beratung")} />
+        ) : currentPage === "service" ? (
+          <ServicePage services={configuratorData.serviceOptions || []} onBackToHome={() => handleNavigatePage("home")} />
         ) : currentPage === "kontakt" ? (
           <ContactPage onBackToHome={() => handleNavigatePage("home")} onOpenCallback={() => handleOpenCallbackWithTopic("Kontaktseite - Beratung")} />
         ) : currentPage === "home" ? (
