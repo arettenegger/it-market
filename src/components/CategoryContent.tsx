@@ -276,7 +276,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContentDef> = {
           ],
         },
       },
-      { kind: "services", id: "service", soft: true, title: "Einrichtung und Service dazubuchen", lead: "Optional zu jedem Fertig-PC – sagen Sie es uns einfach bei der Anfrage." },
+      { kind: "services", id: "service", soft: true, title: "Service, Einrichtung & Reparatur", lead: "Zu jedem Fertig-PC dazubuchbar oder als eigener Auftrag – für PCs und Laptops, egal wo gekauft. Teile werden extra verrechnet, wo angegeben." },
     ],
     faqTitle: "",
     faq: [],
@@ -369,23 +369,87 @@ export function ContentBlock({ b, serviceOptions }: { b: Block; serviceOptions?:
               </div>
             )}
 
-            {b.kind === "services" && serviceOptions && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
-                {serviceOptions.map((o) => (
-                  <div key={o.id} className="bg-white border border-black/[.08] rounded-[18px] p-5">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-display font-semibold text-lg text-[#111216]">{o.name}</h3>
-                      <span className="font-display font-semibold text-[#ab0310] whitespace-nowrap">{o.price ? `+ ${formatPrice(o.price)} €` : "inklusive"}</span>
-                    </div>
-                    {o.spec && <p className="text-slate-600 mt-1.5">{o.spec}</p>}
-                  </div>
-                ))}
-              </div>
-            )}
+            {b.kind === "services" && serviceOptions && <ServiceList options={serviceOptions} />}
           </>
         )}
       </div>
     </section>
+  );
+}
+
+// Service-Preisliste: nach Themen gruppiert (anhand der Namen), Stundensätze mit Einheit.
+const SERVICE_GROUPS: { title: string; icon: React.ElementType; match: RegExp }[] = [
+  { title: "Diagnose & Reparatur", icon: Wrench, match: /diagnose|reparatur|viren|reinigung|optimierung/i },
+  { title: "Installation & Aufrüstung", icon: Cpu, match: /windows|neuinstallation|ssd|ram|aufrüstung|zusammenstellung|neubau/i },
+  { title: "Daten & Sicherheit", icon: ShieldCheck, match: /daten|backup|sicherheit/i },
+  { title: "Vor Ort & Fernhilfe", icon: MapPin, match: /fernwartung|vor-ort|vor ort|einweisung|anfahrt/i },
+];
+const UNIT_RE = /\s*\((?:pro|je)\s+(stunde|std\.?)\)/i;
+
+function serviceLabel(name: string) {
+  const unit = UNIT_RE.test(name) ? "Std." : "";
+  return { title: name.replace(UNIT_RE, "").trim(), unit };
+}
+function servicePrice(price: number, unit: string) {
+  if (!price) return "inklusive";
+  const n = Number.isInteger(price) ? `${price} €` : `${formatPrice(price)} €`;
+  return unit ? `${n} / ${unit}` : n;
+}
+
+function ServiceList({ options }: { options: ConfiguratorOption[] }) {
+  const groups = SERVICE_GROUPS.map((g) => ({ ...g, items: [] as ConfiguratorOption[] }));
+  const rest: ConfiguratorOption[] = [];
+  for (const o of options) {
+    const g = groups.find((x) => x.match.test(o.name));
+    (g ? g.items : rest).push(o);
+  }
+  const all = [...groups.filter((g) => g.items.length), ...(rest.length ? [{ title: "Weitere Leistungen", icon: Plus, match: /./, items: rest }] : [])];
+  return (
+    <>
+      <div className="grid lg:grid-cols-2 gap-5 mt-10 items-start">
+        {all.map((g) => (
+          <div key={g.title} className="bg-white border border-black/[.08] rounded-[22px] p-5 sm:p-6">
+            <div className="flex items-center gap-3 mb-2">
+              <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#fdf0f1] text-[#ab0310] shrink-0"><g.icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" /></span>
+              <h3 className="font-display font-semibold text-xl text-[#111216]">{g.title}</h3>
+            </div>
+            <ul>
+              {g.items.map((o) => {
+                const { title, unit } = serviceLabel(o.name);
+                return (
+                  <li key={o.id} className="py-3.5 border-b border-black/[.06] last:border-b-0 last:pb-0">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="font-semibold text-[#111216]">{title}</span>
+                      <span className="shrink-0 whitespace-nowrap font-display font-semibold text-[#ab0310] tabular-nums">{servicePrice(o.price, unit)}</span>
+                    </div>
+                    <div className="flex items-end justify-between gap-4 mt-1">
+                      {o.spec ? <p className="text-[15px] text-slate-600 leading-relaxed max-w-[56ch]">{o.spec}</p> : <span />}
+                      <a href={`/kontakt/?leistung=${encodeURIComponent(title)}`} className="shrink-0 inline-flex items-center gap-1 py-1.5 text-sm font-semibold text-[#ab0310] hover:text-[#86020c] no-underline" aria-label={`${title} anfragen`}>
+                        Anfragen <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="glow-dark relative overflow-hidden text-white rounded-[24px] mt-8 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <p className="font-display font-semibold text-2xl leading-snug">PC macht Probleme oder soll schneller werden?</p>
+          <p className="text-[#d4d5dc] mt-1.5 max-w-[56ch]">Beschreiben Sie kurz, worum es geht – wir melden uns meist innerhalb eines Werktags. Vor Ort im Bezirk Steyr-Land oder per Fernwartung.</p>
+        </div>
+        <div className="flex flex-wrap gap-3 shrink-0">
+          <a href="/kontakt/" className="inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full bg-[#ab0310] hover:bg-[#86020c] text-white font-semibold no-underline">
+            Service anfragen <ArrowRight className="w-4 h-4" />
+          </a>
+          <a href="tel:+43725521100" className="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full glass-chip hover:bg-white/20 text-white font-semibold no-underline">
+            <Phone className="w-4 h-4" /> +43 7255 211 00
+          </a>
+        </div>
+      </div>
+    </>
   );
 }
 

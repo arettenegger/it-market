@@ -204,7 +204,7 @@
 }
 
 /* ===== Redesign 12/2026: gemeinsame Bausteine ===== */
-h1, h2, h3, .font-display { text-wrap: balance; letter-spacing: -0.01em; }
+h1, h2, h3, .font-display { text-wrap-style: balance; letter-spacing: -0.01em; }
 .glow-dark { position: relative; isolation: isolate; background: #0c0d10; }
 .glow-dark::before { content: ""; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(40% 55% at 85% 20%, rgba(200,16,46,.5), transparent 70%),
